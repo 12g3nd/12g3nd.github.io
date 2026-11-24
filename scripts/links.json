@@ -7,11 +7,12 @@
   ],
   "generated": "2026-09-01",
   "totals": {
-    "links": 28,
-    "archived": 26,
+    "links": 29,
+    "archived": 27,
     "unarchived": 2,
     "by_post": {
       "brutalist-y2k": 16,
+      "family-resemblances": 1,
       "performative": 1,
       "wanting-things": 2,
       "whats-a-god-to-a-non-believer": 9
@@ -212,6 +213,14 @@
       "snapshot": "https://web.archive.org/web/20260901210458/https://www.pewresearch.org/short-reads/2025/06/26/globally-1-in-10-adults-under-55-have-left-their-childhood-religion/",
       "captured": "2026-09-01",
       "status": "archived"
+    },
+    {
+      "post": "family-resemblances",
+      "url": "https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot/",
+      "snapshot": "https://web.archive.org/web/20261124064045/https://science.nasa.gov/photojournal/solar-system-portrait-earth-as-pale-blue-dot/",
+      "captured": "2026-11-24",
+      "status": "archived",
+      "note": "NASA Photojournal PIA00452. photojournal.jpl.nasa.gov/catalog/PIA00452 is the image's permanent ID and redirects here; try it before repointing if this page moves."
     }
   ]
 }
