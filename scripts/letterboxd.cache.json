@@ -1,12 +1,113 @@
 [
   {
+    "title": "Wasteman",
+    "year": "2025",
+    "rating": 5,
+    "stars": "★★★★★",
+    "link": "https://letterboxd.com/solder/film/wasteman/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/9/0/6/1/1189061-wasteman-0-600-0-900-crop.jpg?v=39e5fcc3ac",
+    "liked": true,
+    "logged": "2026-10-12"
+  },
+  {
+    "title": "12 Angry Men",
+    "year": "1957",
+    "rating": 5,
+    "stars": "★★★★★",
+    "link": "https://letterboxd.com/solder/film/12-angry-men/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-600-0-900-crop.jpg?v=b8aaf291a9",
+    "liked": true,
+    "logged": "2026-09-01"
+  },
+  {
+    "title": "Rocky",
+    "year": "1976",
+    "rating": 5,
+    "stars": "★★★★★",
+    "link": "https://letterboxd.com/solder/film/rocky/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/0/9/0/51090-rocky-0-600-0-900-crop.jpg?v=da48c9eb5a",
+    "liked": false,
+    "logged": "2026-06-18"
+  },
+  {
+    "title": "GoodFellas",
+    "year": "1990",
+    "rating": 5,
+    "stars": "★★★★★",
+    "link": "https://letterboxd.com/solder/film/goodfellas/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/8/3/51383-goodfellas-0-600-0-900-crop.jpg?v=172dbb3464",
+    "liked": false,
+    "logged": "2026-04-30"
+  },
+  {
+    "title": "Whiplash",
+    "year": "2014",
+    "rating": 5,
+    "stars": "★★★★★",
+    "link": "https://letterboxd.com/solder/film/whiplash-2014/",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/cl/dn/kr/f1/4C9LHDxMsoYI0S3iMPZdm3Oevwo-0-600-0-900-crop.jpg?v=d13ea36528",
+    "liked": false,
+    "logged": "2026-02-19"
+  },
+  {
     "title": "Star Wars: Episode III – Revenge of the Sith",
     "year": "2005",
     "rating": 5,
     "stars": "★★★★★",
     "link": "https://letterboxd.com/solder/film/star-wars-episode-iii-revenge-of-the-sith/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/7/0/9/50709-star-wars-episode-iii-revenge-of-the-sith-0-600-0-900-crop.jpg?v=cdb8caab10",
-    "liked": true
+    "liked": true,
+    "logged": "2014-09-17"
+  },
+  {
+    "title": "Se7en",
+    "year": "1995",
+    "rating": 4.5,
+    "stars": "★★★★½",
+    "link": "https://letterboxd.com/solder/film/se7en/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/3/4/5/51345-se7en-0-600-0-900-crop.jpg?v=76a14ef6b4",
+    "liked": false,
+    "logged": "2026-10-26"
+  },
+  {
+    "title": "Trainspotting",
+    "year": "1996",
+    "rating": 4.5,
+    "stars": "★★★★½",
+    "link": "https://letterboxd.com/solder/film/trainspotting/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/4/9/7/51497-trainspotting-0-600-0-900-crop.jpg?v=c8597f6cb5",
+    "liked": true,
+    "logged": "2026-10-03"
+  },
+  {
+    "title": "Superbad",
+    "year": "2007",
+    "rating": 4.5,
+    "stars": "★★★★½",
+    "link": "https://letterboxd.com/solder/film/superbad/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/7/7/6/47776-superbad-0-600-0-900-crop.jpg?v=b43686efcb",
+    "liked": false,
+    "logged": "2026-01-16"
+  },
+  {
+    "title": "The Florida Project",
+    "year": "2017",
+    "rating": 4.5,
+    "stars": "★★★★½",
+    "link": "https://letterboxd.com/solder/film/the-florida-project/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/3/2/8/5/3/8/328538-the-florida-project-0-600-0-900-crop.jpg?v=60e095aa65",
+    "liked": false,
+    "logged": "2026-06-05"
+  },
+  {
+    "title": "Bugonia",
+    "year": "2025",
+    "rating": 4.5,
+    "stars": "★★★★½",
+    "link": "https://letterboxd.com/solder/film/bugonia/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/6/2/5/4/0/0/625400-bugonia-0-600-0-900-crop.jpg?v=4c6649150e",
+    "liked": false,
+    "logged": "2025-12-24"
   },
   {
     "title": "20th Century Girl",
@@ -15,7 +116,318 @@
     "stars": "★★★★½",
     "link": "https://letterboxd.com/solder/film/20th-century-girl/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/7/6/6/1/9/7/766197-20th-century-girl-0-600-0-900-crop.jpg?v=b609c07095",
-    "liked": false
+    "liked": false,
+    "logged": "2025-02-17"
+  },
+  {
+    "title": "Brokeback Mountain",
+    "year": "2005",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/brokeback-mountain/1/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/0/9/51909-brokeback-mountain-0-600-0-900-crop.jpg?v=40ad2b59a0",
+    "liked": true,
+    "logged": "2026-11-17"
+  },
+  {
+    "title": "Brokeback Mountain",
+    "year": "2005",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/brokeback-mountain/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/9/0/9/51909-brokeback-mountain-0-600-0-900-crop.jpg?v=40ad2b59a0",
+    "liked": true,
+    "logged": "2026-11-17"
+  },
+  {
+    "title": "Lethal Weapon",
+    "year": "1987",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/lethal-weapon/",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/zv/vc/5m/ax/mF2bTqJuxbZPeEJRIMrA2WeQVxu-0-600-0-900-crop.jpg?v=9b73046ce8",
+    "liked": true,
+    "logged": "2026-11-11"
+  },
+  {
+    "title": "18x2 Beyond Youthful Days",
+    "year": "2024",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/18x2-beyond-youthful-days/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/0/7/4/3/0/7/1074307-182-beyond-youthful-days-0-600-0-900-crop.jpg?v=f6c0936797",
+    "liked": true,
+    "logged": "2026-11-09"
+  },
+  {
+    "title": "Everything Everywhere All at Once",
+    "year": "2022",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/everything-everywhere-all-at-once/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/4/4/7/4/474474-everything-everywhere-all-at-once-0-600-0-900-crop.jpg?v=281f1a041e",
+    "liked": true,
+    "logged": "2026-09-30"
+  },
+  {
+    "title": "The Truman Show",
+    "year": "1998",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/the-truman-show/",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/xx/io/jp/45/the-truman-show-0-600-0-900-crop.jpg?v=704ba393f7",
+    "liked": true,
+    "logged": "2026-03-18"
+  },
+  {
+    "title": "Wall Street",
+    "year": "1987",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/wall-street/",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/7p/x6/6d/bx/iWDAsG7SYRnGsRBXf6sgfNvwkWM-0-600-0-900-crop.jpg?v=8c17c7d121",
+    "liked": false,
+    "logged": "2026-08-12"
+  },
+  {
+    "title": "Dazed and Confused",
+    "year": "1993",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/dazed-and-confused/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/0/2/9/47029-dazed-and-confused-0-600-0-900-crop.jpg?v=a3b615703a",
+    "liked": false,
+    "logged": "2025-08-06"
+  },
+  {
+    "title": "Coach Carter",
+    "year": "2005",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/coach-carter/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/1/0/1/48101-coach-carter-0-600-0-900-crop.jpg?v=0f46489cc4",
+    "liked": false,
+    "logged": "2026-08-26"
+  },
+  {
+    "title": "Mean Girls",
+    "year": "2004",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/mean-girls/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/0/4/9/46049-mean-girls-0-600-0-900-crop.jpg?v=e6378abb7b",
+    "liked": false,
+    "logged": "2026-05-26"
+  },
+  {
+    "title": "Baby Driver",
+    "year": "2017",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/baby-driver/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/2/6/8/9/5/0/268950-baby-driver-0-600-0-900-crop.jpg?v=61304ddfc8",
+    "liked": false,
+    "logged": "2026-01-03"
+  },
+  {
+    "title": "Green Book",
+    "year": "2018",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/green-book/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/2/0/7/0/3/420703-green-book-0-600-0-900-crop.jpg?v=9919fcce4c",
+    "liked": false,
+    "logged": "2026-02-04"
+  },
+  {
+    "title": "Poor Things",
+    "year": "2023",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/poor-things-2023/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/1/0/3/5/2/710352-poor-things-0-600-0-900-crop.jpg?v=a0f2ee9a0e",
+    "liked": false,
+    "logged": "2025-12-16"
+  },
+  {
+    "title": "Obsession",
+    "year": "2025",
+    "rating": 4,
+    "stars": "★★★★",
+    "link": "https://letterboxd.com/solder/film/obsession-2025/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/2/3/4/4/7/2/1234472-obsession-2025-2-0-600-0-900-crop.jpg?v=cff6fc00b6",
+    "liked": false,
+    "logged": "2026-07-16"
+  },
+  {
+    "title": "17 Again",
+    "year": "2009",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/17-again/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/1/2/7/6/41276-17-again-0-600-0-900-crop.jpg?v=6b6f2344f2",
+    "liked": false,
+    "logged": "2026-12-01"
+  },
+  {
+    "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+    "year": "2025",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/demon-slayer-kimetsu-no-yaiba-infinity-castle/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/9/2/2/9/0/1192290-demon-slayer-kimetsu-no-yaiba-infinity-castle-0-600-0-900-crop.jpg?v=186ff42e55",
+    "liked": false,
+    "logged": "2026-11-18"
+  },
+  {
+    "title": "Not Another Teen Movie",
+    "year": "2001",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/not-another-teen-movie/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/5/3/3/7/45337-not-another-teen-movie-0-600-0-900-crop.jpg?v=f5dc58d9ec",
+    "liked": false,
+    "logged": "2026-07-26"
+  },
+  {
+    "title": "She's the Man",
+    "year": "2006",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/shes-the-man/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/9/4/6/46946-she-s-the-man-0-600-0-900-crop.jpg?v=15a15f33fb",
+    "liked": false,
+    "logged": "2026-06-18"
+  },
+  {
+    "title": "Gone Girl",
+    "year": "2014",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/gone-girl/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/4/9/8/5/7/149857-gone-girl-0-600-0-900-crop.jpg?v=dfe3c8018b",
+    "liked": false,
+    "logged": "2026-10-01"
+  },
+  {
+    "title": "Good Boys",
+    "year": "2019",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/good-boys-2019/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/5/1/2/9/6/451296-good-boys-0-600-0-900-crop.jpg?v=45b3c21b45",
+    "liked": false,
+    "logged": "2026-01-25"
+  },
+  {
+    "title": "Barbie",
+    "year": "2023",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/barbie/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/2/7/7/0/6/4/277064-barbie-0-600-0-900-crop.jpg?v=1b83dc7a71",
+    "liked": false,
+    "logged": "2023-07-31"
+  },
+  {
+    "title": "Oppenheimer",
+    "year": "2023",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/oppenheimer-2023/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/8/4/3/2/8/784328-oppenheimer-0-600-0-900-crop.jpg?v=e3c6e7a32c",
+    "liked": false,
+    "logged": "2023-08-03"
+  },
+  {
+    "title": "Anora",
+    "year": "2024",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/anora/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/9/5/9/5/4/0/959540-anora-0-600-0-900-crop.jpg?v=6f92877033",
+    "liked": false,
+    "logged": "2025-12-20"
+  },
+  {
+    "title": "A Minecraft Movie",
+    "year": "2025",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/a-minecraft-movie/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/8/5/4/6/9/1/854691-a-minecraft-movie-0-600-0-900-crop.jpg?v=074e7fed9e",
+    "liked": false,
+    "logged": "2025-05-15"
+  },
+  {
+    "title": "Spider-Man: Brand New Day",
+    "year": "2026",
+    "rating": 3.5,
+    "stars": "★★★½",
+    "link": "https://letterboxd.com/solder/film/spider-man-brand-new-day/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/8/7/2/8/7/1/872871-spider-man-brand-new-day-0-600-0-900-crop.jpg?v=ebe6beb4fc",
+    "liked": false,
+    "logged": "2026-08-01"
+  },
+  {
+    "title": "Step Brothers",
+    "year": "2008",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/step-brothers/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/4/7/6/8/44768-step-brothers-0-600-0-900-crop.jpg?v=0a3c38369a",
+    "liked": false,
+    "logged": "2026-05-13"
+  },
+  {
+    "title": "Fantastic Beasts and Where to Find Them",
+    "year": "2016",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/fantastic-beasts-and-where-to-find-them/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/1/8/2/9/1/0/182910-fantastic-beasts-and-where-to-find-them-0-600-0-900-crop.jpg?v=e777392de8",
+    "liked": false,
+    "logged": "2017-03-12"
+  },
+  {
+    "title": "The Perks of Being a Wallflower",
+    "year": "2012",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/the-perks-of-being-a-wallflower/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/7/1/3/3/8/71338-the-perks-of-being-a-wallflower-0-600-0-900-crop.jpg?v=f2235860f7",
+    "liked": false,
+    "logged": "2025-08-05"
+  },
+  {
+    "title": "Punch-Drunk Love",
+    "year": "2002",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/punch-drunk-love/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/7/9/1/4/47914-punch-drunk-love-0-600-0-900-crop.jpg?v=032fc20313",
+    "liked": false,
+    "logged": "2025-12-28"
+  },
+  {
+    "title": "Deadpool & Wolverine",
+    "year": "2024",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/deadpool-wolverine/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/6/2/8/7/0/462870-deadpool-wolverine-0-600-0-900-crop.jpg?v=1aa778d2c6",
+    "liked": false,
+    "logged": "2024-08-01"
+  },
+  {
+    "title": "Michael",
+    "year": "2026",
+    "rating": 3,
+    "stars": "★★★",
+    "link": "https://letterboxd.com/solder/film/michael-2026/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/8/4/1/1/0/3/841103-michael-2026-0-600-0-900-crop.jpg?v=1e8e478e40",
+    "liked": false,
+    "logged": "2026-05-13"
   },
   {
     "title": "Whatever It Takes",
@@ -24,7 +436,8 @@
     "stars": "★★★",
     "link": "https://letterboxd.com/solder/film/whatever-it-takes/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/4/1/7/3/1/41731-whatever-it-takes-0-600-0-900-crop.jpg?v=8a00341a35",
-    "liked": true
+    "liked": true,
+    "logged": "2024-01-30"
   },
   {
     "title": "Juror #2",
@@ -33,6 +446,17 @@
     "stars": "★★½",
     "link": "https://letterboxd.com/solder/film/juror-2/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/9/9/7/7/2/2/997722-juror-2-0-600-0-900-crop.jpg?v=14601fa694",
-    "liked": false
+    "liked": false,
+    "logged": "2025-07-14"
+  },
+  {
+    "title": "Jurassic World Dominion",
+    "year": "2022",
+    "rating": 0.5,
+    "stars": "½",
+    "link": "https://letterboxd.com/solder/film/jurassic-world-dominion/",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/3/7/0/5/0/437050-jurassic-world-dominion-0-600-0-900-crop.jpg?v=7e84c73412",
+    "liked": false,
+    "logged": "2022-06-22"
   }
 ]
