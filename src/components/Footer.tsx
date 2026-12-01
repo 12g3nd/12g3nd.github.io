@@ -3,11 +3,20 @@ import { buildInfo } from 'virtual:build-info';
 import VisitorCounter from './VisitorCounter';
 import ButtonWall from './ButtonWall';
 import './Footer.css';
+import Sep from './Sep';
 
 export default function Footer() {
   return (
     <footer className="brutalist-footer">
       <div className="webring-container">
+        {/* Three columns, two rows. The middle column is the ring and badge
+            wall over the copyright; each side column is a roundel stacked on
+            its text and centred over it: Phaeton falling over the visit
+            count, a phoenix rising from its flames over the motto, which
+            says to rise again. In the DOM the ring comes first, so a phone,
+            where everything stacks, still leads with it. */}
+        <div className="footer-baseline">
+        <div className="footer-ring">
         <div className="webring-widget">
           <a href="https://uoftwebring.com/redirect?nav=prev&id=40" className="webring-nav" aria-label="Previous site in the UofT Webring">
             ←
@@ -35,12 +44,15 @@ export default function Footer() {
 
         {/* The button the ring was always missing, plus the badge wall. */}
         <ButtonWall />
+        </div>
 
-        {/* Counter, copyright, motto on one baseline. The centre column is
-            `auto` and the outer two are equal fractions, so the copyright stays
-            optically centred no matter how wide the count or the motto get. */}
-        <div className="footer-baseline">
-          <VisitorCounter />
+          {/* The centre column is `auto` and the outer two are equal
+              fractions, so the copyright stays optically centred no matter
+              how wide the count or the motto get. */}
+          <div className="footer-side footer-side--start">
+            <span className="footer-art footer-art--phaeton" aria-hidden="true" />
+            <VisitorCounter />
+          </div>
 
           <div className="footer-centre">
             <p className="footer-credits">COPYRIGHT © 2026 SRIHITH JARABANA. ALL RIGHTS RESERVED.</p>
@@ -51,11 +63,11 @@ export default function Footer() {
             <p className="footer-updated">
               LAST UPDATED <time dateTime={buildInfo.date}>{buildInfo.date}</time>
               {buildInfo.exact && buildInfo.sha && (
-                <span className="footer-updated__sha"> · {buildInfo.sha}</span>
+                <span className="footer-updated__sha"> <Sep /> {buildInfo.sha}</span>
               )}
               {/* The only route not in the nav, so this is the only way to
                   find it that isn't typing the URL. */}
-              <span className="footer-updated__sha"> · </span>
+              <span className="footer-updated__sha"> <Sep /> </span>
               <Link className="footer-index" to="/sitemap">INDEX OF /</Link>
             </p>
           </div>
@@ -63,10 +75,13 @@ export default function Footer() {
           {/* Both readings live in the DOM, so a screen reader gets the Latin
               and its translation without needing the hover state that reveals
               the second one visually. */}
-          <p className="footer-motto" tabIndex={0}>
-            <span className="footer-motto__latin">Crescere est resurgere</span>
-            <span className="footer-motto__english">To grow is to rise again</span>
-          </p>
+          <div className="footer-side footer-side--end">
+            <span className="footer-art footer-art--phoenix" aria-hidden="true" />
+            <p className="footer-motto" tabIndex={0}>
+              <span className="footer-motto__latin">Crescere est resurgere</span>
+              <span className="footer-motto__english">To grow is to rise again</span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

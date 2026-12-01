@@ -4,6 +4,7 @@ import StationHeader from '../components/StationHeader';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { routeMeta } from '../data/routeMeta';
 import './projects/index.css';
+import { withSeps } from '../utils/seps';
 
 /* A link is a {href, text} pair rather than the old parallel
    link/linkText/repo/repoLinkText/devpost fields: several cards now carry three
@@ -209,6 +210,20 @@ const projects: Project[] = [
     logo: '/PlotONPreview.png',
     status: 'IN THE LAB',
     credit: 'shipped under FI99 Inc. · with Omar Badawy',
+  },
+  {
+    key: 'toronto-atlas',
+    section: 'selected',
+    name: 'Toronto by SJ and MK',
+    description:
+      "A place book and night map of Toronto, kept by two roommates: the bookshop on Bloor, the corner a photo only makes sense on. Either of us can add a place; a place holds many visits, and when we remember the same night differently there's room for both accounts. Drafts and private notes stay between us until both of us publish.",
+    stack: ['Python', 'JavaScript', 'SQLite'],
+    links: [
+      { href: 'https://atlas.jarabana.com/toronto', text: 'Open the map ↗' },
+      { href: 'https://atlas.jarabana.com/toronto/book', text: 'Read the place book ↗' },
+    ],
+    status: 'LIVE',
+    credit: 'with Mohid Khan',
   },
   {
     key: 'courtiq',
@@ -459,7 +474,7 @@ function MetricLine({ metric }: { metric?: Metric }) {
       <span className="proj-metric__value">{metric.value}</span>
       <span className="proj-metric__label">
         {metric.label}
-        {metric.note && <span className="proj-metric__note">{metric.note}</span>}
+        {metric.note && <span className="proj-metric__note">{withSeps(metric.note)}</span>}
       </span>
     </p>
   );
@@ -495,7 +510,7 @@ function IndexRow({ n, name, level: Heading = 'h3', status, statusLabel, logo, c
           <Heading className="proj-row__name">{name}</Heading>
           <Status status={status} label={statusLabel} />
         </div>
-        {credit && <p className="proj-credit">{credit}</p>}
+        {credit && <p className="proj-credit">{withSeps(credit)}</p>}
         <MetricLine metric={metric} />
         <p className="proj-row__desc">{description}</p>
         <Stack stack={stack} />
@@ -544,7 +559,7 @@ function CaseRow({ project }: { project: Project }) {
           <Status status={project.status} label={project.statusLabel} />
         </p>
         <h3 className="case__name">{project.name}</h3>
-        {project.credit && <p className="proj-credit">{project.credit}</p>}
+        {project.credit && <p className="proj-credit">{withSeps(project.credit)}</p>}
         <MetricLine metric={project.metric} />
         <p className="case__desc">{project.description}</p>
         <Stack stack={project.stack} />
@@ -579,7 +594,7 @@ function CaseRow({ project }: { project: Project }) {
   );
 }
 
-function ShelfHead({ label, blurb, count }: { label: string; blurb: string; count?: number }) {
+function ShelfHead({ label, blurb, count, toggle }: { label: string; blurb: string; count?: number; toggle?: boolean }) {
   return (
     <div className="proj-shelf__head">
       <h2 className="proj-shelf__label">{label}</h2>
@@ -587,6 +602,13 @@ function ShelfHead({ label, blurb, count }: { label: string; blurb: string; coun
         {blurb}
         {count !== undefined && <span className="proj-shelf__count">{count}</span>}
       </span>
+      {/* Show / Hide on a <details> summary; the words come from CSS, off
+          the [open] state, so no state is needed here. */}
+      {toggle && (
+        <span className="proj-archive__toggle" aria-hidden="true">
+          <span className="chev chev--down" />
+        </span>
+      )}
     </div>
   );
 }
@@ -647,7 +669,7 @@ export default function Projects() {
             knows they are looking at old work. */}
         <details className="proj-shelf proj-archive">
           <summary>
-            <ShelfHead label={archive.label} blurb={archive.blurb} count={archive.items.length} />
+            <ShelfHead label={archive.label} blurb={archive.blurb} count={archive.items.length} toggle />
           </summary>
           <ol className="proj-index">{archive.items.map(rowOf)}</ol>
         </details>

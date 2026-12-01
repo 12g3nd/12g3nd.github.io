@@ -246,6 +246,7 @@ const FACES = [
   '400 16px "Source Serif 4"',
   '600 16px "Source Serif 4"',
   'italic 400 16px "Source Serif 4"',
+  '400 16px Nabla',
 ];
 
 /**

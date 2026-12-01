@@ -21,7 +21,7 @@ type Line = {
 // reflects the actual hour the page booted.
 function buildLines(lateNight: boolean): Line[] {
   return [
-    { text: 'SJ.EXE · POWER-ON SELF TEST', strong: true },
+    { text: 'SJ.EXE :: POWER-ON SELF TEST', strong: true },
     { text: 'BIOS v0.3.0 — Rotman Commerce build', dim: true },
     { spacer: true },
     { text: '> initializing kernel ............', tag: 'OK', tone: 'ok' },
@@ -142,7 +142,7 @@ export default function BootSequence({ onDone }: { onDone: () => void }) {
             finish.current();
           }}
         >
-          [ SKIP ▸ ]
+          [ SKIP ]
         </button>
       </div>
     </div>

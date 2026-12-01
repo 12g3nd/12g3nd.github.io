@@ -8,6 +8,7 @@ import useGuestbook from '../hooks/useGuestbook';
 import GuestbookCard from '../components/GuestbookCard';
 import GuestbookForm from '../components/GuestbookForm';
 import './guestbook/index.css';
+import Sep from '../components/Sep';
 
 /* Three rows of the three-up grid. */
 const PAGE_SIZE = 9;
@@ -88,7 +89,7 @@ export default function Guestbook() {
         <div className="page-tools guestbook-tools" ref={logRef}>
           <div className="page-tools__group">
             <h2>The log</h2>
-            <span>{loading ? '· · ·' : `${count} ${count === 1 ? 'entry' : 'entries'}`}</span>
+            <span>{loading ? <span aria-label="Loading"><Sep /> <Sep /> <Sep /></span> : `${count} ${count === 1 ? 'entry' : 'entries'}`}</span>
           </div>
           <div className="page-tools__group">
             <button
@@ -165,7 +166,7 @@ export default function Guestbook() {
               // The observer loads as you near the end; the button is for
               // keyboards, and for anything that never scrolls.
               <button type="button" className="gb-pager__step" onClick={() => setShown((n) => Math.min(n + PAGE_SIZE, count))}>
-                Load more · {Math.min(shown, count)} of {count}
+                Load more <Sep /> {Math.min(shown, count)} of {count}
               </button>
             ) : (
               <span>That's everyone. {count} entries.</span>

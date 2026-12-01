@@ -35,6 +35,9 @@ const GOOGLE_CSS =
   '&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800' +
   '&family=Source+Serif+4:ital,wght@0,400;0,600;1,400' +
   '&family=Space+Mono:wght@400;700' +
+  // A colour font (COLRv1): isometric, extruded letters for the one claim
+  // in the hero. Its colours are overridden with font-palette in cards.css.
+  '&family=Nabla' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

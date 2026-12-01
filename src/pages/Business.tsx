@@ -4,6 +4,7 @@ import StationHeader from '../components/StationHeader';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { routeMeta } from '../data/routeMeta';
 import './Business.css';
+import { withSeps } from '../utils/seps';
 
 /* The business / finance pillar, framed as business.xlsx — a read-only
    workbook. Every claim here is one a reader could check against resume.pdf,
@@ -251,7 +252,7 @@ export default function Business() {
                     <span className="xls-gut">{i + 1}</span>
                     <span className="xls-cell xls-cell--dim">{r.ref}</span>
                     <span className="xls-cell xls-cell--key">
-                      {r.title}
+                      {withSeps(r.title)}
                       <span className="xls-chip">{r.chip}</span>
                     </span>
                     <span className="xls-cell xls-cell--links">
@@ -344,7 +345,7 @@ export default function Business() {
               <h2 className="xls-strip__label">Desk</h2>
               <ul className="xls-desk">
                 {desk.map((d) => (
-                  <li key={d}><span className="xls-desk__bullet">&gt;</span> {d}</li>
+                  <li key={d}><span className="xls-desk__bullet">&gt;</span> {withSeps(d)}</li>
                 ))}
               </ul>
             </div>

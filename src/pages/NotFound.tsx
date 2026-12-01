@@ -9,7 +9,7 @@ import './NotFound.css';
 export default function NotFound() {
   const location = useLocation();
   useDocumentMeta(
-    '404 · KERNEL PANIC',
+    '404: KERNEL PANIC',
     "That route isn't mounted on SJ.EXE."
   );
 

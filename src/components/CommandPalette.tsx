@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { applyTheme, getTheme } from '../utils/theme';
 import './CommandPalette.css';
+import Sep from './Sep';
 
 type Item = {
   id: string;
@@ -127,7 +128,7 @@ export default function CommandPalette() {
     >
       <div className="cmdk__panel">
         <div className="cmdk__chrome">
-          <span className="cmdk__chrome-label">SJ.EXE ▸ run</span>
+          <span className="cmdk__chrome-label">SJ.EXE <span className="chev" aria-hidden="true" /> run</span>
           <span className="cmdk__chrome-esc">esc</span>
         </div>
         <div className="cmdk__inputrow">
@@ -162,7 +163,7 @@ export default function CommandPalette() {
             </li>
           ))}
         </ul>
-        <div className="cmdk__footer">↑/↓ select · ↵ run · esc close</div>
+        <div className="cmdk__footer">↑/↓ select <Sep /> ↵ run <Sep /> esc close</div>
       </div>
     </div>,
     document.body

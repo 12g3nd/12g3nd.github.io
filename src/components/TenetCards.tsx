@@ -4,7 +4,8 @@ import './TenetCards.css';
 
 /**
  * The tenets as trading cards: a coloured frame in a nav line colour, a title
- * bar, the number as the card's "art", a type line, the tenet as the card text.
+ * bar, a photo printed in the card's colour with the number over it as the
+ * card's art, a type line, the tenet as the card text.
  * Everything is on the front, so nothing has to be flipped to be read.
  *
  * The holo is three layers: a foil band across the art window, a fainter one
@@ -19,20 +20,23 @@ const TENETS = [
     title: 'The false equivalence',
     type: 'On feeling',
     line: 'var(--line-projects)',
-    body: "Being content ≠ being happy. Content means nothing hurts. Happy means something's alive. The dangerous part is how similar they feel from the inside.",
+    photo: '/tenets/01-feeling.jpg',
+    body: "Being content ≠ being happy. Content means nothing hurts while happy means something's there. The dangerous part is how similar they feel from the inside.",
   },
   {
     n: '02',
     title: 'The mundane entertained',
     type: 'On attention',
     line: 'var(--line-business)',
-    body: 'Trying to never be bored is a mistake. A commute, a queue, a slow Tuesday afternoon. Anything gets interesting if you stare at it long enough.',
+    photo: '/tenets/02-attention.jpg',
+    body: "Trying to never be bored is a mistake. A commute, a queue, a slow Tuesday afternoon. Anything gets interesting if you stare at it long enough, even if it's not the thing you're staring at.",
   },
   {
     n: '03',
     title: 'The alternative hypothesis',
     type: 'On change',
     line: 'var(--line-travel)',
+    photo: '/tenets/03-change.jpg',
     body: 'The plan will change. What matters is whether you change with it or stand there mourning past potential. "Life, uh, finds a way."',
   },
 ] as const;
@@ -81,6 +85,10 @@ function TenetCard({ tenet }: { tenet: (typeof TENETS)[number] }) {
           <span>v0.3</span>
         </header>
         <div className="tcard__art" aria-hidden="true">
+          {/* A real photograph, printed in the card's ink: greyscale under a
+              colour wash, then the dot screen over both, so three different
+              photos still read as one set. */}
+          <img className="tcard__photo" src={tenet.photo} alt="" loading="lazy" decoding="async" width="760" height="317" />
           <span className="tcard__foil" />
           <b>{tenet.n}</b>
         </div>

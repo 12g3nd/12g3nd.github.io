@@ -93,7 +93,6 @@ export default function BeliefMagnets() {
         ))}
       </ul>
       <p className="magnets__hint">
-        the words come off. rearrange at will.{' '}
         <button type="button" className="magnets__reset" onClick={() => setResets((n) => n + 1)}>
           reset here.
         </button>

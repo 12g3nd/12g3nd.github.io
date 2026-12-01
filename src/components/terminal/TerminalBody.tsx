@@ -18,7 +18,7 @@ export default function TerminalBody({ t }: { t: Terminal }) {
           <span className="terminal-cursor">_</span>
         </span>
         <span className="terminal-hint" aria-hidden="true">
-          {t.nudge ? '▸ dbl-click & type `help`' : '▸ dbl-click'}
+          {t.nudge ? 'dbl-click & type `help`' : 'dbl-click'}
         </span>
       </>
     );
@@ -54,7 +54,7 @@ export default function TerminalBody({ t }: { t: Terminal }) {
             onClick={() => t.setExpanded(true)}
             aria-label="Expand output"
           >
-            ▸ Expand
+            <span className="chev chev--down" />Expand
           </button>
         </>
       )}
@@ -68,7 +68,7 @@ export default function TerminalBody({ t }: { t: Terminal }) {
             onClick={() => t.setExpanded(false)}
             aria-label="Collapse output"
           >
-            ▸ Collapse
+            <span className="chev chev--up" />Collapse
           </button>
           <span className="terminal-output terminal-output--block">{t.output}</span>
         </>

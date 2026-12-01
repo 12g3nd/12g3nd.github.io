@@ -183,7 +183,7 @@ export default function useTerminal() {
 
     switch (cmd) {
       case 'help':
-        setOutput('nav: projects · business · media · travel · poetry · blog · home  |  try: whoami · cat beliefs.txt · uptime · resume · sudo hire-me · ls · clear · exit  |  ↑/↓ = history · tab = autocomplete  |  (some commands are undocumented. poke around.)');
+        setOutput('nav: projects, business, media, travel, poetry, blog, home  |  try: whoami, cat beliefs.txt, uptime, resume, sudo hire-me, ls, clear, exit  |  ↑/↓ = history, tab = autocomplete  |  (some commands are undocumented. poke around.)');
         break;
       case 'whoami':
         setOutput(`srihith jarabana — businessman by craft. ${age()}. probably overthinking something.`);
@@ -197,7 +197,7 @@ export default function useTerminal() {
         setOutput('art is political. business is personal. technology is philosophy.');
         break;
       case 'uptime':
-        setOutput(`online since 2007 · ${age()} yrs · 0 full crashes (a few close calls maybe)`);
+        setOutput(`online since 2007, ${age()} yrs, 0 full crashes (a few close calls maybe)`);
         break;
       case 'resume':
       case 'cat resume':
@@ -216,10 +216,10 @@ export default function useTerminal() {
       case 'hire-me --serious':
         setOutput(
           [
-            'srihith jarabana · availability report',
+            'srihith jarabana :: availability report',
             '----------------------------------------',
             'status    : open to summer 2027 internships',
-            'seeking   : finance · quant research · IB / PE',
+            'seeking   : finance, quant research, IB / PE',
             'strengths : modeling, writing, building (this site, e.g.)',
             'résumé    : type `resume` to open the pdf',
             'reach me  : srihith.jarabana@mail.utoronto.ca',
@@ -233,7 +233,7 @@ export default function useTerminal() {
       case 'rootbeer':
         setOutput(
           [
-            '== ROOTBEER.LOG · field notes, unscientific ==',
+            '== ROOTBEER.LOG :: field notes, unscientific ==',
             '1. A&W (on tap)        ★★★★★  the benchmark. creamy, correct.',
             '2. Barq\'s              ★★★★☆  the bite. respect the caffeine.',
             '3. Mug                 ★★★★☆  reliable. fridge staple.',

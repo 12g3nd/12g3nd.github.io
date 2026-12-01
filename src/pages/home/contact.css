@@ -1,8 +1,7 @@
 /* Connect stands on a station platform: poured concrete (two layers of real
    noise, a fine grain and broad stains, rather than a drawn pattern) running
-   to the platform edge, which is the yellow tactile strip and its white
-   safety line along the bottom. The ticket is the thing you'd find dropped
-   on it. */
+   to the platform edge along the bottom. The ticket is the thing you'd find
+   dropped on it. */
 .contact-section {
   /* Clear the sticky nav when a /#connect link scrolls here. */
   scroll-margin-top: 100px;
@@ -20,7 +19,7 @@
 /* Room for the platform edge under the ticket; doubled class to outrank the
    shared .section padding at every breakpoint. */
 .section.contact-section {
-  padding-bottom: calc(3rem + 40px);
+  padding-bottom: calc(3rem + 64px);
 }
 
 .theme-light .contact-section {
@@ -32,22 +31,64 @@
   background-blend-mode: soft-light, soft-light;
 }
 
-/* The platform edge: a white safety line, then a strip of raised tactile
-   domes in safety yellow, then the drop to the track. */
-.contact-section::after {
-  content: '';
+/* Barricade tape over the seam with the footer. Laid on top of the border
+   rather than inside the section, so it reads as stretched across the gap:
+   the section is lifted over the footer to let the tape's lower half show,
+   and clipped sideways (clip, not hidden, so nothing becomes a scroll box)
+   so the ends can run off the page. */
+.contact-section {
+  z-index: 1;
+  overflow-x: clip;
+}
+
+.caution {
+  position: absolute;
+  left: -60px;
+  right: -60px;
+  bottom: -24px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.caution__tape {
+  --tape: #f6cf1c;
+  --tape-ink: #15120a;
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 40px;
-  z-index: -1;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 2.4em;
+  height: 32px;
+  padding: 0 1.2em;
+  white-space: nowrap;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  /* Plastic film: a soft sheen across the middle, darker at the edges
+     where it curls, and a few slack creases where it was pulled. */
   background:
-    linear-gradient(#f2efe6, #f2efe6) top / 100% 4px no-repeat,
-    linear-gradient(transparent 0 6px, rgba(0, 0, 0, 0.25) 6px 7px, transparent 7px) top / 100% 100% no-repeat,
-    radial-gradient(circle at 40% 35%, #fff2a8 0 1.6px, #e9c21f 2px 4.6px, rgba(0, 0, 0, 0.35) 5.4px, transparent 6px) 6px 10px / 16px 14px,
-    linear-gradient(to bottom, #d9b11a, #c49c12);
-  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.18), transparent 22%, rgba(255, 255, 255, 0.22) 46%, transparent 60%, rgba(0, 0, 0, 0.2)),
+    linear-gradient(100deg, transparent 0 18%, rgba(0, 0, 0, 0.07) 18.4% 19%, transparent 19.6% 52%, rgba(255, 255, 255, 0.12) 52.3% 53%, transparent 53.6% 77%, rgba(0, 0, 0, 0.06) 77.3% 78%, transparent 78.5%),
+    var(--tape);
+  color: var(--tape-ink);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
+}
+
+/* Two lengths crossing in the middle at opposite angles, so the X is
+   centred on the page whatever its width. The second is offset along its
+   length so its words do not mirror the first's. */
+.caution__tape--a {
+  transform: rotate(-2.2deg);
+}
+
+.caution__tape--b {
+  transform: rotate(2.2deg);
+  padding-left: 3.4em;
 }
 
 /* Where the floor meets the section above: a soft shade, nothing more. */
@@ -354,6 +395,20 @@
 
 /* ── Phones: the stub tears off the bottom instead of the side ───────────── */
 @media (max-width: 720px) {
+  /* A narrow screen gives the X no room to open; flatten the angles. */
+  .caution__tape--a {
+    transform: rotate(-4deg);
+  }
+
+  .caution__tape--b {
+    transform: rotate(4deg);
+  }
+
+  .caution__tape {
+    font-size: 16px;
+    height: 28px;
+  }
+
   .ticket {
     grid-template-columns: minmax(0, 1fr);
   }

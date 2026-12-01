@@ -79,8 +79,10 @@
   display: none;
 }
 
-.proj-archive > summary .proj-shelf__head::after {
-  content: 'Show ▾';
+.proj-archive__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -89,8 +91,19 @@
   color: var(--accent-primary);
 }
 
-.proj-archive[open] > summary .proj-shelf__head::after {
-  content: 'Hide ▴';
+.proj-archive__toggle::before {
+  content: 'Show';
+}
+
+.proj-archive[open] .proj-archive__toggle::before {
+  content: 'Hide';
+}
+
+/* The drawn chevron (.chev, Navigation.css) in place of a font triangle;
+   it flips to point up when the shelf is open. */
+.proj-archive[open] .proj-archive__toggle .chev {
+  transform: rotate(-45deg);
+  margin-bottom: -0.1em;
 }
 
 .proj-archive > summary:hover .proj-shelf__label {

@@ -72,7 +72,7 @@ export default function PillarsMenu() {
         onClick={() => setOpen((v) => !v)}
         onKeyDown={onButtonKey}
       >
-        PILLARS <span className="pillars__caret" aria-hidden="true">▾</span>
+        PILLARS <span className="pillars__caret" aria-hidden="true"><span className="chev chev--down" /></span>
       </button>
       {open && (
         <ul className="pillars__menu" id={menuId} role="menu" aria-label="Pillars" onKeyDown={onMenuKey}>

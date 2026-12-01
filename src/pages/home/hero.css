@@ -201,6 +201,17 @@
   margin-top: 1.5rem;
 }
 
+.name-stars-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* See the filter in Home.tsx: specks of cream wherever the name is red. */
+.hero-name {
+  filter: url(#name-stars);
+}
+
 .giant-text h1 {
   font-family: var(--font-display);
   font-size: clamp(4rem, 10vw, 10rem);
@@ -312,11 +323,108 @@
 }
 
 .phonetic-text {
+  /* Above the name. The star filter on .hero-name makes it a stacking
+     context whose filter region reaches down over this line (so drifted
+     stars never show an edge), and Firefox hit-tests that region: without
+     this the speaker button could be seen but not clicked. */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
   font-family: var(--font-mono);
   font-size: clamp(1rem, 2vw, 1.5rem);
   color: var(--text-faint);
   margin-top: 0.5rem;
   letter-spacing: 0.05em;
+}
+
+/* The speaker after the phonetic line: the same faint colour until hovered,
+   the accent while it plays, the waves pulsing outward in turn. Sized in em
+   so it scales with the line, and no taller than the text, so its hover ring
+   stays clear of the name above. On touch screens an invisible ::after
+   widens the tap area to 44px without making the ring bigger. */
+.say-name {
+  position: relative;
+  /* Flex centring lines the button up with the line box, but the phonetic
+     text is mostly lowercase, so its visual middle sits lower than the box's.
+     Measured at 24px: the icon sat 2px high. In em, so it holds at every
+     size. */
+  top: 0.09em;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.15em;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  /* Buttons do not inherit the text size; this one is sized off the line. */
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.say-name svg {
+  width: 0.7em;
+  height: 0.7em;
+  overflow: visible;
+}
+
+.say-name__cone {
+  fill: currentColor;
+}
+
+.say-name__wave {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.say-name:hover,
+.say-name:focus-visible {
+  color: var(--accent-primary);
+  border-color: rgba(var(--accent-rgb), 0.4);
+}
+
+.say-name.is-playing {
+  color: var(--accent-primary);
+}
+
+.say-name.is-playing .say-name__wave {
+  animation: say-wave 0.9s ease-in-out infinite;
+}
+
+.say-name.is-playing .say-name__wave--2 {
+  animation-delay: 0.2s;
+}
+
+@keyframes say-wave {
+  50% { opacity: 0.2; }
+}
+
+@media (pointer: coarse) {
+  .say-name::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .say-name {
+    transition: none;
+  }
+
+  .say-name.is-playing .say-name__wave {
+    animation: none;
+  }
 }
 
 @media (max-width: 768px) {

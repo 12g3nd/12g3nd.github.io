@@ -8,6 +8,7 @@ import NotFound from './NotFound';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { pageOf, poemBySlug, poemNeighbours, poemsSorted } from '../data/poems';
 import './poetry/index.css';
+import Sep from '../components/Sep';
 
 /**
  * One poem on its own route, so a single piece can be linked, shared and
@@ -21,7 +22,7 @@ export default function PoemPage() {
 
   // Called unconditionally (rules of hooks); falls back for the missing case.
   useDocumentMeta(
-    poem ? `${poem.title} · Srihith Jarabana` : 'Not Found · Srihith Jarabana',
+    poem ? `${poem.title} ✦ Srihith Jarabana` : 'Not Found ✦ Srihith Jarabana',
     poem?.blurb
   );
 
@@ -66,7 +67,7 @@ export default function PoemPage() {
           <div className="doc-viewer">
             <div className="doc-viewer__chrome">
               <span className="doc-viewer__filename">{poem.slug}.pdf</span>
-              <span className="doc-viewer__meta">1 page · serif</span>
+              <span className="doc-viewer__meta">1 page <Sep /> serif</span>
             </div>
             <div className="doc-viewer__pages">
               <Reveal>

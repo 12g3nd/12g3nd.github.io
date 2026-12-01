@@ -24,11 +24,17 @@ const JOBS = [
   // source, output, square crop (left, top, size), line colour, gamma
   { src: 'scripts/fixtures/blogroll-skyler.png', out: 'public/blogroll/skyler-xiao.png', crop: [110, 90, 450], line: [168, 113, 63], gamma: 1.0 },
   { src: 'scripts/fixtures/blogroll-aryan.webp', out: 'public/blogroll/aryan-thakur.png', crop: [180, 40, 480], line: [255, 95, 162], gamma: 0.85 },
+  { src: 'scripts/fixtures/blogroll-mohid.webp', out: 'public/blogroll/mohid-khan.png', crop: [340, 230, 620], line: [0, 165, 79], gamma: 1.25, clahe: true },
+  { src: 'scripts/fixtures/blogroll-joseph.webp', out: 'public/blogroll/joseph-dias.png', crop: [200, 40, 740], line: [245, 128, 37], gamma: 1.0 },
 ];
 
-for (const { src, out, crop: [left, top, size], line, gamma } of JOBS) {
-  const { data } = await sharp(src)
-    .extract({ left, top, width: size, height: size })
+for (const { src, out, crop: [left, top, size], line, gamma, clahe } of JOBS) {
+  // A face lit from one side by a phone screen has its detail in a narrow band
+  // of mid-tones; local equalisation spreads that band before the dither
+  // flattens it into three inks.
+  let img = sharp(src).extract({ left, top, width: size, height: size }).greyscale();
+  if (clahe) img = sharp(await img.clahe({ width: 96, height: 96, maxSlope: 3 }).toBuffer());
+  const { data } = await img
     .resize(N, N)
     .greyscale()
     .normalise()

@@ -1,0 +1,30 @@
+/* The Y2K four-point star, as a mask so it takes currentColor. Sized in em
+   so it scales with whatever text it sits in, and dimmed a little so it
+   separates without competing with the words. */
+.sep {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin: 0 0.1em;
+  vertical-align: 0.02em;
+  background-color: currentColor;
+  opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-3 3-.8 10 0 3 .8.8 3 0 10-.8 3-3 .8-10 0-3-.8-.8-3 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-3 3-.8 10 0 3 .8.8 3 0 10-.8 3-3 .8-10 0-3-.8-.8-3 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Print has no masks to speak of in some engines; a plain slash survives. */
+@media print {
+  .sep {
+    width: auto;
+    height: auto;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+    opacity: 1;
+  }
+
+  .sep::before {
+    content: '/';
+  }
+}

@@ -173,7 +173,7 @@ export default function Navigation() {
         <TerminalBody t={t} />
         {!t.commandMode && (
           <span className="terminal-mobile-hint" aria-hidden="true">
-            {t.nudge ? '▸ tap & type `help`' : '▸ tap to type'}
+            {t.nudge ? 'tap & type `help`' : 'tap to type'}
           </span>
         )}
         <NavUtils placement="row" />

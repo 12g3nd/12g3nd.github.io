@@ -409,6 +409,10 @@
   overflow: hidden;
   max-width: 1000px;
   position: relative; /* anchor for the .terminal-hint affordance */
+  /* A fixed height, not one taken from the content: between phrases the
+     typewriter empties its line, and an empty line is shorter than a full one,
+     so the whole nav twitched by five pixels every few seconds. */
+  height: 38px;
 }
 
 .terminal-header-box {
@@ -520,6 +524,7 @@
    Long, formatted responses drop below the prompt row instead of clipping to
    one ellipsised line. The box grows to fit and the prompt+input stay on line 1. */
 .terminal-header-box--multiline {
+  height: auto;
   align-items: flex-start;
   white-space: normal;
   overflow: visible;
@@ -602,12 +607,19 @@
     width: 100%;
     /* The command line is the heart of the site; on mobile this strip is its
        only entry point, so give it a proper ≥44px tap target. */
-    min-height: 44px;
     box-sizing: border-box;
+    line-height: 1.5;
+    /* Room for two lines of the typewriter at all times. Its phrases wrap
+       here, and a row sized to its text grew a line and shrank back with
+       every phrase, nudging the whole page. Two lines measure 3lh, not 2,
+       because the block cursor on the last line stands taller than the text.
+       Padding is the row's own and changes by breakpoint, hence the var. */
+    --row-pad: 0.5rem;
+    min-height: max(44px, calc(3lh + 2 * var(--row-pad) + 1px));
     background-color: var(--bg-surface);
     border: 1px dotted rgba(var(--accent-rgb), 0.3);
     border-top: none;
-    padding: 0.5rem 1rem;
+    padding: var(--row-pad) 1rem;
     font-family: var(--font-mono);
     font-size: 11px;
     white-space: normal;
@@ -681,7 +693,7 @@
 
   .terminal-mobile-row {
     font-size: 11px;
-    padding: 0.35rem 1rem;
+    --row-pad: 0.35rem;
   }
 }
 
@@ -709,7 +721,8 @@
 
   .terminal-mobile-row {
     font-size: 10px;
-    padding: 0.3rem 0.75rem;
+    --row-pad: 0.3rem;
+    padding-inline: 0.75rem;
   }
 }
 
@@ -765,4 +778,29 @@
 body.party-mode .nav-brand {
   display: inline-block;
   animation: nav-brand-wave 0.8s ease-in-out infinite;
+}
+
+/* The site's own pointer, in place of the ▸ glyph. That character comes from
+   whichever fallback font has it, so it rendered at a different weight and
+   baseline on every system and read as a stray emoji. Two borders on a box
+   draw the same idea in the accent colour, at the size the text around it is. */
+.chev {
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin: 0 0.45em 0.08em 0.1em;
+  vertical-align: middle;
+}
+
+.chev--down {
+  transform: rotate(135deg);
+  margin-bottom: 0.3em;
+}
+
+.chev--up {
+  transform: rotate(-45deg);
+  margin-bottom: -0.1em;
 }

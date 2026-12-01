@@ -57,7 +57,7 @@
   gap: 14px;
 }
 
-.blogroll a {
+.blogroll > li > a {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr) auto;
   gap: 16px;
@@ -69,8 +69,8 @@
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.blogroll a:hover,
-.blogroll a:focus-visible {
+.blogroll > li > a:hover,
+.blogroll > li > a:focus-visible {
   border-color: var(--accent-primary);
   background-color: rgba(var(--accent-rgb), 0.05);
 }
@@ -118,6 +118,55 @@
   white-space: nowrap;
 }
 
+/* Roommates: the same tile, with their other platforms on a strip hung
+   under it, so the card is still one link and the rest are small. */
+.blogroll__shelf {
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  /* Set as written: "r00mates" is lowercase on purpose. */
+  color: var(--text-faint);
+}
+
+.blogroll--roommates {
+  margin-top: 0.75rem;
+}
+
+.blogroll__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 7px 18px 8px 86px;
+  border: 1px solid rgba(var(--text-rgb), 0.2);
+  border-top: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blogroll__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+
+.blogroll__more a::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tile);
+}
+
+.blogroll__more a:hover,
+.blogroll__more a:focus-visible {
+  color: var(--accent-primary);
+}
+
 .blogroll__note {
   margin-top: 1rem;
   font-family: var(--font-reading);
@@ -138,7 +187,7 @@
 
 @media (max-width: 480px) {
   /* The domain moves under the name rather than squeezing it. */
-  .blogroll a {
+  .blogroll > li > a {
     grid-template-columns: 44px minmax(0, 1fr);
     gap: 12px;
     padding: 14px;
@@ -155,6 +204,10 @@
 
   .blogroll__domain {
     grid-column: 2;
+  }
+
+  .blogroll__more {
+    padding-left: 14px;
   }
 }
 

@@ -727,6 +727,22 @@
   color: var(--tsj);
 }
 
+.travel-index__atlas {
+  display: inline-block;
+  margin: -0.2rem 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: rgba(var(--text-rgb), 0.3);
+  text-underline-offset: 3px;
+}
+
+.travel-index__atlas:hover,
+.travel-index__atlas:focus-visible {
+  color: var(--accent-primary);
+}
+
 /* ── Responsive ───────────────────────────────────────────── */
 @media (max-width: 1080px) {
   /* The train goes above the text once there is no room beside it. */

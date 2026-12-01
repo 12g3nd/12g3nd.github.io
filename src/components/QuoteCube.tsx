@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import './QuoteCube.css';
 
 /**
@@ -34,17 +34,74 @@ const CC_BY_4 = 'https://creativecommons.org/licenses/by/4.0/';
 const CC_BY_SA_4 = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const CC_BY_2 = 'https://creativecommons.org/licenses/by/2.0/';
 
-/* A leading aside, "(Probably not) Aristotle", goes on its own small line
-   above the name, so the plate is a name and not a sentence wrapping three
-   ways in a narrow column. */
-function Byline({ by }: { by: string }) {
+/* The name fills the space beside the portrait: one word per line, all at
+   the size that lets the longest word span the width (--n, its letter count,
+   drives the size in QuoteCube.css). A leading aside, "(Probably not)
+   Aristotle", goes on its own small line above, so the plate is a name and
+   not a sentence. The link arrow rides on the last word. */
+function Byline({ by, arrow }: { by: string; arrow?: boolean }) {
   const m = /^(\([^)]*\))\s*(.+)$/.exec(by);
-  if (!m) return <>{by}</>;
+  const name = m ? m[2] : by;
+  const words = name.split(' ');
+  const n = Math.max(...words.map((w) => w.length));
   return (
     <>
-      <span className="qcube__aside">{m[1]}</span>
-      {m[2]}
+      <span className="qcube__rule" aria-hidden="true" />
+      {m && <span className="qcube__aside">{m[1]}</span>}
+      <FitName n={n}>
+        {words.map((w, i) => (
+          <span key={i} className="qcube__word">
+            {w}
+            {arrow && i === words.length - 1 && <span className="qcube__arrow" aria-hidden="true">↗</span>}
+          </span>
+        ))}
+      </FitName>
     </>
+  );
+}
+
+/* Width sets the size (CSS); height is then filled by stretching the name
+   up from its baseline until it meets the rule. Anton is a condensed poster
+   face, so a taller cut reads as an extra-condensed weight rather than as
+   distortion. Held between 0.8 (a short name set big enough to fill the
+   width may run a little tall) and 1.6, past which it stops reading as
+   type. A scale,
+   not a font size, so the measurement cannot feed back into the layout. */
+function FitName({ n, children }: { n: number; children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.closest('figcaption');
+    if (!el || !box) return;
+    const fit = () => {
+      const pad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+      let above = 0;
+      for (let sib = el.previousElementSibling; sib; sib = sib.previousElementSibling) {
+        const cs = getComputedStyle(sib);
+        above += (sib as HTMLElement).offsetHeight + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+      }
+      const room = box.clientHeight - pad - above;
+      const k = Math.min(1.6, Math.max(0.8, room / el.offsetHeight));
+      const on = Math.abs(k - 1) > 0.01;
+      el.style.transform = on ? `scaleY(${k.toFixed(3)})` : '';
+      // The stretch grows upward without moving the layout, so anything
+      // above the name (the rule, the "(Probably not)" aside) is lifted by
+      // the same amount, or the name would grow over it.
+      const lift = on ? `translateY(${(-(k - 1) * el.offsetHeight).toFixed(1)}px)` : '';
+      for (let sib = el.previousElementSibling; sib; sib = sib.previousElementSibling) {
+        (sib as HTMLElement).style.transform = lift;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <span ref={ref} className="qcube__name" style={{ '--n': n } as CSSProperties}>
+      {children}
+    </span>
   );
 }
 
@@ -262,7 +319,7 @@ export default function QuoteCube() {
                     <blockquote>“{q.text}”</blockquote>
                     {q.image && <img src={q.image} alt="" className="qcube__img" loading="lazy" decoding="async" draggable={false} />}
                     <figcaption>
-                      {q.href ? <a href={q.href} target="_blank" rel="noopener noreferrer"><Byline by={q.by} /> ↗</a> : <Byline by={q.by} />}
+                      {q.href ? <a href={q.href} target="_blank" rel="noopener noreferrer"><Byline by={q.by} arrow /></a> : <Byline by={q.by} />}
                     </figcaption>
                   </>
                 ) : (

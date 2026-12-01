@@ -8,6 +8,7 @@ import useDocumentMeta from '../hooks/useDocumentMeta';
 import { routeMeta } from '../data/routeMeta';
 import { poemsSorted } from '../data/poems';
 import './poetry/index.css';
+import Sep from '../components/Sep';
 
 export default function Poetry() {
   const [compactMode, setCompactMode] = useState(false);
@@ -61,7 +62,7 @@ export default function Poetry() {
           <div className="doc-viewer">
             <div className="doc-viewer__chrome">
               <span className="doc-viewer__filename">POETRY.pdf</span>
-              <span className="doc-viewer__meta">{total + 2} pages · serif</span>
+              <span className="doc-viewer__meta">{total + 2} pages <Sep /> serif</span>
             </div>
             <div className="doc-viewer__pages">
               {/* Title page — same paper stock, unnumbered like real front matter.

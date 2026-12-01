@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './NowPlaying.css';
+import Sep from './Sep';
 
 /* The now-playing Worker (nowplaying/, see DEPLOY.md there). Until it is
    deployed this fails quietly and the turntable sits still. */
@@ -105,7 +106,7 @@ export default function NowPlaying() {
                 ) : (
                   now.last.track
                 )}{' '}
-                · {now.last.artists}
+                <Sep /> {now.last.artists}
               </p>
             )}
           </>

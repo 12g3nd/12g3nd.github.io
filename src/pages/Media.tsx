@@ -8,6 +8,8 @@ import NowPlaying from '../components/NowPlaying';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { routeMeta } from '../data/routeMeta';
 import './Media.css';
+import Sep from '../components/Sep';
+import { withSeps, plainSeps } from '../utils/seps';
 
 /* Two walls, deliberately. The shelves are all-time picks — a self-portrait,
    chosen once and rarely changed. The rotation below is what Spotify and
@@ -254,7 +256,7 @@ export default function Media() {
               <section className={`shelf shelf--${category.kind}`} aria-labelledby={`shelf-${category.key}`}>
                 <header className="shelf__head">
                   <img className="shelf__emblem" src={category.art} alt="" aria-hidden="true" loading="lazy" decoding="async" />
-                  <h2 id={`shelf-${category.key}`}>{category.label}</h2>
+                  <h2 id={`shelf-${category.key}`}>{withSeps(category.label)}</h2>
                   <span className="shelf__count">
                     {category.items.length} {category.items.length === 1 ? 'entry' : 'entries'}
                   </span>
@@ -276,7 +278,7 @@ export default function Media() {
             <h2>On rotation</h2>
           </div>
           <span>
-            {playlists.length} playlists{films.length > 0 && ` · ${films.length} rated films`}
+            {playlists.length} playlists{films.length > 0 && <> <Sep /> {films.length} rated films</>}
           </span>
         </div>
 
@@ -285,8 +287,8 @@ export default function Media() {
         <div className="media-playlists">
           {playlists.map((playlist) => (
             <figure className="media-playlist" key={playlist.id}>
-              <SpotifyEmbed id={playlist.id} label={playlist.label} />
-              <figcaption>{playlist.label}</figcaption>
+              <SpotifyEmbed id={playlist.id} label={plainSeps(playlist.label)} />
+              <figcaption>{withSeps(playlist.label)}</figcaption>
             </figure>
           ))}
         </div>
@@ -320,7 +322,7 @@ export default function Media() {
                 aria-controls="rated-films"
                 onClick={() => setAllFilms((v) => !v)}
               >
-                {allFilms ? 'Show fewer ▴' : `Show all ${films.length} ▾`}
+                {allFilms ? 'Show fewer' : `Show all ${films.length}`}{' '}<span className={`chev ${allFilms ? 'chev--up' : 'chev--down'}`} aria-hidden="true" />
               </button>
             )}
           </section>

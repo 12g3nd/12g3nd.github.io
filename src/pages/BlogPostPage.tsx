@@ -38,7 +38,7 @@ export default function BlogPostPage() {
 
   // Called unconditionally (rules of hooks); falls back for the missing case.
   useDocumentMeta(
-    post ? `${post.title} · Srihith Jarabana` : 'Not Found · Srihith Jarabana',
+    post ? `${post.title} ✦ Srihith Jarabana` : 'Not Found ✦ Srihith Jarabana',
     post?.abstract
   );
 

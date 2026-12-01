@@ -80,20 +80,60 @@
   font-size: 18px;
 }
 
-/* The name, set as a plate beside the portrait. */
+/* The name, set as a plate beside the portrait and filling it: the name at
+   its foot, one word per line, under its own rule. It is a size container,
+   so the words can be sized off its own width. */
 .qcube__face figcaption {
   grid-area: by;
-  align-self: end;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  container-type: inline-size;
+  min-width: 0;
   font-family: var(--font-display);
-  font-size: 26px;
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  border-top: 2px solid var(--paper-ink);
-  padding-top: 8px;
+}
+
+/* The rule rides on top of the name block rather than the plate, so a short
+   name does not leave it hanging over an empty box. */
+.qcube__rule {
+  display: block;
+  height: 2px;
+  margin-bottom: 6px;
+  background: var(--paper-ink);
+}
+
+/* Every word at the size that lets the longest one (--n letters) span the
+   plate's width; an Anton capital averages about half an em. Capped by
+   --cap, so a short name like MAE WEST does not outgrow the portrait's
+   height by more than FitName can take back. */
+.qcube__name {
+  --cap: 64px;
+  display: flex;
+  flex-direction: column;
+  /* FitName in QuoteCube.tsx stretches it upward to the rule from here. */
+  transform-origin: 50% 100%;
+  font-size: min(var(--cap), calc(100cqi / (var(--n) * 0.5)));
+  line-height: 0.9;
+}
+
+.qcube__word {
+  white-space: nowrap;
+}
+
+.qcube__arrow {
+  margin-left: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.35em;
+  vertical-align: top;
 }
 
 .qcube__face figcaption a {
+  display: flex;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
 }
@@ -314,6 +354,41 @@
 
 .qcube__credits summary {
   cursor: pointer;
+  /* The browser's disclosure triangle is a font glyph that lands at a
+     different weight and height in every engine; drawn here instead, as the
+     same two-border chevron the terminal uses, turning down when open. */
+  list-style: none;
+}
+
+.qcube__credits summary::-webkit-details-marker {
+  display: none;
+}
+
+.qcube__credits summary::before {
+  content: '';
+  display: inline-block;
+  /* Sized so the turned square is no taller than the lowercase letters,
+     and centred on them: vertical-align: middle puts the box's middle at
+     half the x-height, and rotating about that middle keeps it there. No
+     margin above or below, which would shift that middle off. */
+  width: 0.34em;
+  height: 0.34em;
+  margin: 0 0.65em 0 0.1em;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+  transition: transform 0.15s ease;
+}
+
+.qcube__credits[open] summary::before {
+  transform: rotate(135deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qcube__credits summary::before {
+    transition: none;
+  }
 }
 
 .qcube__credits summary:hover,
@@ -345,8 +420,8 @@
     font-size: 17px;
   }
 
-  .qcube__face figcaption {
-    font-size: 20px;
+  .qcube__name {
+    --cap: 48px;
   }
 
   .qcube__img {

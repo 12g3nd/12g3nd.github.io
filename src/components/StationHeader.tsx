@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import ScrambleText from './ScrambleText';
 import './StationHeader.css';
+import { withSeps } from '../utils/seps';
 
 export type Line = 'business' | 'projects' | 'poetry' | 'media' | 'travel' | 'guestbook' | 'transmissions';
 
@@ -60,7 +61,7 @@ export default function StationHeader({ line, name, file, desc, meta, accentFrom
       {(desc || meta) && (
         <div className="station__row">
           {desc && <p className="station__desc">{desc}</p>}
-          {meta && <p className="station__meta">{meta}</p>}
+          {meta && <p className="station__meta">{typeof meta === 'string' ? withSeps(meta) : meta}</p>}
         </div>
       )}
       {children}

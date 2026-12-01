@@ -121,7 +121,7 @@ export default function GuestbookForm() {
           <a href="mailto:srihithjarabana@gmail.com">email me</a> with your entry details.
         </p>
 
-        {formState === 'error' && errorMsg && <p className="gb-form-error">▸ {errorMsg}</p>}
+        {formState === 'error' && errorMsg && <p className="gb-form-error">ERROR: {errorMsg}</p>}
 
         <button type="submit" className="btn-line gb-submit" disabled={!canSubmit}>
           {formState === 'submitting' ? 'Signing…' : 'Sign the log →'}

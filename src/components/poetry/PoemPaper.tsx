@@ -73,7 +73,7 @@ export default function PoemPaper({
         <hr className="doc-page__rule" />
         {director && (
           <div className="doc-page__note">
-            <span className="doc-page__note-label">▸ director's note</span>
+            <span className="doc-page__note-label">director's note</span>
             {poem.note}
           </div>
         )}

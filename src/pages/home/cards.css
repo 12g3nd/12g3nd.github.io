@@ -96,69 +96,94 @@
 .bio__claim {
   position: relative;
   display: inline-block;
-  padding: 0.14em 0.5em 0.12em 0.38em;
-  /* The heading face, but at full width rather than the headings' narrow
-     cut, so it reads as its own voice and not as another section title. */
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-stretch: 100%;
-  font-size: clamp(1.7rem, 2.9vw, 2.6rem);
-  line-height: 1;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: #0a1320;
-  isolation: isolate;
-}
-
-.bio__claim::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: #3ee07f;
-  transform: skewX(-20deg);
-  transform-origin: left;
-  box-shadow: 0.12em 0.12em 0 #ff2e4d;
-  animation: bio-wipe 0.6s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
+  /* Nabla, a colour font: isometric letters with their own extruded sides,
+     so the line stands up off the page the way the name above it does. Its
+     built-in palettes are fairground yellows; --claim below repaints it in
+     the claim's green. Browsers without colour-font support draw the plain
+     outlines in `color`, which is the same green. */
+  font-family: 'Nabla', var(--font-heading);
+  font-palette: --claim;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.1vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #3ee07f;
 }
 
 .bio__claim > span {
   display: inline-block;
-  animation: bio-lift 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.55s both;
+  animation: bio-lift 0.45s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
 }
 
-/* Deeper on parchment, with light letters, so it holds its contrast. */
+/* Nabla's ten palette slots: 0 and 4-8 are the face, light to lightest;
+   1-3 are the extruded sides, darkest first; 9 is the specular glint. */
+@font-palette-values --claim {
+  font-family: Nabla;
+  base-palette: 0;
+  override-colors:
+    0 #3ee07f, 1 #0b5e30, 2 #1d9a52, 3 #178746,
+    4 #3ee07f, 5 #86f2b0, 6 #3ee07f, 7 #86f2b0, 8 #d6ffe6, 9 #ffffff;
+}
+
+/* On parchment the bright green washes out; a deeper one, with sides dark
+   enough to read as depth against cream. */
+@font-palette-values --claim-light {
+  font-family: Nabla;
+  base-palette: 0;
+  override-colors:
+    0 #13914a, 1 #053d1d, 2 #0a6232, 3 #08532a,
+    4 #13914a, 5 #2fbf6c, 6 #13914a, 7 #2fbf6c, 8 #8fe6b4, 9 #e9fff1;
+}
+
 .theme-light .bio__claim {
-  color: #fdf6e3;
+  font-palette: --claim-light;
+  color: #13914a;
 }
 
-.theme-light .bio__claim::before {
-  background: #0f7a3d;
-  box-shadow: 0.12em 0.12em 0 #d1172f;
-}
-
-/* "world", scribbled out by hand in red: a zigzag drawn over the word rather
-   than a typographic strike, so it reads as a change of mind. */
+/* "world", crossed out by hand: two marker strokes drawn on in turn, over a
+   word that has gone faint, so it reads as a change of mind rather than a
+   typographic strike. */
 .bio__struck {
   position: relative;
   text-decoration: none;
-  color: var(--text-muted);
+  color: var(--text-faint);
+  white-space: nowrap;
 }
 
-.bio__struck::after {
-  content: '';
+.bio__struck svg {
   position: absolute;
-  left: -0.15em;
-  right: -0.15em;
+  left: -0.12em;
   top: 50%;
-  height: 0.75em;
-  transform: translateY(-50%) rotate(-3deg);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 12 L10 6 L16 14 L24 5 L31 15 L39 6 L46 14 L54 5 L61 15 L69 6 L76 14 L84 5 L91 14 L98 8' fill='none' stroke='%23ff2e4d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  width: calc(100% + 0.24em);
+  height: 1.05em;
+  transform: translateY(-50%) rotate(-1.5deg);
+  overflow: visible;
   pointer-events: none;
 }
 
-.theme-light .bio__struck::after {
-  filter: brightness(0.85);
+/* A dash longer than the word rather than pathLength: with a non-scaling
+   stroke the dash is measured on screen, not in the viewBox. */
+.bio__struck path {
+  fill: none;
+  stroke: #ff2e4d;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 400;
+  animation: struck-draw 0.32s cubic-bezier(0.6, 0, 0.3, 1) 1.2s both;
+}
+
+.bio__struck path + path {
+  animation-delay: 1.5s;
+}
+
+.theme-light .bio__struck path {
+  stroke: #d1172f;
+}
+
+@keyframes struck-draw {
+  from { stroke-dashoffset: 400; }
 }
 
 .bio__welcome {
@@ -167,28 +192,22 @@
   color: var(--text-primary);
 }
 
-@keyframes bio-wipe {
-  from { transform: skewX(-20deg) scaleX(0); }
-  to { transform: skewX(-20deg) scaleX(1); }
-}
-
 @keyframes bio-lift {
   from { opacity: 0; transform: translateY(0.25em); }
 }
 
-/* Keeps the claim on one line on phones. The line is about 14.5em wide with
-   the stripe's padding, so below 430px it scales with the viewport (5.9vw
-   leaves room for the 1rem gutters) instead of stepping at fixed sizes, which
-   still broke at 375. */
+/* Keeps the claim on one line on phones: below 430px it scales with the
+   viewport instead of stepping at fixed sizes. Measured for Nabla at 375px
+   with the 1rem gutters. */
 @media (max-width: 430px) {
   .bio__claim {
-    font-size: min(1.7rem, 5.9vw);
+    font-size: min(1.9rem, 7vw);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bio__claim::before,
-  .bio__claim > span {
+  .bio__claim > span,
+  .bio__struck path {
     animation: none;
   }
 }
@@ -275,23 +294,23 @@
 }
 
 /* ── The monitor ────────────────────────────────────────────────────────────
-   The board sits in a plastic bezel with a chin (badge and power LED), hung
-   from MonitorArm off the page's right edge. The monitor stops short of the
-   column's edge to leave the arm its room; the arm's box overhangs by the
-   section's padding so its wall plate lands on the page edge itself. */
+   Anime mecha: an armoured ivory casing with one ink weight on every edge, a
+   hard cel shadow instead of a soft one, square corners, panel lines, a
+   hazard tab and a lit status lamp, hung from MonitorArm off the page's right edge. Every colour
+   here is a literal: it is a machine, and it looks the same in both themes.
+   The monitor stops short of the column's edge to leave the arm its room; the
+   arm's box overhangs by the section's padding so its wall plate lands on the
+   page edge itself. */
 .monitor {
-  --arm: #3a4352;
-  --arm-shine: #8f99a8;
-  --arm-joint: #1b2230;
+  --ink: #0b0e14;
+  --armor: #ece6d6;
+  --armor-shade: #bdb5a2;
+  --gun: #2b3240;
+  --accent-red: #ff4a2e;
+  --lamp: #00e5ff;
   position: relative;
   width: min(100%, 440px);
   margin-right: 116px;
-}
-
-.theme-light .monitor {
-  --arm: #59616b;
-  --arm-shine: #b9c0c8;
-  --arm-joint: #2c323a;
 }
 
 .monitor-arm {
@@ -304,69 +323,140 @@
   pointer-events: none;
 }
 
-.monitor-arm__bar {
-  stroke: var(--arm);
-  stroke-width: 13;
-  stroke-linecap: round;
+.marm__armor { fill: var(--armor); }
+.marm__shade { fill: var(--armor-shade); }
+.marm__accent { fill: var(--accent-red); }
+
+.marm__ink,
+.marm__plate-ink {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: miter;
 }
 
-.monitor-arm__shine {
-  stroke: var(--arm-shine);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  opacity: 0.7;
-  transform: translate(-2px, -3px);
-}
-
-.monitor-arm__strut {
-  stroke: var(--arm-shine);
-  stroke-width: 3;
-  stroke-linecap: round;
+.marm__panel {
+  stroke: var(--ink);
+  stroke-width: 0.8;
   opacity: 0.55;
 }
 
-.monitor-arm__plate {
-  fill: var(--arm);
-  stroke: var(--arm-shine);
-  stroke-width: 1;
-  stroke-opacity: 0.5;
+.marm__hi {
+  stroke: #fff;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.9;
 }
 
-.monitor-arm__bolt {
-  fill: var(--arm-joint);
-  stroke: var(--arm-shine);
-  stroke-width: 0.8;
+.marm__decal {
+  font-family: var(--font-mono);
+  font-size: 4.6px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--ink);
+  dominant-baseline: middle;
 }
 
-.monitor-arm__joint {
-  fill: var(--arm-joint);
-  stroke: var(--arm-shine);
-  stroke-width: 2;
+.marm__rod {
+  stroke: var(--ink);
+  stroke-width: 4.6;
+  stroke-linecap: square;
 }
 
-.monitor-arm__cap {
-  fill: #00e5ff;
+/* The cylinder each rod slides out of: wider, gunmetal, over the rod's
+   near half. */
+.marm__rod + .marm__sleeve {
+  stroke: var(--gun);
+  stroke-width: 7;
+  stroke-linecap: butt;
 }
 
-.monitor-arm__cable {
+.marm__hose {
   fill: none;
-  stroke: var(--arm-joint);
-  stroke-width: 3;
+  stroke: var(--ink);
+  stroke-width: 5.5;
   stroke-linecap: round;
 }
 
-/* The bezel, a touch off level, as anything on an arm is. */
+.marm__hose-rib {
+  fill: none;
+  stroke: #3a4252;
+  stroke-width: 3.4;
+  stroke-dasharray: 1.6 2.4;
+}
+
+.marm__plate { fill: var(--gun); }
+
+.marm__hazard {
+  fill: url(#marm-hazard);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+.marm__bolt {
+  fill: var(--armor-shade);
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+.marm__joint {
+  fill: var(--gun);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.marm__collar {
+  fill: var(--armor);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+.marm__core {
+  fill: var(--lamp);
+  filter: drop-shadow(0 0 2.5px var(--lamp));
+}
+
+/* The casing. Cel-shaded rather than gradient-lit: ivory to a hard band of
+   shade along the bottom, a hard offset shadow in ink like a panel in a
+   manga, and a hair off level, as anything on an arm is. */
 .monitor__bezel {
   position: relative;
   padding: 12px 12px 0;
-  border-radius: 14px;
-  background: linear-gradient(#262e3c, #161c26);
+  border: 2.5px solid var(--ink);
+  border-radius: 0;
+  background:
+    linear-gradient(to bottom, transparent 0 calc(100% - 30px), var(--armor-shade) calc(100% - 30px)),
+    var(--armor);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.4),
-    0 18px 34px rgba(0, 0, 0, 0.5);
+    inset 0 2px 0 rgba(255, 255, 255, 0.85),
+    6px 7px 0 var(--ink),
+    0 22px 40px rgba(0, 0, 0, 0.45);
   transform: rotate(-1.2deg);
   transform-origin: 100% 40%;
+}
+
+/* Panel lines cut into the casing at the top corners, and a hazard tab. */
+.monitor__bezel::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 18px;
+  right: 18px;
+  height: 0;
+  border-top: 1px solid rgba(11, 14, 20, 0.35);
+  pointer-events: none;
+}
+
+.monitor__bezel::after {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  right: 26px;
+  width: 46px;
+  height: 9px;
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  background: repeating-linear-gradient(-45deg, #f6cf1c 0 4px, var(--ink) 4px 8px);
 }
 
 .monitor__chin {
@@ -374,30 +464,30 @@
   justify-content: space-between;
   align-items: center;
   height: 30px;
-  padding: 0 6px;
+  padding: 0 4px;
 }
 
 .monitor__brand {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: rgba(253, 246, 227, 0.4);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--ink);
 }
 
 .monitor__led {
-  width: 7px;
+  width: 10px;
   height: 7px;
-  border-radius: 50%;
-  background: #3ee07f;
-  box-shadow: 0 0 6px #3ee07f;
+  background: var(--lamp);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 0 8px var(--lamp);
 }
 
-/* Glass on the screen: a faint diagonal reflection over the board. */
+/* The screen sits in its own black gasket, with a glass glint. */
 .monitor__bezel .dep-board {
   max-width: none;
-  border-radius: 6px;
-  border-color: #0b0f16;
+  border-radius: 0;
+  border: 2.5px solid var(--ink);
   overflow: hidden;
 }
 
@@ -405,7 +495,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 38%);
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 38%);
   pointer-events: none;
   z-index: 1;
 }
@@ -475,7 +565,8 @@
 
 .dep-board__rows > div {
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
+  /* Wide enough for THIS WINTER on one line. */
+  grid-template-columns: 7rem 1fr;
   gap: 0.75rem;
   padding: 5px 0;
 }
@@ -512,119 +603,88 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 3.5rem 2rem 0 0;
+  padding: 0 2rem 0 0;
 }
 
-.stop::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 17px;
-  height: 6px;
-  background: var(--line);
+/* ── Luggage tags ───────────────────────────────────────────────────────
+   Three loose tags, each turned a few degrees about its eyelet. The top of
+   the card is printed solid in the line's colour and carries the title; the
+   items are written on the kraft below, one ruled line each. The card is
+   cut with clip-path, which would also cut a box-shadow, so the shadow is a
+   drop-shadow filter on the wrapper instead. Kraft and ink are literals: it
+   is paper, and it looks the same in either theme. */
+.tag {
+  --kraft: #cfae7f;
+  --kraft-ink: #2a1e10;
+  position: relative;
+  max-width: 330px;
+  margin-top: 0.4rem;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0.9rem;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
 }
 
-.stop::after {
-  content: '';
+.tag__card {
+  position: relative;
+  padding: 0 1.25rem 1.2rem;
+  color: var(--kraft-ink);
+  background:
+    linear-gradient(var(--line), var(--line)) top / 100% 5.4rem no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--kraft);
+  clip-path: polygon(16% 0, 84% 0, 100% 1.6rem, 100% 100%, 0 100%, 0 1.6rem);
+}
+
+/* The eyelet: a punched hole with a reinforcing ring, the page showing
+   through. */
+.tag__hole {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 40px;
-  height: 40px;
-  box-sizing: border-box;
+  top: 0.55rem;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: -0.375rem;
   border-radius: 50%;
-  border: 6px solid var(--line);
   background: var(--bg-base);
+  box-shadow: 0 0 0 3px #f1e6cf, 0 0 0 4px rgba(42, 30, 16, 0.25);
 }
 
-.stop h3 {
+.tag h3 {
+  height: 5.4rem;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 0.7rem;
   font-family: var(--font-heading);
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 800;
   font-stretch: 80%;
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: none;
-  color: var(--text-primary);
-  margin-bottom: 0.6rem;
+  color: var(--on-line);
+  margin: 0;
 }
 
-/* Each stop's engraving (drawn in Affinity, sources in scripts/fixtures/),
-   set as a figure plate hanging off its stop: a thin rule in the line colour
-   drops from the line to the plate, the plate blocks out the stars behind it,
-   and the drawing is inked in the stop's own colour through a mask of the
-   line art, so it belongs to that stop rather than floating over the page.
-   Pushed to the bottom of each stop, so the three plates sit level. */
-.stop__plate {
-  --ink: color-mix(in srgb, var(--line) 62%, #fdf6e3);
-  position: relative;
-  margin: auto 0 0;
-  padding-top: 1.75rem;
-  max-width: 340px;
-}
-
-/* The drop rule, from the stop's text down to the plate. */
-.stop__plate::before {
-  content: '';
-  position: absolute;
-  top: 0.35rem;
-  left: 17px;
-  height: calc(1.75rem - 0.35rem);
-  border-left: 2px dotted var(--line);
-  opacity: 0.8;
-}
-
-.stop__art {
-  display: block;
-  aspect-ratio: 480 / 220;
+.tag ul {
+  list-style: none;
+  margin: 0;
   padding: 0;
-  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--line) 7%, var(--bg-base));
-  position: relative;
 }
 
-/* The drawing itself: a layer the size of the plate, inked through the art. */
-.stop__art::after {
-  content: '';
-  position: absolute;
-  inset: 8px 10px 4px;
-  background: var(--ink);
-  -webkit-mask: var(--art) center / contain no-repeat;
-  mask: var(--art) center / contain no-repeat;
-}
-
-.stop__plate figcaption {
+.tag li {
   display: flex;
-  gap: 0.6rem;
-  margin-top: 0.45rem;
-  font-family: var(--font-reading);
-  font-style: italic;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.stop__plate figcaption span {
+  align-items: center;
+  min-height: 1.85rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(42, 30, 16, 0.16);
   font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.35;
 }
 
-.theme-light .stop__plate {
-  --ink: color-mix(in srgb, var(--line) 70%, #2a2418);
-}
-
-.stop p {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-dim);
-  max-width: 34ch;
+.tag .elevator-trigger {
+  color: inherit;
+  margin-left: 0.5ch;
 }
 
 /* The elevator egg used to fall inside a clipped card; on a stop it falls
@@ -651,33 +711,20 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* The line turns to run down the left edge, a ring beside each stop. */
+  /* The tags stack, a little apart. */
   .stop {
-    padding: 6px 0 1.75rem 3.25rem;
+    padding: 0 0 1.5rem;
   }
 
-  .stop::before {
-    left: 17px;
-    right: auto;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    height: auto;
+  .tag {
+    margin-top: 0;
   }
 
-  .stop:last-child::before {
-    bottom: auto;
-    height: 20px;
-  }
-
-  .stop h3 {
+  .tag h3 {
     font-size: 24px;
   }
 
-  /* On the vertical line the plate already sits beside it; no drop rule. */
-  .stop__plate::before {
-    display: none;
-  }
+
 }
 
 @media (max-width: 480px) {
@@ -699,7 +746,7 @@
   }
 
   .dep-board__rows > div {
-    grid-template-columns: 4.75rem 1fr;
+    grid-template-columns: 6.25rem 1fr;
   }
 
   .dep-board__rows dd {

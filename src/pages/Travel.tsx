@@ -18,6 +18,7 @@ import {
 } from '../data/travel';
 import { project, type Fit } from '../utils/equalEarth';
 import './Travel.css';
+import Sep from '../components/Sep';
 
 /* The world map lives in its own chunk (~110 KB of coastline) and arrives when
    this page mounts, so nobody pays for it on any other route. */
@@ -401,7 +402,7 @@ export default function Travel() {
 
   const label = (item: Item) =>
     item.place.id === TERMINUS_ID && shown.tsj
-      ? 'TORONTO · TERMINUS'
+      ? 'TORONTO / TERMINUS'
       : item.kind === 'tsj'
         ? `${stationCode(item.place)} ${item.place.city.toUpperCase()}`
         : item.place.city;
@@ -593,7 +594,7 @@ export default function Travel() {
               </div>
             )}
             <p className="travel-map__hint" aria-hidden="true">
-              <span className="travel-map__hint--pointer">drag to move · ctrl + scroll to zoom</span>
+              <span className="travel-map__hint--pointer">drag to move <Sep /> ctrl + scroll to zoom</span>
               <span className="travel-map__hint--touch">two fingers to zoom &amp; move</span>
             </p>
           </div>
@@ -620,7 +621,14 @@ export default function Travel() {
               <h3 className="travel-index__title">TSJ stations</h3>
               <div>
                 <ol className="travel-index__list travel-index__list--stations">
-                  <li><span className="travel-index__terminus">TORONTO · TERMINUS</span></li>
+                  <li>
+                    <span className="travel-index__terminus">TORONTO <Sep /> TERMINUS</span>
+                    {/* The terminus is the one city lived in rather than
+                        visited, so its photograph is a whole atlas. */}
+                    <a className="travel-index__atlas" href="https://atlas.jarabana.com/toronto" target="_blank" rel="noopener noreferrer">
+                      The place book, with Mohid <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
                   {limited('tsj', stations).map((s) => (
                     <li key={s.id}>
                       <button type="button" className="travel-index__item" aria-pressed={selected === s.id} onClick={() => select({ kind: 'tsj', place: s }, true)}>
@@ -700,7 +708,7 @@ function PlaceCard({ item, onClose }: { item: Item; onClose: () => void }) {
               <a href={item.place.print} target="_blank" rel="noreferrer" aria-label={`View the full-size ${place.city} travel card (opens in a new tab)`}>
                 <img src={item.place.print} alt={item.place.printAlt ?? `The ${place.city} print, ${stationCode(item.place)}`} width={item.place.printSize?.width} height={item.place.printSize?.height} loading="lazy" decoding="async" />
               </a>
-              <figcaption>{String(item.place.code).padStart(2, '0')} · {place.city} · {item.place.date}</figcaption>
+              <figcaption>{String(item.place.code).padStart(2, '0')} <Sep /> {place.city} <Sep /> {item.place.date}</figcaption>
             </figure>
           ) : (
             <figure className="tsj-print">
@@ -708,7 +716,7 @@ function PlaceCard({ item, onClose }: { item: Item; onClose: () => void }) {
                 <span className="tsj-print__pending">print pending</span>
               </div>
               <figcaption className="tsj-print__caption">
-                {String(item.place.code).padStart(2, '0')} · {place.city} · {item.place.date}
+                {String(item.place.code).padStart(2, '0')} <Sep /> {place.city} <Sep /> {item.place.date}
               </figcaption>
             </figure>
           )}
