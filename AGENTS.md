@@ -265,6 +265,14 @@ down to timing. It showed up as one image present in a run and absent in its
 pair, in whichever direction the race fell. `ensureImages()` forces them eager
 and waits.
 
+A canvas that loads a picture and paints it has the same problem and no
+`<img>` for `ensureImages()` to find. The convention is a `data-pending`
+attribute on the element while it is still painting; `settle()` waits until
+none are left. The waterfall under /blog's dial is the one that needs it today.
+Anything else random that ends up in a shot should be seeded, as that
+waterfall's noise is, not left on `Math.random`: the harness pins
+`Math.random`, but the order of calls can still vary with load timing.
+
 Two things are deliberately **not** covered: the first-visit nudge state, and
 the boot sequence (currently switched off with `BOOT_ENABLED` in `App.tsx`; the
 code is kept for a later rework). Both are pinned to the returning-visitor

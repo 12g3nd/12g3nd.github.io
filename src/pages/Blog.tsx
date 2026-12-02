@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
 import useDocumentMeta from '../hooks/useDocumentMeta';
@@ -44,11 +44,6 @@ export default function Blog() {
     cards.current.get(num)?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
   }, []);
 
-  // reduced motion: there is no scan to follow, so draw the poster's trace in one go
-  useEffect(() => {
-    if (reduced() && t.hybrid) painter.current?.still(t.hybrid);
-  }, [t]);
-
   const onProgress = useCallback((p: number, row: Uint8ClampedArray | null) => {
     setPct(Math.round(p * 100));
     if (row) painter.current?.row(row);
@@ -90,7 +85,7 @@ export default function Blog() {
             style={{ ['--turn' as string]: `${(idx / Math.max(1, transmissions.length - 1)) * 300 - 150}deg` }}>
             <span />
           </button>
-          <Dial sel={sel} onTune={tune} painter={painter} />
+          <Dial sel={sel} onTune={tune} painter={painter} still={reduced() ? t.hybrid : undefined} />
           <div className="tx-lcd" aria-live="polite">
             <span>RX {t.num}</span>
             <span>{locked ? 'LOCKED' : `${pad2(pct)}%`}</span>

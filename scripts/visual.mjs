@@ -351,12 +351,26 @@ async function settle(page) {
   // 35px that kept appearing in the first shots of a run and not the later
   // ones. Height stable across two reads means the page has finished moving,
   // whatever the cause.
-  let last = -1;
-  for (let i = 0; i < 20; i += 1) {
-    const h = await page.evaluate(() => document.body.scrollHeight);
-    if (h === last) return;
-    last = h;
-    await page.waitForTimeout(200);
+  //
+  // And for anything still painting from an image of its own. ensureImages()
+  // sees <img> elements; a canvas that loads a picture and draws it (the
+  // waterfall's poster trace on /blog) is invisible to it, and whether the
+  // trace had landed when the shutter opened was a coin toss. Such a canvas
+  // carries data-pending until it has painted. It is checked after the layout
+  // has stopped moving, and the two are repeated until both hold at once,
+  // because a late reflow can restart the painting after a first look found
+  // nothing pending.
+  for (let round = 0; round < 10; round += 1) {
+    let last = -1;
+    for (let i = 0; i < 20; i += 1) {
+      const h = await page.evaluate(() => document.body.scrollHeight);
+      if (h === last) break;
+      last = h;
+      await page.waitForTimeout(200);
+    }
+    const busy = await page.evaluate(() => document.querySelectorAll('[data-pending]').length);
+    if (busy === 0) return;
+    await page.waitForTimeout(250);
   }
 }
 
@@ -459,7 +473,14 @@ async function capture(outDir, fixture, logo) {
         // longer phrase wraps to a second line, so the whole page grew by exactly
         // one line height between runs. pauseAt stops it dead: the phrase is
         // always caught at the same character.
-        await page.clock.install({ time: FIXED_TIME });
+        //
+        // Installed a second early, then paused at FIXED_TIME. Installed at
+        // FIXED_TIME itself, the clock was already past it by the time pauseAt
+        // ran whenever the machine took a millisecond between the two calls,
+        // and pauseAt refuses to go backwards: the run died at a random shot.
+        // Fast-forwarding fires the same timers in the same order however long
+        // the gap was, so where it pauses is still the same every run.
+        await page.clock.install({ time: new Date(FIXED_TIME.getTime() - 1000) });
         await page.clock.pauseAt(FIXED_TIME);
 
         // 'load' is the hard requirement; network quiet is only a hint.

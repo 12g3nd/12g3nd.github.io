@@ -119,10 +119,12 @@ export default function Doorway({ t, Body }: { t: Transmission; Body: React.Comp
   useEffect(() => {
     const root = article.current;
     if (!root) return;
-    let tries = 0, raf = 0;
+    // The body is a lazy chunk and may not be in yet; watch for it rather than
+    // polling on animation frames, which stop when the clock is paused (the
+    // screenshot harness does that) and then the breaks are never found.
     const find = () => {
       const bs = [...root.querySelectorAll<HTMLElement>('.post-break')];
-      if (!bs.length && tries++ < 60) { raf = requestAnimationFrame(find); return; }
+      if (!bs.length) return false;
       const first = root.querySelector<HTMLElement>('p');
       if (first) first.id = 'part-1';
       bs.forEach((b, i) => { b.id = `part-${i + 2}`; });
@@ -135,9 +137,12 @@ export default function Doorway({ t, Body }: { t: Transmission; Body: React.Comp
         id: `part-${i + 1}`,
         label: <><b>{['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][i] ?? i + 1}</b> {opening(i === 0 ? first : el?.nextElementSibling ?? null)}</>,
       })));
+      return true;
     };
-    find();
-    return () => cancelAnimationFrame(raf);
+    if (find()) return;
+    const mo = new MutationObserver(() => { if (find()) mo.disconnect(); });
+    mo.observe(root, { childList: true, subtree: true });
+    return () => mo.disconnect();
   }, []);
 
   // The page's colour, from where the reader is: each tint eases in as its

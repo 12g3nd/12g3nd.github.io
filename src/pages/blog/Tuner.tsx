@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DAY, INK, MONTHS, PAPER, SIGNAL, newest, oldest, time, transmissions } from './data';
+import { DAY, INK, MONTHS, PAPER, SIGNAL, newest, oldest, rng, time, transmissions } from './data';
 
 /** What the page hands the waterfall: one arriving line, or a whole poster at once. */
+/** What the page hands the waterfall while a poster scans in: one line at a time. */
 export interface Painter {
   row: (row: Uint8ClampedArray) => void;
-  still: (src: string) => void;
 }
 
 const FALL_H = 44;
+/* The waterfall's noise is seeded, not Math.random: a still trace (reduced
+ * motion, and so the screenshot harness) must come out the same on every load. */
+const SEED = 4412;
 const CARRIER = [150, 138, 118];
 
 /**
@@ -20,14 +23,16 @@ const CARRIER = [150, 138, 118];
  * that has ever transmitted; at the needle it draws the poster that is
  * arriving now, line by line, in paper, signal and ink.
  */
-export default function Dial({ sel, onTune, painter }: {
+export default function Dial({ sel, onTune, painter, still }: {
   sel: string;
   onTune: (num: string) => void;
   painter: React.MutableRefObject<Painter | null>;
+  /** under reduced motion, nothing scans: the poster whose whole trace to draw at once */
+  still?: string;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const fall = useRef<HTMLCanvasElement>(null);
-  const stillSrc = useRef<string | null>(null);
+  const stillImg = useRef<HTMLImageElement | null>(null);
   const [w, setW] = useState(1000);
   useEffect(() => {
     const el = wrap.current;
@@ -76,16 +81,18 @@ export default function Dial({ sel, onTune, painter }: {
     const ctx = c.getContext('2d')!;
     const stations = transmissions.map((t) => Math.round(x(time(t.date))));
     const band = Math.round(Math.min(110, Math.max(40, W * 0.08)));
+    let rand = rng(SEED);
+    let pending: HTMLImageElement | null = null;
     const line = (row: Uint8ClampedArray | null) => {
       ctx.drawImage(c, 0, 0, W, FALL_H - 2, 0, 2, W, FALL_H - 2);
       const img = ctx.createImageData(W, 2);
       const srcW = row ? row.length / 4 : 0, left = Math.round(needle.current - band / 2);
       for (let px = 0; px < W; px++) {
-        let col = Math.random() < 0.05 ? INK : PAPER;
-        if (stations.some((s) => Math.abs(px - s) < 1) && Math.random() < 0.55) col = CARRIER;
+        let col = rand() < 0.05 ? INK : PAPER;
+        if (stations.some((s) => Math.abs(px - s) < 1) && rand() < 0.55) col = CARRIER;
         if (row && px >= left && px < left + band) {
           const k = Math.floor(((px - left) / band) * srcW) * 4;
-          const v = 1 - (0.3 * row[k] + 0.59 * row[k + 1] + 0.11 * row[k + 2]) / 255 + (Math.random() - 0.5) * 0.3;
+          const v = 1 - (0.3 * row[k] + 0.59 * row[k + 1] + 0.11 * row[k + 2]) / 255 + (rand() - 0.5) * 0.3;
           col = v > 0.62 ? INK : v > 0.36 ? SIGNAL : PAPER;
         }
         for (const yy of [0, 1]) {
@@ -95,25 +102,53 @@ export default function Dial({ sel, onTune, painter }: {
       }
       ctx.putImageData(img, 0, 0);
     };
-    // a whole poster's trace in one go, for reduced motion, where nothing scans
-    const still = (src: string) => {
-      stillSrc.current = src;
+    // A whole poster's trace in one go, for reduced motion, where nothing
+    // scans. Drawn from scratch, a fresh noise floor that covers the whole
+    // canvas and then the trace, from a restarted seed: so its pixels depend
+    // only on the width and the poster, never on what was drawn before.
+    //
+    // Drawn by the dial itself whenever it sets up, not requested by the page:
+    // a request could arrive before the dial had set up, and then nothing drew
+    // it. And once the poster has loaded it is kept, so a later resize redraws
+    // the trace in the same frame instead of waiting on a load: a full-page
+    // screenshot resizes the viewport, and was catching the noise floor alone.
+    const paintStill = (im: HTMLImageElement) => {
+      const t = document.createElement('canvas');
+      t.width = band; t.height = FALL_H / 2;
+      const tc = t.getContext('2d', { willReadFrequently: true })!;
+      tc.drawImage(im, 0, 0, band, FALL_H / 2);
+      rand = rng(SEED + 1);
+      for (let y = 0; y < FALL_H / 2; y++) line(null);
+      for (let y = 0; y < FALL_H / 2; y++) line(tc.getImageData(0, y, band, 1).data);
+    };
+    const drawStill = (src: string) => {
+      const kept = stillImg.current;
+      if (kept && kept.dataset.src === src && kept.complete && kept.naturalWidth) { paintStill(kept); return; }
       const im = new Image();
+      im.dataset.src = src;
+      pending = im;
+      // marked until it paints, so the screenshot harness waits for it
+      // (data-pending, see scripts/visual.mjs)
+      c.dataset.pending = '';
+      im.onerror = () => { delete c.dataset.pending; };
       im.onload = () => {
-        const t = document.createElement('canvas');
-        t.width = band; t.height = FALL_H / 2;
-        const tc = t.getContext('2d', { willReadFrequently: true })!;
-        tc.drawImage(im, 0, 0, band, FALL_H / 2);
-        for (let y = 0; y < FALL_H / 2; y++) line(tc.getImageData(0, y, band, 1).data);
+        stillImg.current = im;
+        paintStill(im);
+        delete c.dataset.pending;
       };
       im.src = src;
     };
     if (had) ctx.drawImage(prev, 0, 0, W, FALL_H);
     else for (let y = 0; y < FALL_H / 2; y++) line(null);
-    painter.current = { row: line, still };
-    if (stillSrc.current) still(stillSrc.current);
-    return () => { painter.current = null; };
-  }, [w, x, painter]);
+    painter.current = { row: line };
+    if (still) drawStill(still);
+    // a trace still loading for the old width must not paint over the new one
+    return () => {
+      painter.current = null;
+      if (pending) { pending.onload = null; pending.onerror = null; }
+      delete c.dataset.pending;
+    };
+  }, [w, x, painter, still]);
 
   const pickAt = (clientX: number) => {
     const r = wrap.current!.getBoundingClientRect();
