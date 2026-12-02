@@ -6,8 +6,9 @@
 // and falls back to the site-wide card if they don't, so a missing card
 // degrades instead of pointing at a 404.
 //
-// Re-run after adding a transmission or a poem, or after editing either
-// template (og-post-card.html / og-poem-card.html).
+// Re-run after adding a transmission or a poem, after editing either
+// template (og-post-card.html / og-poem-card.html), or after a poster changes:
+// a transmission's card carries its /blog poster (src/pages/blog/art/).
 //
 // Transmissions and poems share one output directory, so their slugs share one
 // namespace — two pieces with the same slug would overwrite each other's card.
@@ -30,12 +31,30 @@ const SITE_TEMPLATE = path.resolve('scripts', 'og-card.html');
 const SITE_OUT = path.resolve('public', 'og-card.png');
 /** The nav's logo, inlined into the cards as a data URI (see the templates). */
 const LOGO_FILE = path.resolve('public', 'sj-world@2x.png');
+/** Each transmission's poster, as the /blog tape shows it (scripts/make-posters.mjs). */
+const POSTER_FILE = (num) => path.resolve('src', 'pages', 'blog', 'art', `${num}-hybrid.webp`);
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+/** "2026-11-24" -> "24 NOV 2026", as /blog sets dates */
+function stamp(date) {
+  const d = new Date(date + 'T00:00:00Z');
+  return `${String(d.getUTCDate()).padStart(2, '0')} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+/** The poster as a data URI, or '' when the transmission has none yet. */
+async function posterOf(num) {
+  try {
+    return `data:image/webp;base64,${(await readFile(POSTER_FILE(num))).toString('base64')}`;
+  } catch {
+    return '';
+  }
+}
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 
 /** Largest title size we'll try, then step down until the card stops overflowing. */
 const TITLE_MAX = 92;
+/** The transmission card sets its title in the serif, beside the poster. */
+const POST_TITLE_MAX = 72;
 /** The poem card's serif title starts calmer than the transmissions' Anton. */
 const POEM_TITLE_MAX = 76;
 const TITLE_MIN = 44;
@@ -222,17 +241,21 @@ async function main() {
   await page.goto(pathToFileURL(POST_TEMPLATE).href, { waitUntil: 'networkidle' });
 
   for (const post of posts) {
+    const num = tx.get(post.slug).split(' ')[1];
+    const poster = await posterOf(num);
     process.stdout.write(`card ${tx.get(post.slug)} ${post.slug.padEnd(38)} `);
     await shoot(page, {
       template: postTemplate,
       out: path.join(OUT_DIR, `${post.slug}.png`),
-      titleMax: TITLE_MAX,
+      titleMax: POST_TITLE_MAX,
       tokens: {
-        LOGO,
         TRANSMISSION: tx.get(post.slug),
-        DATE: post.date,
+        NUM: num,
+        STAMP: stamp(post.date),
         TITLE: post.title,
         ABSTRACT: post.abstract,
+        POSTER: poster,
+        POSTER_CLASS: poster ? '' : 'no-poster',
       },
     });
   }
