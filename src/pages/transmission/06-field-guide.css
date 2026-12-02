@@ -1,0 +1,59 @@
+/* ══ 06: the field guide ══════════════════════════════════ */
+.fg .pf-body { grid-template-columns: 14rem minmax(0, 40rem) 14rem; gap: 3.5rem; }
+.fg .pf-text { grid-column: 2; }
+.fg-kicker { display: inline-block; margin: 0 0 1rem; padding: 0.35rem 0.6rem; background: var(--tx-ink); color: var(--tx-paper); font: 700 0.72rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.14em; }
+
+/* the guide's own preface, its first paragraph */
+.fg-text > p:first-child { font: italic 1.35rem/1.55 var(--tx-serif); padding: 0 0 0 1.25rem; border-left: 4px solid var(--tx-signal); margin-bottom: 2.5rem; }
+
+/* entries */
+.fg-entry { position: relative; display: flex; align-items: baseline; gap: 0.9rem; margin: 3.6rem 0 1.2rem !important; padding-top: 0.9rem; border-top: 2px solid var(--tx-ink); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.fg-entry__no { flex: none; padding: 0.28em 0.45em 0.22em; background: var(--tx-ink); color: var(--tx-paper); font: 700 1.3rem/1 var(--tx-pixel); }
+.fg-entry__ttl { font: 600 1.7rem/1.1 var(--tx-serif); font-variant: small-caps; letter-spacing: 0.02em; }
+/* each entry's plate hangs in the left margin, level with its heading */
+.fg-plate { position: absolute; top: 0.9rem; right: calc(100% + 3.5rem); width: 14rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.fg-plate img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--tx-ink); }
+.fg-plate__cap { font: 400 0.62rem/1.4 var(--tx-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--tx-dim); }
+.fg-plate__cap b { display: block; font: 700 0.7rem/1.4 var(--tx-pixel); color: var(--tx-ink); }
+
+/* the cross-reference */
+.fg-xref { background: rgba(255, 90, 31, 0.18); padding: 0 0.15em; text-decoration: none !important; border-bottom: 2px dotted var(--tx-signal); }
+.fg-xref:hover { background: var(--tx-signal); }
+
+/* the two threes and the scoreboard that keeps them */
+.fg-three { background: linear-gradient(var(--tx-signal), var(--tx-signal)) 0 100% / 0 3px no-repeat; transition: background-size 0.4s; }
+.fg-three.is-lit { background-size: 100% 3px; }
+@media (prefers-reduced-motion: reduce) { .fg-three { background-size: 100% 3px; } }
+.fg-score { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 0.6rem; padding: 0.7rem 0.8rem; background: var(--tx-ink); color: #ff8a2a; border-radius: 4px; }
+.fg-score__label { grid-column: 1 / -1; font: 700 0.6rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.14em; color: rgba(239, 230, 210, 0.6); }
+.fg-score__pts { font: 700 3.4rem/0.9 var(--tx-pixel); animation: fg-flip 0.35s steps(3); }
+@keyframes fg-flip { from { transform: scaleY(0.1); } to { transform: scaleY(1); } }
+.fg-score__lamps { display: flex; gap: 0.35rem; }
+.fg-score__lamps i { font: 700 0.8rem/1 var(--tx-pixel); font-style: normal; padding: 0.35rem 0.4rem; border: 2px solid #ff8a2a; color: #ff8a2a; opacity: 0.35; }
+.fg-score__lamps i.is-lit { opacity: 1; background: #ff8a2a; color: var(--tx-ink); }
+
+/* the held beat: the sentence stays in view while the page scrolls on under it */
+.fg-beat { height: 90vh; margin: 0 0 1.25em; }
+.fg-beat__hold { position: sticky; top: 40vh; }
+.fg-beat__p { margin: 0 !important; font-size: 1.45rem; line-height: 1.45; }
+.fg-beat__bar { display: block; height: 3px; margin-top: 0.8rem; background: var(--tx-rule); }
+.fg-beat__bar span { display: block; height: 100%; background: var(--tx-signal); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-score__pts { animation: none; }
+  .fg-three { transition: none; }
+}
+
+@media (max-width: 1100px) {
+  .fg .pf-body { grid-template-columns: minmax(0, 40rem) 13rem; gap: 2.5rem; }
+  .fg .pf-text { grid-column: 1; }
+  .fg-plate { position: static; float: right; width: 9rem; margin: 0 0 0.8rem 1.2rem; }
+  .fg-entry { display: block; }
+  .fg-entry__no { margin-right: 0.6rem; }
+}
+@media (max-width: 900px) {
+  .fg .pf-body { grid-template-columns: 1fr; }
+  .fg .pf-text { grid-column: 1; }
+  .fg-plate { width: 7.5rem; }
+  .fg-score__pts { font-size: 2.4rem; }
+}

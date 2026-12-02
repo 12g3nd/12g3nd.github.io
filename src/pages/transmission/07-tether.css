@@ -1,0 +1,54 @@
+/* ══ 07: the tethered balloon ═════════════════════════════ */
+.g7 {
+  --rise: 0;
+  /* paper lightens toward a pale sky as the balloon goes up */
+  background: color-mix(in srgb, var(--tx-paper), #dfe7ea calc(var(--rise) * 100%));
+}
+.g7 .pf-body { grid-template-columns: 12rem minmax(0, 40rem) 15rem; gap: 3.5rem; }
+.g7-margin { grid-column: 1; grid-row: 1; }
+.g7 .pf-text { grid-column: 2; grid-row: 1; }
+.g7 .pf-rail { grid-column: 3; grid-row: 1; }
+
+/* the sky: the margin's sticky window; the balloon stays put and the city falls away */
+.g7-sky { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow: hidden; }
+.g7-balloon { position: absolute; left: 50%; top: 1.5rem; width: 9.5rem; translate: -50% 0; transition: translate 7s cubic-bezier(0.45, 0, 0.3, 1), rotate 7s ease; }
+.g7-balloon img { display: block; width: 100%; height: auto; animation: g7-bob 5s ease-in-out infinite; }
+@keyframes g7-bob { 50% { transform: translateY(-6px) rotate(1deg); } }
+/* the rope: from the basket down to the ground, longer as the ground drops */
+.g7-rope {
+  position: absolute; left: 50%; top: calc(1.5rem + 12.4rem); width: 2px; margin-left: -1px;
+  /* lands on the tower's tip: the ground's offset plus 38/40 of its 9rem */
+  bottom: calc(1.5rem + 8.55rem - var(--rise) * 95vh); background: var(--tx-ink); opacity: 0.8;
+  transform-origin: top; transition: opacity 1.2s ease;
+}
+.g7.is-taut .g7-rope { background: var(--tx-signal); width: 3px; }
+.g7-ground { position: absolute; left: -1rem; right: -1rem; bottom: calc(1.5rem - var(--rise) * 95vh); height: 9rem; }
+.g7-city { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.g7-city rect { fill: var(--tx-ink); }
+.g7-city .g7-city__pod { fill: var(--tx-signal); }
+
+/* let go: the rope falls, the balloon rises off and drifts */
+.g7.is-free .g7-balloon { translate: -30% -130vh; rotate: 8deg; }
+.g7.is-free .g7-rope { opacity: 0; transform: scaleY(0.2); transition: opacity 1.2s ease, transform 1.2s ease-in; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g7-balloon { transition: none; }
+  .g7-balloon img { animation: none; }
+  .g7.is-free .g7-rope { transition: none; }
+}
+@media (max-width: 1100px) {
+  .g7 .pf-body { grid-template-columns: 9rem minmax(0, 40rem) 13rem; gap: 2rem; }
+  .g7-balloon { width: 7rem; }
+  .g7-rope { top: calc(1.5rem + 9.2rem); }
+}
+@media (max-width: 900px) {
+  .g7 .pf-body { grid-template-columns: 1fr; }
+  .g7 .pf-text, .g7 .pf-rail { grid-column: 1; grid-row: auto; }
+  .g7-margin { display: none; }
+  .g7-pocket { display: block !important; flex: none; width: 1.9rem; transition: translate 6s cubic-bezier(0.45, 0, 0.3, 1); }
+  .g7-pocket img { display: block; width: 100%; height: auto; }
+  .g7.is-free .g7-pocket { translate: -40vw -110vh; }
+}
+
+.g7-pocket { display: none; }
+@media (prefers-reduced-motion: reduce) { .g7-pocket { transition: none; } }

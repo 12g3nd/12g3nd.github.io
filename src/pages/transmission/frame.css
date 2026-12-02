@@ -1,0 +1,105 @@
+/* ── the shared frame: arrival, receiver rail, end ─────────
+   Every transmission has these, whatever its stage. The stage files after
+   this one only add, each scoped to its own .gN class, so their order among
+   themselves does not matter. */
+
+/* the site's nav is sticky; anything sticky here sits below it. Its height
+   on a wide screen; the phone value is in the media block below */
+.pf { --nav-h: 92px; }
+
+/* ── arrival ─────────────────────────────────────────────── */
+.pf-arrival { display: grid; grid-template-columns: clamp(15rem, 26vw, 24rem) minmax(0, 1fr); gap: 3rem; align-items: center; padding: 3rem 3rem 3rem; border-bottom: 2px solid var(--tx-ink); }
+.pf-arrival__poster .tx-scan { box-shadow: 6px 6px 0 var(--tx-ink); }
+.pf-arrival__num { margin: 0 0 0.6rem; font: 700 3.2rem/0.8 var(--tx-pixel); color: var(--tx-signal); }
+.pf .pf-arrival__title { margin: 0; font: 600 clamp(2.6rem, 5.4vw, 5rem)/1 var(--tx-serif); text-wrap: balance; text-transform: none; letter-spacing: -0.01em; }
+.pf-arrival__sub { margin: 0.8rem 0 0; font: italic 1.5rem/1.35 var(--tx-serif); color: var(--tx-dim); }
+.pf-facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1.5rem 2.5rem; margin: 2.2rem 0 0; }
+.pf-facts div { border-top: 2px solid var(--tx-ink); padding-top: 0.45rem; }
+.pf-facts dt { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--tx-dim); }
+.pf-facts dd { margin: 0.3rem 0 0; font: 700 0.9rem/1.2 var(--tx-pixel); }
+
+/* ── body: text and rail ────────────────────────────────── */
+.pf-body { display: grid; grid-template-columns: minmax(0, 40rem) 15rem; justify-content: center; gap: 4.5rem; padding: 3.5rem 2rem 4rem; }
+.pf-text { font: 1.16rem/1.75 var(--tx-serif); color: var(--tx-ink); min-width: 0; }
+.pf-text p { margin: 0 0 1.25em; }
+.pf-text a { text-decoration: underline; text-decoration-color: var(--tx-signal); text-underline-offset: 3px; }
+
+.pf-rail { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; display: flex; flex-direction: column; gap: 1rem; }
+.pf-lcd { display: flex; justify-content: space-between; padding: 0.6rem 0.65rem; background: #ff8a2a; border: 2px solid var(--tx-ink); border-radius: 4px; font: 700 0.8rem/1 var(--tx-pixel); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
+.pf-meter { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+.pf-meter span { height: 10px; background: var(--tx-rule); }
+.pf-meter span.is-lit { background: var(--tx-ink); }
+.pf-rail__label { margin: 0 0 0.5rem; font: 700 0.66rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.1em; color: var(--tx-dim); }
+.pf-entries ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tx-ink); }
+.pf-entries li a { display: block; padding: 0.42rem 0.2rem; border-bottom: 1px solid var(--tx-rule); font: 0.86rem/1.3 var(--tx-serif); text-decoration: none; }
+.pf-entries li b { font: 700 0.72rem var(--tx-pixel); margin-right: 0.35rem; }
+.pf-entries li.is-on a { background: var(--tx-ink); color: var(--tx-paper); }
+.pf-entries li a:hover { background: rgba(255, 90, 31, 0.15); }
+.pf-back { font: 700 0.74rem/1 var(--tx-pixel); text-transform: uppercase; text-decoration: none; border-bottom: 2px solid var(--tx-signal); align-self: flex-start; padding-bottom: 3px; }
+
+/* ── end of transmission ────────────────────────────────── */
+.pf-end { border-top: 2px solid var(--tx-ink); padding: 3.5rem 2rem 4.5rem; display: grid; justify-items: center; gap: 2.2rem; }
+.pf-end__mark { margin: 0; display: flex; align-items: center; gap: 1.2rem; width: min(100%, 60rem); font: 700 1.1rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.08em; }
+.pf-end__mark::before, .pf-end__mark::after { content: ''; flex: 1; height: 2px; background: var(--tx-ink); }
+.pf-end__mark b { color: var(--tx-signal); font-size: 1.6rem; }
+.pf-credits { width: min(100%, 40rem); font: 0.9rem/1.5 var(--tx-serif); }
+.pf-credits ul { margin: 0; padding-left: 1.1rem; list-style: square; }
+.pf-neighbours { display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: 2rem; }
+.pf-neighbour { display: grid; grid-template-columns: 6rem 1fr; grid-template-rows: auto auto 1fr; column-gap: 1rem; text-decoration: none; padding: 0.75rem; border: 2px solid var(--tx-ink); background: #e2d6b9; box-shadow: 4px 4px 0 var(--tx-ink); }
+.pf-neighbour img { grid-row: 1 / -1; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.pf-neighbour__rel { font: 700 0.62rem/1 var(--tx-pixel); text-transform: uppercase; color: var(--tx-dim); }
+.pf-neighbour__num { font: 700 1.8rem/1 var(--tx-pixel); margin-top: 0.3rem; }
+.pf-neighbour__title { font: 600 1.05rem/1.25 var(--tx-serif); margin-top: 0.4rem; }
+.pf-neighbour:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tx-ink); }
+.pf-rss { min-width: 18rem; }
+
+/* the posts' own figures, quotes and breaks, in the shared frame until a stage restyles them */
+.pf-text img { display: block; max-width: 100%; height: auto; }
+.pf-text figure { margin: 2.2rem 0; }
+.pf-text figure img { border: 2px solid var(--tx-ink); }
+.pf-text figcaption { margin-top: 0.5rem; font: 0.8rem/1.4 var(--tx-mono); color: var(--tx-dim); }
+.pf-text .lede { font: italic 1.4rem/1.5 var(--tx-serif); }
+.pf-text .post-break { margin: 2.5rem 0; text-align: center; font: 700 1rem var(--tx-pixel); color: var(--tx-signal); letter-spacing: 1em; }
+.pf-text .post-quote { margin: 2rem 0; padding: 0.2rem 0 0.2rem 1.25rem; border-left: 4px solid var(--tx-ink); font-size: 1.25rem; }
+.pf-text h2 { margin: 2.8rem 0 1rem; font: 600 1.8rem/1.15 var(--tx-serif); text-transform: none; letter-spacing: 0; }
+.pf-text h3 { margin: 2rem 0 0.8rem; font: 700 1rem/1.2 var(--tx-pixel); text-transform: uppercase; }
+.pf-text hr { border: 0; border-top: 2px solid var(--tx-ink); margin: 2.5rem 0; opacity: 0.35; }
+.pf-text .figure-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pf-text .post-sources { padding-left: 1.1rem; list-style: square; font-size: 0.95rem; }
+.pf-text .fake-post { margin: 2rem 0; padding: 1.2rem 1.4rem; border: 2px solid var(--tx-ink); background: #fff; }
+.pf-text .fake-post p { margin: 0 0 0.6rem; }
+@media (max-width: 900px) { .pf-text .figure-row { grid-template-columns: 1fr; } }
+
+
+@media (prefers-reduced-motion: reduce) { .pf-neighbour:hover { transform: none; } }
+
+/* ── phone ── */
+@media (max-width: 900px) {
+  /* the site's nav and terminal row, both sticky, stack to this height on a phone */
+  .pf { --nav-h: 127px; }
+  .pf-arrival { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 1rem 2rem; }
+  .pf-arrival__poster { width: min(62vw, 16rem); }
+  .pf-arrival__num { font-size: 2.4rem; }
+  .pf-facts { grid-template-columns: repeat(2, auto); gap: 1rem 1.5rem; }
+  .pf-body { grid-template-columns: 1fr; padding: 2rem 1rem 2.5rem; gap: 0; }
+  /* the rail becomes a slim receiver bar pinned to the bottom of the screen */
+  .pf-rail { position: sticky; top: auto; bottom: 0; z-index: 4; flex-direction: row; align-items: center; gap: 0.75rem; margin: 0 -1rem; padding: 0.5rem 1rem; background: var(--tx-paper); border-top: 2px solid var(--tx-ink); }
+  .pf-lcd { flex: none; min-width: 9rem; }
+  .pf-meter { flex: 1; }
+  .pf-entries, .pf-back { display: none; }
+  .pf-neighbours { grid-template-columns: 1fr; width: 100%; }
+}
+
+/* a transmission that ends unfinished has no end mark (see EndOfTransmission) */
+.pf-end__mark.is-open { display: none; }
+
+/* the page tearing, used by a stage that sheds a skin (01, 04) */
+@keyframes pf-tear {
+  0% { clip-path: inset(0 0 0 0); transform: none; filter: none; }
+  10% { clip-path: inset(12% 0 60% 0); transform: translateX(-22px); filter: hue-rotate(80deg) saturate(3); }
+  22% { clip-path: inset(55% 0 8% 0); transform: translateX(30px); }
+  34% { clip-path: inset(0 0 0 0); transform: translateX(-8px) skewX(-6deg); filter: invert(1); }
+  46% { clip-path: inset(30% 0 35% 0); transform: translateX(18px); filter: none; }
+  60% { clip-path: inset(0 0 0 0); transform: translateX(-4px); filter: contrast(2.4); }
+  75%, 100% { clip-path: inset(0 0 0 0); transform: none; filter: none; }
+}

@@ -1,0 +1,40 @@
+/* ══ 02: volume, then a launch ════════════════════════════ */
+.g2 { transition: background 0.8s ease; }
+.g2-text hr { display: none; }
+/* said under the breath */
+.g2-soft { font-size: 0.72em; color: var(--tx-dim); letter-spacing: 0.02em; }
+/* the sentence about shrinking, shrinking */
+.g2-shrink { --shrink: 0; font-size: calc(1.35em - var(--shrink) * 0.72em); line-height: 1.3; font-weight: 600; transition: font-size 0.1s linear; }
+/* the first time: a little louder */
+.g2-louder { font-size: 1.15em; }
+.g2-text .lede { margin-top: 2.5rem !important; font: italic 1.4rem/1.45 var(--tx-serif); }
+
+/* the countdown, held */
+.g2-count { height: 120vh; margin: 1rem 0; }
+.g2-count__hold { position: sticky; top: 30vh; display: grid; place-items: center; }
+.g2-count__n { margin: 0; font: 700 clamp(5rem, 13vw, 10rem)/0.85 var(--tx-pixel); color: var(--tx-ink); }
+.g2-count__n span { font-size: 0.35em; vertical-align: 0.55em; margin-right: 0.1em; color: var(--tx-signal); }
+
+/* the launched part: out of the column, full width, lit from below */
+.g2-launch {
+  margin: 0 -3rem 2rem !important; padding: 2.5rem 3rem; font: 500 1.55rem/1.5 var(--tx-serif);
+  background: var(--tx-ink); color: var(--tx-paper);
+  box-shadow: 0 30px 60px -20px rgba(255, 90, 31, 0.55);
+}
+.g2.is-launch { background: linear-gradient(to top, #f6b46a 0%, var(--tx-paper) 55%); }
+.g2-loudest {
+  display: block; margin-top: 1.4rem; font: 700 clamp(2rem, 4.4vw, 3.4rem)/1.05 var(--tx-serif); color: var(--tx-signal);
+}
+/* "Absolutely not." as loud as the page goes */
+.g2-close strong { display: inline-block; font-size: 1.9em; line-height: 1; color: var(--tx-signal); transform: rotate(-2deg); margin: 0 0.1em; }
+.g2-close em { font: 700 0.85em/1 var(--tx-pixel); font-style: normal; text-transform: uppercase; letter-spacing: 0.04em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .g2, .g2-shrink { transition: none; }
+  .g2-count { height: auto; }
+  .g2-count__hold { position: static; }
+}
+@media (max-width: 900px) {
+  .g2-launch { margin: 0 -1rem 2rem !important; padding: 1.8rem 1rem; font-size: 1.3rem; }
+  .g2-count { height: 100vh; }
+}

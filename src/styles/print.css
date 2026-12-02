@@ -177,14 +177,44 @@
     padding: 0 !important;
   }
 
-  .post-prose a::after {
+  /* A transmission's stage is for the screen. On paper: the words and their
+     figures, no receiver, no scenes that hold the page in place, and none of
+     the decoration in the margins. */
+  .pf-rail,
+  .pf-neighbours,
+  .pf-rss,
+  .g7-margin,
+  .g3-window,
+  .fg-plate,
+  .g5-margin,
+  .g2-count,
+  .tx-scan canvas {
+    display: none !important;
+  }
+
+  .fg-beat,
+  .g5-void {
+    height: auto !important;
+  }
+
+  .fg-beat__hold,
+  .g5-void__hold {
+    position: static !important;
+  }
+
+  .pf-body {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  .pf-text a::after {
     /* A printed essay loses its links entirely unless the URL comes with it. */
     content: ' (' attr(href) ')';
     font-size: 9pt;
     word-break: break-all;
   }
 
-  .post-prose img {
+  .pf-text img {
     max-width: 100% !important;
     break-inside: avoid;
   }

@@ -32,6 +32,7 @@ src/
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
     home/ projects/ guestbook/ poetry/ blog/    one file per part of the page
+    transmission/     a post page: the shared frame, and each post's own stage
   content/            transmissions, as .mdx — prose only, no frontmatter
   data/               posts.ts, postBodies.ts, poems.ts + poemContent.tsx,
                       routeMeta.ts, buttons.ts; each has more than one consumer
@@ -47,10 +48,11 @@ nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
 public/               static assets; og/ cards are generated and committed
 ```
 
-Five pages keep their CSS in a folder rather than one file. Four of them for the
+Six pages keep their CSS in a folder rather than one file. Four of them for the
 same reason: the single file had grown past the point where you could search
 it. `blog/` started that way, because the page is a world of its own, with its
-own components, art and tokens. Every one has an `index.css` whose `@import` order *is* the cascade — read
+own components, art and tokens. `transmission/` holds the post page, which is
+one shared frame and a stage per post, so it is split by post. Every one has an `index.css` whose `@import` order *is* the cascade — read
 the comment at the top before reordering, because `poetry/` has a pair where the
 order is load-bearing. `components/terminal/` is split by kind instead: tables,
 state, markup.
@@ -148,10 +150,28 @@ skill has a step for it. Nothing imports the masters, so they never ship.
 
 **Word counts come from `virtual:wordcounts`, for /blog and the post rail
 alike.** `scripts/wordcountPlugin.ts` counts each `.mdx` body at build from
-its syntax tree. The rail in `PostLayout` used to count the rendered column,
+its syntax tree. The post rail used to count the rendered column,
 which included the title and subtitle and ran words together wherever two
 elements touched; the two pages then disagreed about one fact. Do not measure
 off the page again.
+
+**Each transmission is staged by its own text.** `src/pages/transmission/`
+gives every post page a shared frame (the poster arriving, a receiver rail, an
+end with credits and neighbours), and a post listed in `stages.ts` its own
+stage: palette, type and scenes. A scene finds its passage by matching the
+post's exact words, a heading or a sentence, never by position, and changes how
+it is set, never what it says. The catch: edit a sentence a scene is keyed to
+and that scene quietly switches off, with no error. Transmissions are
+append-only, so this should not come up; if a correction is ever made, search
+the stage for the old wording first. A post with no stage gets the frame
+alone, which is the right state for a new one until it is staged.
+
+Raw JSX in a post (`<p className="lede">`, `<figure>`, the `post-break` divs)
+does not pass through MDX's components, so a stage cannot wrap it; stages that
+need those reach them in the DOM after render (05's breaks) or place their scene
+next to them (02's countdown). The stages' scroll scenes all fall back to their
+finished state under reduced motion, which is also what the screenshot harness
+photographs.
 
 **The /blog world ignores the theme on purpose.** `src/pages/blog/world.css`
 defines its own `--tx-*` tokens and reads none of the site's, so the theme

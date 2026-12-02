@@ -1,0 +1,66 @@
+/* ══ 08: four portrait rooms ══════════════════════════════ */
+.g8 {
+  --madder: #9b2d20; --indigo: #263a6e; --turmeric: #c98a1c; --iron: #1d1b19;
+  --room-bg: var(--tx-paper); --room-ink: var(--tx-ink);
+  background: var(--room-bg); color: var(--room-ink);
+  transition: background-color 0.8s ease, color 0.8s ease;
+}
+/* each room's light: the dye, much paler; the last room is the dye itself */
+.g8[data-room='1'] { --room-bg: #f2dbd2; }
+.g8[data-room='2'] { --room-bg: #d8deee; }
+.g8[data-room='3'] { --room-bg: #f4e4b9; }
+.g8[data-room='4'] { --room-bg: #23201c; --room-ink: #e9e0cc; }
+.g8[data-room='4'] .pf-text a { text-decoration-color: var(--tx-signal); }
+.g8[data-room='4'] .pf-rail { --tx-ink: #e9e0cc; --tx-rule: rgba(233, 224, 204, 0.22); --tx-dim: rgba(233, 224, 204, 0.6); }
+.g8[data-room='4'] .pf-meter span.is-lit { background: #e9e0cc; }
+.g8 .pf-text { color: inherit; }
+/* scenes */
+.g8.is-powercut { --room-bg: #15171c; --room-ink: #c9c4b6; animation: g8-flicker 0.7s steps(1) 1; }
+@keyframes g8-flicker { 0% { filter: brightness(1); } 15% { filter: brightness(0.3); } 30% { filter: brightness(1.05); } 45% { filter: brightness(0.25); } 60%, 100% { filter: brightness(1); } }
+.g8.is-fading[data-room='2'] { --room-bg: #dcdbd8; }
+.g8.is-lamplit { --room-bg: #3a2a16; --room-ink: #f3e3bf; }
+.g8.is-lamplit .g8-text [data-scene='is-lamplit'] { text-shadow: 0 0 24px rgba(255, 190, 90, 0.35); }
+.g8.is-powercut .pf-rail, .g8.is-lamplit .pf-rail { --tx-ink: #e9e0cc; --tx-rule: rgba(233, 224, 204, 0.22); --tx-dim: rgba(233, 224, 204, 0.6); }
+
+/* the rooms' doorways: the niche arch, its opening filled with the dye */
+.g8-room { position: relative; display: grid; justify-items: center; margin: 4.5rem auto 2.5rem !important; width: min(100%, 26rem); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.g8-text > h2:first-child { margin-top: 0 !important; }
+.g8-room__arch { display: block; width: 100%; aspect-ratio: 640 / 624; }
+.g8-room--madder .g8-room__arch { background: var(--madder); }
+.g8-room--indigo .g8-room__arch { background: var(--indigo); }
+.g8-room--turmeric .g8-room__arch { background: var(--turmeric); }
+.g8-room--iron .g8-room__arch { background: var(--iron); }
+.g8-room__arch img { display: block; width: 100%; height: 100%; }
+.g8-room__name { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: 600 clamp(1.5rem, 2.6vw, 2rem)/1 var(--tx-serif); color: #f6eedc; }
+.g8-room__no { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font: 700 0.75rem/1 var(--tx-pixel); color: rgba(246, 238, 220, 0.75); letter-spacing: 0.15em; }
+
+.g8-alone { margin: 3rem 0 !important; text-align: center; font: italic 1.7rem/1.35 var(--tx-serif); }
+.g8-slices { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 3rem 0 !important; font: 600 1.25rem/1.4 var(--tx-serif); }
+.g8-slices span { padding: 1.4rem 1.2rem; border: 2px solid currentColor; }
+.g8-slices span + span { border-left: 0; background: var(--turmeric); color: #2a1e0c; }
+.g8-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.5rem; vertical-align: -0.05rem; border: 1px solid rgba(27, 23, 18, 0.4); }
+.g8-swatch--madder { background: #9b2d20; }
+.g8-swatch--indigo { background: #263a6e; }
+.g8-swatch--turmeric { background: #c98a1c; }
+.g8-swatch--iron { background: #1d1b19; }
+
+/* the sentence it cannot finish, and the cursor left after it */
+.g8-cursor { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 0.3em; vertical-align: -0.15em; background: currentColor; animation: g8-blink 1.1s steps(1) infinite; }
+@keyframes g8-blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .g8 { transition: none; }
+  .g8.is-powercut { animation: none; }
+  .g8-cursor { animation: none; }
+}
+@media (max-width: 900px) {
+  .g8-room { width: min(100%, 20rem); }
+  .g8-slices { grid-template-columns: 1fr; }
+  .g8-slices span + span { border-left: 2px solid currentColor; border-top: 0; }
+}
+/* the end comes back out onto paper, whatever room it follows */
+.g8 .pf-end { background: var(--tx-paper); color: var(--tx-ink); position: relative; z-index: 1; }
+/* on the dark states the rail's light tokens flip; the lamp and the marked room keep ink text */
+.g8[data-room='4'] .pf-lcd, .g8.is-powercut .pf-lcd, .g8.is-lamplit .pf-lcd,
+.g8[data-room='4'] .pf-entries li.is-on a, .g8.is-powercut .pf-entries li.is-on a, .g8.is-lamplit .pf-entries li.is-on a { color: #1b1712; }
+.g8[data-room='4'] .g8-swatch, .g8.is-powercut .g8-swatch, .g8.is-lamplit .g8-swatch { border-color: rgba(233, 224, 204, 0.5); }

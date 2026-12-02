@@ -90,12 +90,22 @@ purpose so CI stays a plain `npm ci && vite build` with no browser download.
 site-wide card if it does not, so forgetting this degrades quietly rather than
 404ing — which is exactly why it is easy to forget.
 
-## 5. Add it to the visual baseline
+## 5. Its page: framed now, staged later
+
+The post page needs nothing to work: a new transmission gets the shared frame
+(`src/pages/transmission/frame.tsx`) on its own, with its poster arriving at
+the top and its neighbours at the end. Staging it as its own piece is a
+separate, deliberate job, done with the author: a component in
+`src/pages/transmission/`, an entry in `stages.ts`, a `.css` file imported from
+that folder's `index.css`. Scenes must find their passages by the post's exact
+words and never change them. See the existing stages for the pattern.
+
+## 6. Add it to the visual baseline
 
 Add the route to `ROUTES` in `scripts/visual.mjs`, so the post is covered when
-anything touches `BlogPost.css` or `PostLayout`.
+anything touches the transmission frame or the post's stage.
 
-## 6. Verify before pushing
+## 7. Verify before pushing
 
 ```bash
 npm run build

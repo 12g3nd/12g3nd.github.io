@@ -1,0 +1,86 @@
+/* ══ 05: a long passage with thresholds ═══════════════════ */
+.g5 {
+  --dusk: 0;
+  --led: #8a4dff;
+  /* set from scroll by Doorway.tsx: paper, a passage's colour, or the last photograph's light */
+  background: var(--g5-bg, var(--tx-paper));
+}
+.g5 .pf-body { grid-template-columns: 11rem minmax(0, 40rem) 15rem; gap: 3.5rem; }
+.g5 .pf-text { grid-column: 2; }
+
+/* the arrival is a doorway: ink, its top stepped in tiers like a gopuram */
+.g5 .pf-arrival {
+  background: var(--tx-ink); color: var(--tx-paper); padding-top: 6rem; border-bottom: 0;
+  clip-path: polygon(0 9%, 8% 9%, 8% 7%, 16% 7%, 16% 5%, 24% 5%, 24% 3%, 32% 3%, 32% 1.5%, 40% 1.5%, 40% 0, 60% 0, 60% 1.5%, 68% 1.5%, 68% 3%, 76% 3%, 76% 5%, 84% 5%, 84% 7%, 92% 7%, 92% 9%, 100% 9%, 100% 100%, 0 100%);
+}
+.g5 .pf-arrival__poster .tx-scan { box-shadow: 0 0 0 3px var(--tx-paper); }
+.g5 .pf-facts div { border-top-color: var(--tx-paper); }
+.g5 .pf-facts dt, .g5 .pf-arrival__sub { color: rgba(239, 230, 210, 0.66); }
+
+/* margin figures, level with the paragraph they belong to */
+.g5-noted { position: relative; }
+.g5-margin { position: absolute; top: 0.3rem; right: calc(100% + 3rem); width: 9rem; display: flex; justify-content: flex-end; }
+.g5-door { width: 5.5rem; height: auto; }
+.g5-door path { fill: var(--tx-ink); }
+.g5-door__head, .g5-door__body { fill: var(--tx-signal); }
+.g5-star { display: block; shape-rendering: crispEdges; }
+.g5-star rect { fill: #d8573e; }
+.g5-star rect.is-new { fill: var(--tx-signal); }
+.g5-starline { font: italic 1.5rem/1.4 var(--tx-serif); margin: 3rem 0 1.5rem !important; }
+
+/* each break: the starfish, regrowing */
+.g5-text .post-break { display: flex; justify-content: center; margin: 4rem 0; font-size: 0; color: transparent; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.g5-text .post-break .g5-star { width: 84px; height: 84px; }
+
+/* the nothing paragraph: alone, the page empty around it */
+.g5-void { height: 190vh; margin: 2rem 0; }
+.g5-void__hold { position: sticky; top: 22vh; }
+.g5-void p { margin: 0 !important; }
+.g5 .pf-text > *, .g5 .pf-rail, .g5.tx-world::after { transition: opacity 0.9s ease; }
+.g5.is-void .pf-text > :not(.g5-void), .g5.is-void .pf-rail { opacity: 0.04; }
+.g5.is-void.tx-world::after { opacity: 0; }
+
+/* said out loud */
+.g5-said { margin: 3rem 0 !important; text-align: center; font: 600 2.6rem/1.1 var(--tx-serif); }
+.g5-name { margin: 3.5rem 0 !important; font: 600 clamp(3rem, 6vw, 4.6rem)/1 var(--tx-serif); letter-spacing: 0.08em; font-variant: small-caps; }
+
+/* the two older lines: scraps of ruled notebook paper, taped in */
+.g5-text .post-quote {
+  position: relative; margin: 2.5rem auto; max-width: 30rem; padding: 2rem 2rem 1.6rem 3rem; border: 0;
+  background: #fbf7ea repeating-linear-gradient(transparent 0 1.9rem, rgba(47, 107, 255, 0.28) 1.9rem calc(1.9rem + 1px));
+  background-position: 0 1.6rem; font: italic 1.3rem/1.9rem var(--tx-serif); rotate: -1.2deg;
+  box-shadow: 3px 4px 0 rgba(27, 23, 18, 0.18);
+  clip-path: polygon(0 3%, 6% 0, 12% 2%, 20% 0, 30% 3%, 40% 1%, 52% 3%, 63% 0, 74% 2%, 86% 0, 94% 3%, 100% 1%, 100% 100%, 0 100%);
+}
+.g5-text .post-quote::before { content: ''; position: absolute; left: 1.9rem; top: 0; bottom: 0; width: 1px; background: rgba(216, 87, 62, 0.5); }
+.g5-text .post-quote p { margin: 0 !important; }
+/* the scrap's tape is a sibling-free trick: a wide shadowed band on the paragraph above the lines */
+.g5-text .post-quote p::before { content: ''; position: absolute; top: -0.2rem; left: 42%; width: 6rem; height: 1.3rem; background: rgba(226, 214, 185, 0.85); rotate: 3deg; box-shadow: 0 1px 0 rgba(27, 23, 18, 0.12); }
+.g5-text .post-quote + p { margin-top: 0; }
+.g5-scrap-title { text-align: center; font: italic 600 1.3rem/1.4 var(--tx-serif); margin-top: 2.5rem !important; }
+
+/* one admission under another */
+.g5-idk { margin: 0 0 0.35rem !important; padding: 0.45rem 0 0.45rem 0.9rem; border-left: 3px solid var(--tx-ink); }
+.g5-idk em { font: 700 0.8rem/1 var(--tx-pixel); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.3rem; }
+.g5-idk + p:not(.g5-idk) { margin-top: 1.6rem; }
+
+/* the photograph it ends on, in its own light */
+.g5-text figure { margin-top: 3rem; }
+.g5-text figure img { border: 0; box-shadow: 0 0 0 2px var(--tx-ink), 0 -10px 0 0 var(--led), 0 0 calc(var(--dusk) * 90px) calc(var(--dusk) * 10px) rgba(138, 77, 255, 0.55); }
+
+@media (prefers-reduced-motion: reduce) {
+  .g5 .pf-text > *, .g5 .pf-rail, .g5.tx-world::after { transition: none; }
+}
+@media (max-width: 1100px) {
+  .g5 .pf-body { grid-template-columns: minmax(0, 40rem) 13rem; gap: 2.5rem; }
+  .g5 .pf-text { grid-column: 1; }
+  .g5-margin { position: static; float: right; width: auto; margin: 0 0 0.6rem 1rem; }
+  .g5-margin .g5-star { width: 96px; height: 96px; }
+}
+@media (max-width: 900px) {
+  .g5 .pf-body { grid-template-columns: 1fr; }
+  .g5 .pf-arrival { padding-top: 4rem; }
+  .g5-said { font-size: 2rem; }
+  .g5-text .post-quote { padding: 1.6rem 1.2rem 1.2rem 2.4rem; font-size: 1.15rem; }
+  .g5-void { height: 150vh; }
+}

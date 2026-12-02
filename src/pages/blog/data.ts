@@ -27,7 +27,7 @@ export const transmissions: Transmission[] = postsSorted.map((p) => {
     ...p,
     num,
     words,
-    // the same rate as the post rail (PostLayout), so both pages agree
+    // 200 words a minute, the rate each post page shows too
     minutes: Math.max(1, Math.round(words / 200)),
     poster: art[`./art/${num}-poster.webp`],
     hybrid: art[`./art/${num}-hybrid.webp`] ?? art[`./art/${num}-poster.webp`],
