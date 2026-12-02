@@ -7,6 +7,7 @@ import StationHeader from '../components/StationHeader';
 import NotFound from './NotFound';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { posts, transmissionOf } from '../data/posts';
+import { posterCredits } from './blog/credits';
 import { postBodies } from '../data/postBodies';
 import './BlogPost.css';
 
@@ -45,6 +46,7 @@ export default function BlogPostPage() {
   if (!post || !Body) return <NotFound />;
 
   const transmission = transmissionOf(slug);
+  const credits = posterCredits[post.slug];
 
   return (
     <PageTransition>
@@ -64,6 +66,20 @@ export default function BlogPostPage() {
           {post.subtitle && <p className="post-subtitle">{post.subtitle}</p>}
           <div className="post-prose">
             <Body components={mdxComponents} />
+            {/* The poster this transmission rides on /blog is made from
+                archive images; they are credited here, in the house style
+                for a post's sources. */}
+            {credits && (
+              <>
+                <hr />
+                <h3 className="post-sources-title">The poster</h3>
+                <ul className="post-sources">
+                  {credits.map((c) => (
+                    <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.work}</a>. {c.licence}.</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </PostLayout>
       </section>
