@@ -1,0 +1,35 @@
+/* ── station log: the chart of the way out beside the full table ── */
+
+.tx-log { padding: 3rem 2rem 3.5rem; border-bottom: 2px solid var(--tx-ink); }
+.tx-log .tx-log__head { margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--tx-ink); font: 700 1.6rem/1 var(--tx-pixel); text-transform: uppercase; }
+.tx-log__body { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+
+.tx-chart { margin: 0; position: sticky; top: 1.5rem; }
+.tx-chart svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+.tx-chart__sky { fill: var(--tx-ink); }
+.tx-chart__star { fill: var(--tx-paper); }
+.tx-chart__path { fill: none; stroke: var(--tx-paper); stroke-width: 0.8; stroke-dasharray: 1 3; }
+.tx-chart__home { fill: #6fa8dc; }
+.tx-chart__dot rect { fill: var(--tx-ink); stroke: var(--tx-paper); stroke-width: 1; }
+.tx-chart__dot.is-on rect { fill: var(--tx-signal); stroke: var(--tx-signal); }
+.tx-chart__dot.is-hover rect { fill: var(--tx-paper); stroke: var(--tx-signal); stroke-width: 1.5; }
+.tx-chart__dot text { fill: var(--tx-paper); font: 700 9px var(--tx-pixel); }
+
+.tx-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.tx-table th { text-align: left; font: 400 0.66rem/1 var(--tx-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tx-dim); padding: 0 0.75rem 0.6rem 0; border-bottom: 1px solid var(--tx-ink); }
+.tx-table td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--tx-rule); vertical-align: baseline; }
+.tx-table td:nth-child(2) { white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.06em; }
+.tx-table td:nth-child(3) a { font: 600 1.1rem/1.3 var(--tx-serif); text-decoration: none; }
+.tx-table td:nth-child(3) a:hover { text-decoration: underline; }
+.tx-table tr:hover td, .tx-table tr:focus-within td { background: rgba(255, 90, 31, 0.08); }
+.tx-table__no { font: 700 1rem/1 var(--tx-pixel); width: 3rem; }
+.tx-table tr.is-on .tx-table__no { color: var(--tx-signal); }
+.tx-num { text-align: right !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .tx-log { padding: 2rem 1rem 2.5rem; }
+  .tx-log__body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .tx-chart { position: static; max-width: 13rem; }
+  /* on a phone the table keeps number, date and title; the rest is on each post */
+  .tx-table th:nth-child(4), .tx-table td:nth-child(4), .tx-table th:nth-child(5), .tx-table td:nth-child(5) { display: none; }
+}

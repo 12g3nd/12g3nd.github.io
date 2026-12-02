@@ -76,18 +76,6 @@ export const postsSorted = [...posts].sort(
   (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
 );
 
-/** "2026 / Q2" from a YYYY-MM-DD string (parsed as UTC to avoid TZ drift). */
-export function quarterOf(date: string): string {
-  const d = new Date(date);
-  const q = Math.floor(d.getUTCMonth() / 3) + 1;
-  return `${d.getUTCFullYear()} / Q${q}`;
-}
-
-/** Unique quarter labels present in the post list, newest-first. */
-export const quarters: string[] = Array.from(
-  new Set(postsSorted.map((p) => quarterOf(p.date)))
-);
-
 /**
  * Posts oldest-first. A post's chronological position is its TRANSMISSION_NN —
  * the archive is append-only and never renumbered, so position is stable.

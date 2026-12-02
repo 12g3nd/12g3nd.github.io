@@ -38,6 +38,12 @@ const GOOGLE_CSS =
   // A colour font (COLRv1): isometric, extruded letters for the one claim
   // in the hero. Its colours are overridden with font-palette in cards.css.
   '&family=Nabla' +
+  // /blog, the transmissions: the torn display face for the page title, the
+  // pixel face for every number and label on the receiver, and a signature hand
+  // for the sign-off at the bottom.
+  '&family=Rubik+Glitch' +
+  '&family=Silkscreen:wght@400;700' +
+  '&family=Mrs+Saint+Delafield' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

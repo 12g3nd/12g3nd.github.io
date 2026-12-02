@@ -247,6 +247,10 @@ const FACES = [
   '600 16px "Source Serif 4"',
   'italic 400 16px "Source Serif 4"',
   '400 16px Nabla',
+  '400 16px "Rubik Glitch"',
+  '400 16px Silkscreen',
+  '700 16px Silkscreen',
+  '400 16px "Mrs Saint Delafield"',
 ];
 
 /**

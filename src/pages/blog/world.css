@@ -1,0 +1,45 @@
+/* ── the world ────────────────────────────────────────────
+   A fixed world: cream paper, ink, and one orange, with colour only ever
+   arriving as interference. None of this reads the site's theme tokens, on
+   purpose, so the theme toggle does not reach inside it. The canvases draw
+   with the same three values (PAPER, INK, SIGNAL in data.ts). */
+
+.tx-world {
+  --tx-paper: #efe6d2;
+  --tx-ink: #1b1712;
+  --tx-dim: rgba(27, 23, 18, 0.66);
+  --tx-rule: rgba(27, 23, 18, 0.22);
+  --tx-signal: #ff5a1f;
+  --tx-blue: #2f6bff;
+  --tx-pixel: 'Silkscreen', 'Space Mono', monospace;
+  --tx-serif: 'Source Serif 4', Georgia, serif;
+  --tx-mono: 'Space Mono', monospace;
+  background: var(--tx-paper);
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  position: relative;
+  isolation: isolate;
+}
+/* paper grain over the whole world */
+.tx-world::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background-image: radial-gradient(rgba(27, 23, 18, 0.07) 0.6px, transparent 0.8px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+.tx-world a { color: inherit; }
+.tx-world h1, .tx-world h2 { margin: 0; text-transform: none; letter-spacing: normal; }
+
+/* "TX_" reads as part of a number but sits smaller, so two digits still fit */
+.tx-tx { font-size: 0.42em; margin-right: 0.08em; vertical-align: 0.12em; }
+
+/* a poster frame: the image underneath, the scan canvas over it while it decodes */
+.tx-scan { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--tx-ink); }
+.tx-scan img, .tx-scan canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tx-scan canvas, .tx-static { image-rendering: pixelated; }
+.tx-scan.is-scanning img { visibility: hidden; }
+.tx-static { display: block; width: 100%; height: 100%; }

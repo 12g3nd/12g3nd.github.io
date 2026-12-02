@@ -1,0 +1,72 @@
+/* ── the tape: a paper strip with sprocket holes, running off both edges ── */
+
+.tx-tape-wrap {
+  position: relative; background: #e2d6b9;
+  border-block: 2px solid var(--tx-ink);
+  --holes: radial-gradient(circle at 50% 50%, var(--tx-ink) 0 4px, transparent 4.5px);
+}
+.tx-tape-wrap::before, .tx-tape-wrap::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 18px; pointer-events: none; z-index: 2;
+  background: var(--holes) 0 50% / 26px 18px repeat-x;
+}
+.tx-tape-wrap::before { top: 2px; }
+.tx-tape-wrap::after { bottom: 2px; }
+.tx-tape {
+  /* one poster's width; the leader and the cards both size from it */
+  --card: calc(clamp(240px, 43vh, 470px) * 2 / 3);
+  list-style: none; margin: 0; padding: 26px 2rem 18px; display: flex; gap: 2rem;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 2rem;
+  scrollbar-width: thin; scrollbar-color: var(--tx-ink) transparent;
+}
+
+.tx-card { flex: 0 0 auto; position: relative; width: var(--card); scroll-snap-align: start; }
+.tx-card__art {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; position: relative;
+  mask-size: 100% 100%; -webkit-mask-size: 100% 100%;
+  filter: grayscale(0.15) contrast(1.02); transition: filter 0.2s, transform 0.2s;
+}
+.tx-card:not(.is-on) .tx-card__art { filter: grayscale(0.5) contrast(0.95); }
+.tx-card:not(.is-on) .tx-card__art:hover { filter: none; transform: translateY(-3px); }
+.tx-card__art:focus-visible { outline: 3px solid var(--tx-signal); outline-offset: 4px; }
+
+/* the lens: the clean poster, only inside a circle under the pointer */
+.tx-lens {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 2;
+  clip-path: circle(0 at var(--lx, 50%) var(--ly, 50%)); transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (hover: hover) {
+  .tx-card__art:hover .tx-lens { clip-path: circle(64px at var(--lx, 50%) var(--ly, 50%)); transition: clip-path 0.08s linear; }
+}
+
+/* the poster's own type, over the art and outside its mask */
+.tx-pt { position: absolute; inset: 0; pointer-events: none; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; }
+.tx-pt__num {
+  align-self: flex-end; margin: 0.55rem 0.7rem 0 0; font: 700 2.6rem/0.8 var(--tx-pixel); white-space: nowrap; color: var(--tx-paper);
+  text-shadow: 3px 3px 0 var(--tx-ink), -1px -1px 0 var(--tx-ink), 1px -1px 0 var(--tx-ink), -1px 1px 0 var(--tx-ink);
+}
+.tx-card.is-on .tx-pt__num { color: var(--tx-signal); }
+.tx-pt__title { margin: auto 0.7rem 0.55rem; max-width: 88%; font: 700 1.3rem/1.32 var(--tx-serif); }
+.tx-pt__title span { background: var(--tx-paper); color: var(--tx-ink); padding: 0.05em 0.3em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tx-pt__foot { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.4rem 0.6rem; background: var(--tx-ink); color: var(--tx-paper); font: 700 0.62rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.06em; }
+.tx-card.is-on .tx-pt__foot { background: var(--tx-signal); color: var(--tx-ink); }
+
+/* the head of the tape: blank leader where the next transmission will land */
+.tx-leader { flex: 0 0 auto; position: relative; width: calc(var(--card) * 0.42); scroll-snap-align: start; }
+.tx-leader__art { height: calc(var(--card) * 1.5); mask-size: 100% 100%; -webkit-mask-size: 100% 100%; }
+.tx-leader__num {
+  position: absolute; top: 0; left: 0; padding: 0.4rem 0.45rem 0.35rem; background: var(--tx-ink); color: var(--tx-paper);
+  font: 700 1.05rem/0.9 var(--tx-pixel); white-space: nowrap;
+}
+.tx-leader__msg {
+  position: absolute; left: 0; bottom: 0; padding: 0.6rem 0.4rem; background: var(--tx-ink); color: var(--tx-paper);
+  font: 700 0.62rem/1 var(--tx-pixel); text-transform: uppercase; letter-spacing: 0.12em;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-card__art { transition: none; }
+  .tx-card__art:hover { transform: none !important; }
+}
+@media (max-width: 900px) {
+  .tx-tape { --card: calc(clamp(220px, 40vh, 420px) * 2 / 3); padding-inline: 1rem; gap: 1.25rem; scroll-padding-inline: 1rem; }
+}

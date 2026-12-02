@@ -31,13 +31,14 @@ src/
     terminal/         the nav bar's command line: data, hook, markup
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
-    home/ projects/ guestbook/ poetry/    one file per part of the page
+    home/ projects/ guestbook/ poetry/ blog/    one file per part of the page
   content/            transmissions, as .mdx — prose only, no frontmatter
   data/               posts.ts, postBodies.ts, poems.ts + poemContent.tsx,
                       routeMeta.ts, buttons.ts; each has more than one consumer
   hooks/ utils/ types/
-scripts/              vite plugins (feed, letterboxd, prerender, build-info)
-                      and local tooling (capture-*, make-buttons.mjs,
+scripts/              vite plugins (feed, letterboxd, prerender, build-info,
+                      wordcounts) and local tooling (capture-*, make-buttons.mjs,
+                      make-posters.mjs,
                       visual.mjs, fetch-fonts.mjs, optimize-images.mjs) — see
                       the header of each
 worker/               Cloudflare Worker: guestbook entries and the visit count
@@ -46,9 +47,10 @@ nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
 public/               static assets; og/ cards are generated and committed
 ```
 
-Four pages keep their CSS in a folder rather than one file, for the same reason
-in each case: the single file had grown past the point where you could search
-it. Every one has an `index.css` whose `@import` order *is* the cascade — read
+Five pages keep their CSS in a folder rather than one file. Four of them for the
+same reason: the single file had grown past the point where you could search
+it. `blog/` started that way, because the page is a world of its own, with its
+own components, art and tokens. Every one has an `index.css` whose `@import` order *is* the cascade — read
 the comment at the top before reordering, because `poetry/` has a pair where the
 order is load-bearing. `components/terminal/` is split by kind instead: tables,
 state, markup.
@@ -132,6 +134,29 @@ gitignored — so `make-buttons.mjs` falls back to the committed
 `srihith@2x.png`, which is a lossless copy of it at the same size. That keeps
 `public/buttons/` reproducible from a clean checkout; the fixture is only
 needed the day the button is redrawn.
+
+**The /blog posters are generated from committed masters.** Each is built in
+Affinity from public-domain and CC0 archive images; the `.af` files live in
+`scripts/fixtures/transmissions/` (gitignored) with `sources.jsonl`, which
+records every source and its licence. What is committed is the lossless
+1600x2400 export of each, in `src/pages/blog/art/masters/`, and the two webps
+`scripts/make-posters.mjs` draws from it: the poster, and the same torn by a
+band of colour signal, which is what the tape shows. Deliberately not part of
+`npm run build`, like `make-buttons.mjs`. A transmission with no poster is not
+an error: its place on the tape runs static, which is why the new-transmission
+skill has a step for it. Nothing imports the masters, so they never ship.
+
+**Word counts come from `virtual:wordcounts`, for /blog and the post rail
+alike.** `scripts/wordcountPlugin.ts` counts each `.mdx` body at build from
+its syntax tree. The rail in `PostLayout` used to count the rendered column,
+which included the title and subtitle and ran words together wherever two
+elements touched; the two pages then disagreed about one fact. Do not measure
+off the page again.
+
+**The /blog world ignores the theme on purpose.** `src/pages/blog/world.css`
+defines its own `--tx-*` tokens and reads none of the site's, so the theme
+toggle does not reach inside it. The canvases draw with the same three inks,
+duplicated in `src/pages/blog/data.ts`; change one and change the other.
 
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is

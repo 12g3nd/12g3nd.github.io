@@ -1,0 +1,55 @@
+/* ── colophon: the sign-off, and short lines on the edge of the Golden Record ── */
+
+.tx-colophon { position: relative; overflow: hidden; min-height: 38rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 4rem 0 5rem 2rem; --rec: 34rem; }
+
+/* Turns in place, clockwise, like a record on a platter. Centred with
+   `translate` rather than `transform`: `rotate` turns about the box's own
+   centre, and combined with a translating transform it orbited instead. */
+.tx-record { position: absolute; width: var(--rec); height: var(--rec); right: calc(var(--rec) * -0.32); top: 50%; translate: 0 -50%; animation: tx-spin 60s linear infinite; }
+@keyframes tx-spin { from { rotate: 0turn; } to { rotate: 1turn; } }
+
+/* Colophon.tsx sets each line's right margin to the disc's edge at its height */
+.tx-letter { position: relative; margin: 0 calc(var(--rec) * 0.18) 0 0; display: flex; flex-direction: column; align-items: flex-end; font: italic 1.55rem/2.35rem var(--tx-serif); }
+.tx-letter span { display: block; white-space: nowrap; }
+.tx-record__credit { position: absolute; right: 1.5rem; bottom: 0.75rem; margin: 0; text-align: right; font-size: 0.66rem; color: var(--tx-dim); }
+
+/* the signature */
+.tx-sig { justify-self: center; position: relative; z-index: 1; width: min(100%, 25rem); padding: 1rem 1.5rem; --sig: 'Mrs Saint Delafield', 'Segoe Script', cursive; }
+.tx-sig p { margin: 0; }
+.tx-sig__l1 { font: 400 clamp(2.2rem, 3.4vw, 3rem)/1 var(--sig); margin-left: -0.2em !important; }
+.tx-sig__l2 { display: flex; align-items: flex-end; margin-top: 0.4rem !important; padding-left: 1.6rem; }
+.tx-sig__s { width: clamp(3rem, 4.4vw, 3.8rem); height: auto; flex: none; overflow: visible; transform: skewX(-9deg); margin: 0 -0.1rem 0.35rem 0; }
+.tx-sig__s path { fill: none; stroke-width: 3.4; stroke-linejoin: miter; stroke-linecap: square; stroke-dasharray: 1; }
+.tx-sig__s-ink { stroke: var(--tx-ink); }
+/* the orange plate printed a hair out of register */
+.tx-sig__s-ghost { stroke: var(--tx-signal); transform: translate(3px, 2px); }
+.tx-sig__name { font: 400 clamp(2.9rem, 4.6vw, 4rem)/1 var(--sig); white-space: nowrap; padding: 0.2em 0.3em 0.35em 0; }
+.tx-sig__wave { display: block; width: 88%; height: auto; margin: -0.6rem 0 0 2rem; overflow: visible; }
+.tx-sig__wave path { fill: none; stroke: var(--tx-ink); stroke-width: 1.6; stroke-dasharray: 1; }
+.tx-sig__wave rect { fill: var(--tx-signal); }
+
+/* written in order once in view: the greeting, the S, the name, the signal */
+.tx-sig .tx-sig__s path, .tx-sig .tx-sig__wave path { stroke-dashoffset: 1; }
+.tx-sig .tx-sig__l1, .tx-sig .tx-sig__name { clip-path: inset(-30% 105% -40% -10%); }
+.tx-sig .tx-sig__wave rect { opacity: 0; }
+.tx-sig.is-on .tx-sig__l1 { clip-path: inset(-30% -10% -40% -10%); transition: clip-path 1.1s linear; }
+.tx-sig.is-on .tx-sig__s path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-in-out 1.1s; }
+.tx-sig.is-on .tx-sig__name { clip-path: inset(-30% -10% -40% -10%); transition: clip-path 1.6s linear 2s; }
+.tx-sig.is-on .tx-sig__wave path { stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s ease-out 3.6s; }
+.tx-sig.is-on .tx-sig__wave rect { opacity: 1; transition: opacity 0.1s 4.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-record { animation: none; }
+  .tx-sig *, .tx-sig.is-on * { transition: none !important; }
+}
+@media (max-width: 900px) {
+  .tx-colophon { --rec: 22rem; min-height: 0; display: flex; flex-direction: column; align-items: stretch; padding: 2.5rem 1rem 4rem; }
+  .tx-record { position: relative; right: auto; top: auto; translate: none; margin: 0 -7rem 1.5rem auto; display: block; }
+  .tx-letter { margin: 0; align-items: flex-start; font-size: 1.3rem; line-height: 1.9rem; }
+  .tx-letter span { margin-right: 0 !important; white-space: normal; }
+  .tx-record__credit { position: static; margin-top: 1.5rem; text-align: left; }
+  .tx-sig { justify-self: start; margin: 0.5rem 0 2rem; padding: 0; }
+  .tx-sig__l1 { font-size: 2.3rem; }
+  .tx-sig__name { font-size: 3rem; }
+  .tx-sig__s { width: 3rem; }
+}

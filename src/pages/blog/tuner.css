@@ -1,0 +1,51 @@
+/* ── the tuner: knob, dial and waterfall, and the readout lamp ── */
+
+.tx-tuner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; padding: 0.6rem 2rem 0.75rem; border-bottom: 1px solid var(--tx-ink); }
+
+.tx-knob {
+  width: 64px; height: 64px; border-radius: 50%; position: relative; cursor: pointer;
+  background: repeating-conic-gradient(var(--tx-ink) 0 4deg, #d9cfb8 4deg 15deg);
+  border: 2px solid var(--tx-ink); box-shadow: 0 3px 0 var(--tx-ink);
+}
+.tx-knob span {
+  position: absolute; inset: 9px; border-radius: 50%; background: var(--tx-paper); border: 2px solid var(--tx-ink);
+  transform: rotate(var(--turn)); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tx-knob span::after { content: ''; position: absolute; left: 50%; top: 3px; width: 4px; height: 14px; margin-left: -2px; background: var(--tx-signal); }
+.tx-knob:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tx-ink); }
+.tx-knob:focus-visible { outline: 3px solid var(--tx-signal); outline-offset: 3px; }
+
+.tx-dial { position: relative; cursor: ew-resize; touch-action: none; user-select: none; }
+.tx-dial:focus-visible { outline: 2px solid var(--tx-signal); outline-offset: 2px; }
+.tx-dial svg { display: block; }
+.tx-tick { stroke: var(--tx-ink); stroke-width: 1; }
+.tx-tick--major { stroke-width: 2; }
+.tx-month { font: 700 10px var(--tx-pixel); fill: var(--tx-dim); }
+.tx-station { fill: var(--tx-paper); stroke: var(--tx-ink); stroke-width: 1.5; }
+.tx-station.is-on { fill: var(--tx-signal); stroke: var(--tx-signal); }
+.tx-needle { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tx-needle line { stroke: var(--tx-signal); stroke-width: 3; }
+.tx-needle rect { fill: var(--tx-ink); }
+.tx-needle text { fill: #ff8a2a; font: 700 12px var(--tx-pixel); }
+
+/* the waterfall under the scale, with the needle running down through it */
+.tx-fall { position: relative; border-block: 1px solid var(--tx-ink); }
+.tx-fall canvas { display: block; width: 100%; height: 44px; image-rendering: pixelated; }
+.tx-fall__needle { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--tx-signal); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* the lamp runs the full height of dial and waterfall, its text centred */
+.tx-lcd {
+  display: flex; align-items: center; align-self: stretch; justify-content: space-between; gap: 1.25rem;
+  min-width: 9.5rem; white-space: nowrap; padding: 0.55rem 0.6rem;
+  background: #ff8a2a; font: 700 0.8rem/1 var(--tx-pixel);
+  border: 2px solid var(--tx-ink); border-radius: 4px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-needle, .tx-knob span, .tx-fall__needle { transition: none; }
+}
+@media (max-width: 900px) {
+  .tx-tuner { grid-template-columns: auto minmax(0, 1fr); padding: 0.6rem 1rem 0.75rem; }
+  .tx-knob { width: 48px; height: 48px; }
+  .tx-lcd { grid-column: 1 / -1; }
+}

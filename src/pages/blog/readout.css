@@ -1,0 +1,16 @@
+/* ── readout: the tuned transmission, its number set like a poster's ── */
+
+.tx-readout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3rem; align-items: center; padding: 2.5rem 2rem 3.5rem; border-bottom: 2px solid var(--tx-ink); }
+.tx-bignum { margin: 0; padding-inline: clamp(0rem, 2vw, 2.5rem); font: 700 clamp(4rem, 7vw, 7rem)/0.8 var(--tx-pixel); text-align: center; white-space: nowrap; }
+.tx-meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.75rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--tx-dim); }
+.tx-meta span:first-child { color: var(--tx-signal); }
+.tx-readout__title { font: 600 clamp(1.8rem, 3.4vw, 3rem)/1.04 var(--tx-serif); text-wrap: balance; }
+.tx-readout__title a { text-decoration: none; }
+.tx-readout__sub { font: italic 1.15rem/1.4 var(--tx-serif); color: var(--tx-dim); margin: 0.5rem 0 0; }
+.tx-readout__abs { font: 1.1rem/1.65 var(--tx-serif); margin: 1rem 0 1.25rem; max-width: 38em; }
+.tx-go { font: 700 0.85rem/1 var(--tx-pixel); text-transform: uppercase; text-decoration: none; border-bottom: 2px solid var(--tx-signal); padding-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .tx-readout { grid-template-columns: 1fr; padding: 1.5rem 1rem 2.5rem; gap: 1rem; }
+  .tx-bignum { font-size: 4rem; text-align: left; padding-inline: 0; }
+}

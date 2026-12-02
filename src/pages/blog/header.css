@@ -1,0 +1,53 @@
+/* ── header: the title, the sentence, the feed ─────────── */
+
+.tx-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); gap: 1rem 2.5rem; align-items: center; padding: 1rem 2rem; }
+
+/* Title.tsx sizes the word to this box */
+.tx-title-box { min-width: 0; overflow: hidden; padding-block: 0.15em; display: flex; justify-content: center; }
+.tx-title { position: relative; display: inline-block; margin: 0; font: 400 120px/0.88 'Rubik Glitch', 'Anton', sans-serif; white-space: nowrap; touch-action: pan-y; }
+/* the interference: slices that tear sideways, and two colour copies, shown
+   only while it lasts */
+.tx-title__slice, .tx-title__ghost { position: absolute; inset: 0; pointer-events: none; }
+.tx-title__slice { visibility: hidden; }
+.tx-title__ghost { opacity: 0; mix-blend-mode: multiply; }
+.tx-title__ghost--0 { color: var(--tx-signal); }
+.tx-title__ghost--1 { color: var(--tx-blue); }
+
+.tx-motto { margin: 0 0 1rem; font: italic 1.15rem/1.45 var(--tx-serif); text-wrap: balance; }
+
+/* "pale blue dot": the link, and the photograph that comes up with it */
+.tx-pbd { position: relative; }
+.tx-pbd__link { color: var(--tx-blue) !important; white-space: nowrap; text-decoration: underline dotted 2px; text-underline-offset: 3px; }
+.tx-pbd__link:hover, .tx-pbd__link:focus-visible { color: var(--tx-ink) !important; background: rgba(111, 168, 220, 0.55); text-decoration: none; outline: none; }
+.tx-pbd__card {
+  position: absolute; z-index: 20; right: 0; top: calc(100% + 0.6rem); width: 17rem;
+  display: block; padding: 0.5rem; background: var(--tx-paper); border: 2px solid var(--tx-ink); box-shadow: 4px 4px 0 var(--tx-ink);
+  font: normal 0.62rem/1.45 var(--tx-mono); color: var(--tx-dim); white-space: normal;
+  opacity: 0; visibility: hidden; translate: 0 -4px; transition: opacity 0.18s, translate 0.18s, visibility 0s 0.18s;
+}
+.tx-pbd:hover .tx-pbd__card, .tx-pbd:focus-within .tx-pbd__card { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 0.18s, translate 0.18s; }
+.tx-pbd__frame { display: block; position: relative; aspect-ratio: 1; overflow: hidden; margin-bottom: 0.45rem; }
+/* cropped 2.5x onto Earth itself (59.4% across, 51.9% down the frame); at card
+   size the whole frame shows it at under a pixel */
+.tx-pbd__frame img { position: absolute; width: 250%; max-width: none; left: -98.5%; top: -78.3%; }
+.tx-pbd__credit { display: block; }
+
+.tx-rss {
+  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  padding: 0.8rem 1rem; background: var(--tx-signal); color: var(--tx-ink) !important; text-decoration: none;
+  font: 700 1.35rem/1 var(--tx-pixel); text-transform: uppercase;
+  border: 2px solid var(--tx-ink); box-shadow: 4px 4px 0 var(--tx-ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.tx-rss svg { width: 26px; height: 26px; fill: currentColor; shape-rendering: crispEdges; }
+.tx-rss:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tx-ink); }
+.tx-rss:focus-visible { outline: 3px solid var(--tx-ink); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-rss, .tx-pbd__card { transition: none; }
+  .tx-pbd__card { translate: 0 0; }
+}
+@media (max-width: 900px) {
+  .tx-head { grid-template-columns: 1fr; padding: 1.25rem 1rem 1rem; }
+  .tx-rss { font-size: 1.1rem; padding: 0.6rem 0.8rem; }
+}
