@@ -27,3 +27,8 @@ declare module 'virtual:build-info' {
     exact: boolean;
   };
 }
+
+declare module 'virtual:wordcounts' {
+  /** Words in each transmission's body, by slug. See scripts/wordcountPlugin.ts. */
+  export const wordcounts: Record<string, number>;
+}

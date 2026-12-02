@@ -5,6 +5,7 @@ import feedPlugin from './scripts/feedPlugin'
 import letterboxdPlugin from './scripts/letterboxdPlugin'
 import prerenderPlugin from './scripts/prerenderPlugin'
 import buildInfoPlugin from './scripts/buildInfoPlugin'
+import wordcountPlugin from './scripts/wordcountPlugin'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -19,6 +20,9 @@ export default defineConfig({
     // Bakes the last commit's date into `virtual:build-info` for the footer's
     // "last updated" stamp — a real fact, rather than today's date every day.
     buildInfoPlugin(),
+    // Counts every transmission's words into `virtual:wordcounts`, for /blog
+    // and each post's rail alike, so the two pages report one number.
+    wordcountPlugin(),
     // Bakes the Letterboxd ratings into `virtual:letterboxd` at build time —
     // the feed sends no CORS headers, so the browser cannot fetch it itself.
     letterboxdPlugin(),

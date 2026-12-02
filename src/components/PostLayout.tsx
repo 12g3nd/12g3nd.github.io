@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { postsSorted } from '../data/posts';
+import { wordcounts } from 'virtual:wordcounts';
 import './PostLayout.css';
 
 interface PostLayoutProps {
@@ -19,25 +20,10 @@ interface PostLayoutProps {
  */
 export default function PostLayout({ slug, date, children }: PostLayoutProps) {
   const [progress, setProgress] = useState(0);
-  const [stats, setStats] = useState({ words: 0, minutes: 1 });
-
-  /* Word count + read time, measured from the rendered article text.
-   *
-   * A ref callback rather than an effect: measuring in an effect and calling
-   * setState from its body runs a second render pass synchronously, every
-   * time. React invokes this once the node is attached, which is exactly when
-   * there is text to count.
-   *
-   * Empty deps are safe because AnimatedRoutes keys <Routes> on
-   * location.pathname (see App.tsx), so moving between transmissions unmounts
-   * this component rather than handing it new children — the callback runs
-   * again on the new instance. If that key ever goes, this needs to re-run on
-   * the article changing instead. */
-  const measureContent = useCallback((node: HTMLDivElement | null) => {
-    if (!node) return;
-    const words = (node.textContent ?? '').trim().split(/\s+/).filter(Boolean).length;
-    setStats({ words, minutes: Math.max(1, Math.round(words / 200)) });
-  }, []);
+  // Counted at build from the post's own MDX, the same number /blog shows for
+  // it. See scripts/wordcountPlugin.ts for why it is not measured off the page.
+  const words = wordcounts[slug] ?? 0;
+  const minutes = Math.max(1, Math.round(words / 200));
 
   // Reading progress tied to scroll position.
   useEffect(() => {
@@ -54,7 +40,7 @@ export default function PostLayout({ slug, date, children }: PostLayoutProps) {
 
   return (
     <div className="post-layout">
-      <div className="post-content" ref={measureContent}>
+      <div className="post-content">
         {children}
       </div>
 
@@ -74,8 +60,8 @@ export default function PostLayout({ slug, date, children }: PostLayoutProps) {
 
         <dl className="post-meta-box">
           <div><dt>Date</dt><dd><time dateTime={date}>{date}</time></dd></div>
-          <div><dt>Read time</dt><dd>{stats.minutes} min</dd></div>
-          <div><dt>Words</dt><dd>{stats.words}</dd></div>
+          <div><dt>Read time</dt><dd>{minutes} min</dd></div>
+          <div><dt>Words</dt><dd>{words}</dd></div>
         </dl>
 
         {others.length > 0 && (
