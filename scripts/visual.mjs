@@ -251,6 +251,11 @@ const FACES = [
   '400 16px Silkscreen',
   '700 16px Silkscreen',
   '400 16px "Mrs Saint Delafield"',
+  '400 16px Yesteryear',
+  '400 16px "Libre Franklin"',
+  '700 16px "Libre Franklin"',
+  'italic 400 16px "Libre Franklin"',
+  'italic 600 16px Fraunces',
 ];
 
 /**

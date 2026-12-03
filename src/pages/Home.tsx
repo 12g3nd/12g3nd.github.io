@@ -3,12 +3,11 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 
 import PageTransition from '../components/PageTransition';
-import Reveal from '../components/Reveal';
 import ScrambleText from '../components/ScrambleText';
 import AsciiRipple from '../components/AsciiRipple';
 import PartyOverlay from '../components/PartyOverlay';
 import WhimsyOverlay from '../components/WhimsyOverlay';
-import GuestbookCard from '../components/GuestbookCard';
+import HomeStrip from './guestbook/HomeStrip';
 import ScratchReveal from '../components/ScratchReveal';
 import Incubator from '../components/incubator/Incubator';
 import MonitorArm from '../components/MonitorArm';
@@ -604,32 +603,10 @@ export default function Home() {
               <p className="section-desc">visitors who've left their mark</p>
             </div>
 
-            {/* The 3 most recent approved entries, stacked and overlapping a
-                little so they fit half the width without shrinking. */}
-            <div className="guestbook-preview-grid">
-              {guestbookLoading &&
-                [0, 1, 2].map((i) => <div key={i} className="gb-skeleton" aria-hidden="true" />)}
-
-              {!guestbookLoading && guestbookError && (
-                // The browser's own message ("Failed to fetch") means nothing
-                // to a visitor; it stays in the tooltip for whoever is debugging.
-                <div className="gb-notice" role="status" title={guestbookError}>
-                  [ THE LOG IS OFFLINE FOR A MOMENT.{' '}
-                  <button type="button" className="gb-retry" onClick={retryGuestbook}>TRY AGAIN</button> ]
-                </div>
-              )}
-
-              {!guestbookLoading && !guestbookError && previewEntries.length === 0 && (
-                <div className="gb-notice">[ NO ENTRIES YET — be the first. ]</div>
-              )}
-
-              {!guestbookLoading &&
-                !guestbookError &&
-                previewEntries.map((entry, index) => (
-                  <Reveal key={entry.id} delay={index * 0.07}>
-                    <GuestbookCard entry={entry} compact />
-                  </Reveal>
-                ))}
+            {/* The 3 most recent approved entries: a leaf from the guestbook's
+                yearbook, so Home shows the same book the page opens on. */}
+            <div className="guestbook-preview">
+              <HomeStrip entries={previewEntries} loading={guestbookLoading} error={guestbookError} retry={retryGuestbook} />
             </div>
 
             <div className="guestbook-preview-footer">

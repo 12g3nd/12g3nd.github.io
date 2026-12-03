@@ -1,8 +1,5 @@
 /* ── Guestbook + blogroll ──────────────────────────────── */
 
-/* The cards themselves (.gb-card / .gb-skeleton / .gb-notice) are styled in
-   Guestbook.css, which is bundled globally — only the preview layout lives here. */
-
 /* Two halves with a hairline between them; stacked on narrow screens. */
 .gb-roll {
   display: grid;
@@ -14,34 +11,10 @@
   background: rgba(var(--text-rgb), 0.12);
 }
 
-/* The latest entries as a short stack: each one tucks a little under the one
-   before and sits at its own slight angle, so it reads as a pile of slips. */
-.guestbook-preview-grid {
-  display: flex;
-  flex-direction: column;
-  /* Room for the first slip's tilt under the tagline. */
+/* The latest entries: a leaf of the guestbook's yearbook (HomeStrip, styled
+   in pages/guestbook/yearbook.css), the same world the page opens on. */
+.guestbook-preview {
   margin-top: 1.5rem;
-}
-
-.guestbook-preview-grid > * {
-  min-width: 0;
-}
-
-.guestbook-preview-grid > * + * {
-  margin-top: -14px;
-}
-
-/* On the card, not the grid item: the item is Reveal's wrapper, whose
-   transform framer-motion owns. */
-.guestbook-preview-grid > :nth-child(1):is(.gb-skeleton),
-.guestbook-preview-grid > :nth-child(1) .gb-card { transform: rotate(-1.2deg); }
-.guestbook-preview-grid > :nth-child(2):is(.gb-skeleton),
-.guestbook-preview-grid > :nth-child(2) .gb-card { transform: rotate(0.9deg) translateX(12px); }
-.guestbook-preview-grid > :nth-child(3):is(.gb-skeleton),
-.guestbook-preview-grid > :nth-child(3) .gb-card { transform: rotate(-0.5deg) translateX(4px); }
-
-.guestbook-preview-grid .gb-skeleton {
-  min-height: 150px;
 }
 
 .guestbook-preview-footer {

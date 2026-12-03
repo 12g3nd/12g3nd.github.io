@@ -1,12 +1,5 @@
-/* Guestbook page styles, one file per part of the page.
- *
- * Split out of a 476-line Guestbook.css: the command bar, the wall of entries
- * (grid, cards, signature canvas, loading and empty states), and the form that
- * adds one (fields, submit, success).
- *
- * The order below is the cascade and reproduces the original.
- */
+/* Guestbook page styles. The whole page is the yearbook world in
+ * yearbook.css; the Home strip borrows the same file, which is why the Home
+ * preview needs no stylesheet of its own for it. */
 
-@import './bar.css';
-@import './entries.css';
-@import './form.css';
+@import './yearbook.css';

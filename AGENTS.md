@@ -178,6 +178,16 @@ defines its own `--tx-*` tokens and reads none of the site's, so the theme
 toggle does not reach inside it. The canvases draw with the same three inks,
 duplicated in `src/pages/blog/data.ts`; change one and change the other.
 
+**/guestbook is a yearbook, and ignores the theme too.** `src/pages/guestbook/`
+draws the entries as the back pages of a yearbook and, like /blog, reads none
+of the site's tokens. Everything about how an entry looks (its pen, angle and
+place in its cell) is seeded from its id in `yearbook.ts`, never
+`Math.random`, so a signature sits the same way on every visit and the
+screenshot harness sees the same page. The stored strokes are only re-inked,
+never changed. The Home preview is `HomeStrip` from the same folder, styled by
+the same `yearbook.css`. The removal slip posts to the Worker's `/removal`,
+which records a request and deletes nothing; see `worker/DEPLOY.md`.
+
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is
 unreachable, so a third party being down does not silently empty `/media`. Do

@@ -1,0 +1,475 @@
+/* The guestbook as a yearbook's back pages. Its own world, like /blog: every
+ * colour here is a literal or a --yb-* token, and none of the site's theme
+ * tokens are read, so the theme toggle does not reach inside it.
+ *
+ * The paper's grain is generated (an SVG turbulence filter), not a scan:
+ * yearbook stock is smooth coated paper, and this is all of it that shows. */
+
+.yb {
+  --yb-cover: #12233f;
+  --yb-paper: #f7f4ec;
+  --yb-print: #23395f;
+  --yb-pencil: rgba(70, 70, 72, 0.75);
+  --yb-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='y'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.38 0 0 0 0 0.33 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23y)'/%3E%3C/svg%3E");
+
+  padding: clamp(1.5rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 2.5rem) 4rem;
+  /* the padded cover the book lies open on */
+  background:
+    radial-gradient(100% 70% at 50% 30%, #1d3560, var(--yb-cover));
+  color: #1d1d22;
+  font-family: 'Libre Franklin', sans-serif;
+}
+.yb ::selection { background: rgba(255, 214, 10, 0.55); }
+.yb :focus-visible { outline: 2px solid #ffd60a; outline-offset: 3px; }
+/* The site sets headings in capitals. The book keeps them for its own print
+   (the title, "Autographs"), which is how the script was approved, and sets
+   names and everything else as written. */
+.yb h1, .yb h2, .yb h3 { text-transform: none; letter-spacing: normal; }
+.yb .yb-title,
+.yb .yb-print { text-transform: uppercase; }
+
+.yb-head {
+  max-width: 1200px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+}
+/* Foil-stamped, the way the year is on the spine. */
+.yb-title {
+  margin: 0;
+  font: 400 clamp(3rem, 9vw, 5.5rem)/0.9 'Yesteryear', cursive;
+  color: #e6c76b;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.35), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Ribbon bookmarks: their ends stick out above the top edge of the book and
+   the rest runs down between the pages, under them. Pressed is pulled up a
+   little further and catches the gold of the title. */
+.yb-head { position: relative; z-index: 0; margin-bottom: 0; }
+.yb-tabs { display: flex; gap: 0.6rem; align-self: flex-end; margin-right: clamp(1rem, 4vw, 3rem); }
+.yb-tabs__btn {
+  --ribbon: #8e2235;
+  position: relative;
+  width: 7.6rem;
+  height: 5.2rem;
+  margin-bottom: -1.6rem;
+  padding: 1.1rem 0.5rem 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  font: italic 600 0.95rem/1.1 'Fraunces', Georgia, serif;
+  color: #fbf3e2;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.18)),
+    var(--ribbon);
+  border: 0;
+  clip-path: polygon(0 0, 50% 0.75rem, 100% 0, 100% 100%, 0 100%);
+  cursor: pointer;
+  transform: translateY(0.9rem);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+}
+.yb-tabs__btn + .yb-tabs__btn { --ribbon: #1f5c45; }
+.yb-tabs__btn:hover { transform: translateY(0.5rem); }
+.yb-tabs__btn[aria-pressed='true'] { --ribbon: #e6c76b; color: var(--yb-cover); transform: translateY(0); }
+.yb-tabs__btn:focus-visible { outline: none; text-decoration: underline 2px; text-underline-offset: 3px; }
+
+/* ── the open book ────────────────────────────────────────────────────── */
+.yb-book {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  perspective: 2400px;
+  filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.5)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+}
+.yb-book--single { grid-template-columns: 1fr; row-gap: 1rem; }
+.yb-leaf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 46rem;
+  padding: 1.6rem clamp(1rem, 2.5vw, 2rem) 4.5rem;
+  background: var(--yb-noise), var(--yb-paper);
+  overflow: hidden;
+}
+.yb-book:not(.yb-book--single) .yb-leaf:first-child {
+  box-shadow: inset -30px 0 30px -24px rgba(40, 40, 60, 0.4);
+  border-radius: 5px 0 0 5px;
+}
+.yb-book:not(.yb-book--single) .yb-leaf:last-child {
+  box-shadow: inset 30px 0 30px -24px rgba(40, 40, 60, 0.4);
+  border-radius: 0 5px 5px 0;
+  transform-origin: left center;
+  animation: yb-turn 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes yb-turn {
+  from { transform: rotateY(-40deg); filter: brightness(0.85); }
+  to { transform: none; filter: none; }
+}
+
+.yb-print {
+  margin: 0 0 0.5rem;
+  text-align: center;
+  font: 400 2.4rem/1 'Yesteryear', cursive;
+  color: var(--yb-print);
+}
+.yb-folio {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 500 0.78rem 'Libre Franklin', sans-serif;
+  color: var(--yb-print);
+  font-variant-numeric: tabular-nums;
+}
+
+.yb-scrawl {
+  flex: 1;
+  align-content: space-evenly;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 0.75rem;
+  align-items: center;
+  justify-items: center;
+}
+.yb-scrawl--sign { align-content: start; }
+.yb-auto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.4rem;
+  text-align: center;
+  max-width: 100%;
+}
+/* The caption the book printed: upright and in the book's own type, whatever
+   angle the signature above it went in at. */
+.yb-cap {
+  position: relative;
+  max-width: 26ch;
+  margin-top: 0.15rem;
+  color: var(--yb-print);
+  font-family: 'Libre Franklin', sans-serif;
+}
+.yb-name,
+.yb-words {
+  margin: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.yb-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  /* the site's h3 is set in capitals; a name is printed as written */
+  text-transform: none;
+  letter-spacing: 0;
+}
+.yb-words {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: rgba(35, 57, 95, 0.82);
+}
+.yb-date {
+  display: block;
+  margin-top: 0.15rem;
+  font: 500 0.68rem 'Libre Franklin', sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(35, 57, 95, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+.yb-sig { display: flex; justify-content: center; width: 100%; }
+.yb-ink { position: relative; display: inline-block; }
+.yb-ink canvas { display: block; }
+
+/* ── the blank corner ─────────────────────────────────────────────────── */
+.yb-corner {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  padding: 0.5rem 0 1.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(35, 57, 95, 0.25);
+}
+.yb-field { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
+.yb-field--wide { grid-column: 1 / -1; }
+/* The book's own section voice: a soft, slightly wonky italic, livelier than
+   the caption face without pretending to be anyone's handwriting. */
+.yb-field > span:first-child {
+  font: italic 600 1rem/1.25 'Fraunces', Georgia, serif;
+  font-optical-sizing: auto;
+  color: var(--yb-print);
+}
+.yb-field input {
+  width: 100%;
+  font: 400 1.05rem/1.3 'Libre Franklin', sans-serif;
+  color: #1d1d22;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(35, 57, 95, 0.3);
+  padding: 0.1rem 0;
+  caret-color: #1c3a9e;
+}
+.yb-field input::placeholder { color: rgba(28, 58, 158, 0.42); }
+.yb-field input:focus-visible { outline: none; border-bottom-color: #1c3a9e; }
+/* The board and the note about removal share a row: the note is read at the
+   moment someone is deciding what to draw. */
+.yb-signrow {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: end;
+}
+/* A white card tipped in on the cream page, so the one thing to do here is
+   the brightest thing on it. The rule and the cross are where a signature
+   line would be printed. */
+.yb-board {
+  background:
+    linear-gradient(transparent calc(100% - 2.1rem), rgba(35, 57, 95, 0.35) calc(100% - 2.1rem), rgba(35, 57, 95, 0.35) calc(100% - 2.1rem + 1px), transparent calc(100% - 2.1rem + 1px)) no-repeat 1.6rem 0 / calc(100% - 3.2rem) 100%,
+    #fff;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.5px rgba(35, 57, 95, 0.55), 0 6px 14px rgba(20, 30, 60, 0.18);
+  cursor: crosshair;
+  margin-bottom: 0.9rem;
+}
+.yb-board::before {
+  content: '×';
+  position: absolute;
+  left: 0.55rem;
+  bottom: 2.05rem;
+  font: 600 1.1rem/1 'Libre Franklin', sans-serif;
+  color: rgba(35, 57, 95, 0.55);
+  pointer-events: none;
+}
+.yb-board:focus-within,
+.yb-board:hover { box-shadow: 0 0 0 2px #1c3a9e, 0 8px 18px rgba(20, 30, 60, 0.22); }
+/* The eraser and the sign button sit together on the card's bottom edge:
+   clear it or send it, right where the drawing ends. */
+.yb-clear-row {
+  position: absolute;
+  right: 0.6rem;
+  bottom: -1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.yb-clear {
+  font: 700 0.72rem/1 'Libre Franklin', sans-serif;
+  letter-spacing: 0.04em;
+  color: #7a2333;
+  background: linear-gradient(#f6b8c0 0 72%, #e08e9a 72%);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.4rem 0.7rem 0.55rem;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.yb-clear:hover { transform: translateY(-2px); }
+.yb-clear:active { transform: translateY(1px); }
+.yb-disclosure {
+  margin: 0 0 1rem;
+  font: 400 0.78rem/1.45 'Libre Franklin', sans-serif;
+  color: #4a5670;
+}
+.yb-disclosure a { color: var(--yb-print); }
+.yb-disclosure strong { color: var(--yb-print); font-weight: 700; }
+.yb-disclosure__slip {
+  font: inherit;
+  color: var(--yb-print);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.yb-disclosure__slip:hover { color: #1c3a9e; }
+.yb-submit {
+  font: 600 0.9rem/1 'Libre Franklin', sans-serif;
+  white-space: nowrap;
+  color: #1d1d22;
+  background: #fff6b0;
+  border: 0;
+  padding: 0.5rem 0.9rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Solid even when it can't be pressed yet: it sits over the card's edge, and
+   a see-through note shows the rule running through it. It only ever shows
+   disabled; filling everything in swaps it for .yb-send below. */
+.yb-submit:disabled { background: #f6efc4; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); cursor: not-allowed; }
+
+/* The real button, once there is something to send: big, black, and the
+   last thing on the corner, where the eye lands after the drawing. */
+.yb-sendslot { grid-column: 1 / -1; min-height: 3.6rem; display: flex; align-items: flex-start; }
+.yb-send {
+  margin-top: 0.4rem;
+  padding: 0.85rem 1.6rem;
+  font: italic 700 1.35rem/1 'Fraunces', Georgia, serif;
+  color: #fbf3e2;
+  background: #141418;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: 0 4px 0 #2e2e36, 0 10px 18px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  animation: yb-send-in 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s;
+}
+.yb-send:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 0 #2e2e36, 0 14px 22px rgba(0, 0, 0, 0.28); }
+.yb-send:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #2e2e36, 0 4px 8px rgba(0, 0, 0, 0.2); }
+.yb-send:disabled { cursor: progress; opacity: 0.85; }
+@keyframes yb-send-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.yb-submit:hover:not(:disabled) { transform: translateY(-2px); }
+
+/* The usual example, struck out, with a better one written after it. */
+.yb-input { position: relative; display: block; }
+.yb-eg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  font: 400 1.05rem/1.3 'Libre Franklin', sans-serif;
+  color: rgba(28, 58, 158, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.yb-eg s { text-decoration-color: rgba(28, 58, 158, 0.25); text-decoration-thickness: 1.5px; margin-right: 0.35rem; }
+
+/* ── the removal slip ─────────────────────────────────────────────────── */
+.yb-errata {
+  /* the site resets every margin to 0, which pins a modal to the corner */
+  margin: auto;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1.4rem 1.5rem 1.25rem;
+  color: #1d1d22;
+  background: var(--yb-noise, none), #f7f4ec;
+  border: 0;
+  border-top: 6px solid var(--yb-print);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+}
+.yb-errata::backdrop { background: rgba(8, 16, 32, 0.6); }
+.yb-errata__title { margin: 0 0 0.9rem; font: italic 700 1.6rem/1.1 'Fraunces', Georgia, serif; color: #23395f; text-transform: none; letter-spacing: 0; }
+.yb-errata__form { display: flex; flex-direction: column; gap: 0.85rem; }
+.yb-errata .yb-field > span:first-child { font-size: 0.92rem; }
+.yb-errata textarea {
+  width: 100%;
+  font: 400 0.95rem/1.4 'Libre Franklin', sans-serif;
+  color: #1d1d22;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(35, 57, 95, 0.3);
+  border-radius: 2px;
+  padding: 0.4rem 0.5rem;
+  resize: vertical;
+}
+.yb-errata textarea:focus-visible { outline: 2px solid #1c3a9e; outline-offset: 1px; }
+.yb-errata__row { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 0.25rem; }
+.yb-errata__cancel,
+.yb-errata__send { font: 600 0.9rem/1 'Libre Franklin', sans-serif; padding: 0.6rem 1rem; border: 0; cursor: pointer; }
+.yb-errata__cancel { color: #23395f; background: none; text-decoration: underline; }
+.yb-errata__send { color: #fbf3e2; background: #23395f; }
+.yb-errata__send:disabled { opacity: 0.45; cursor: not-allowed; }
+.yb-errata__error,
+.yb-error { margin: 0; font: 500 0.88rem/1.4 'Libre Franklin', sans-serif; color: #a0202f; }
+.yb-error { align-self: center; margin-left: 1rem; max-width: 32ch; }
+.yb-errata__done { margin: 0 0 1rem; font: 400 1rem/1.5 'Libre Franklin', sans-serif; }
+
+.yb-corner--done { grid-template-columns: 1fr auto; align-items: center; }
+.yb-auto--yours { margin: 0; }
+.yb-slip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 22ch;
+  padding: 0.8rem 0.9rem;
+  background: #fff6b0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+  transform: rotate(2.5deg);
+  font: 400 0.85rem/1.4 'Libre Franklin', sans-serif;
+  color: #2f2a12;
+}
+.yb-slip strong { font: 700 0.75rem 'Libre Franklin', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── infinite ─────────────────────────────────────────────────────────── */
+/* Unbound: one long page, the full width of the open book, so the bookmarks
+   still have a top edge to hang over. */
+.yb-long { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+.yb-leaf--long { min-height: 0; border-radius: 5px; box-shadow: 0 20px 26px rgba(0, 0, 0, 0.5); }
+.yb-leaf--long .yb-scrawl { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); align-content: start; }
+.yb-leaf--long .yb-corner { max-width: 44rem; justify-self: center; }
+.yb-end,
+.yb-notice { margin: 1rem auto 0; color: #dfe6f1; text-align: center; font-size: 0.95rem; }
+.yb-notice button { font: inherit; color: #ffd60a; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+/* ── pager ────────────────────────────────────────────────────────────── */
+.yb-pager {
+  max-width: 1200px;
+  margin: 1.75rem auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font: 500 0.9rem 'Libre Franklin', sans-serif;
+}
+.yb-pager__step,
+.yb-pager__page {
+  font: inherit;
+  color: #dfe6f1;
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.yb-pager__pages { display: flex; gap: 0.1rem; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+.yb-pager__page[aria-current='page'] { color: var(--yb-cover); background: #ffd60a; border-radius: 2px; }
+.yb-pager__step:disabled { opacity: 0.35; cursor: default; }
+.yb-pager__step:hover:not(:disabled),
+.yb-pager__page:hover:not([aria-current='page']) { color: #ffd60a; }
+
+.yb--strip { padding: 1.25rem 0.75rem; border-radius: 4px; }
+.yb-strip-wait { min-height: 26rem; }
+.yb-strip-note { margin: 0; padding: 2rem 0; text-align: center; color: var(--yb-print); }
+.yb-strip-note button { font: inherit; color: var(--yb-print); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.yb-leaf--strip { min-height: 0; padding: 1rem 1.25rem 1.25rem; border-radius: 3px; box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35); }
+.yb-leaf--strip .yb-scrawl { grid-template-columns: 1fr; }
+.yb-leaf--strip .yb-auto { grid-column: auto !important; }
+
+@media (max-width: 860px) {
+  .yb-leaf { min-height: 0; }
+  .yb-scrawl { grid-template-columns: 1fr; }
+  .yb-leaf--strip .yb-scrawl { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .yb-corner,
+  .yb-corner--done,
+  .yb-signrow { grid-template-columns: 1fr; }
+  .yb-signrow { gap: 0.5rem; }
+  /* The joke is in the last three words, so on a phone the example wraps
+     onto a second line rather than losing them to an ellipsis. */
+  .yb-input input { height: 2.7rem; }
+  .yb-eg { top: 0.1rem; bottom: auto; white-space: normal; font-size: 0.95rem; line-height: 1.3; }
+  .yb-tabs { margin-right: 0; }
+  .yb-tabs__btn { width: 6.6rem; font-size: 0.85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yb-book .yb-leaf,
+  .yb-tabs__btn,
+  .yb-send { animation: none !important; transition: none !important; }
+}

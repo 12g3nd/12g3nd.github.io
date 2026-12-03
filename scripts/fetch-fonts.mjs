@@ -44,6 +44,12 @@ const GOOGLE_CSS =
   '&family=Rubik+Glitch' +
   '&family=Silkscreen:wght@400;700' +
   '&family=Mrs+Saint+Delafield' +
+  // /guestbook, the yearbook: the foil script for the title and the printed
+  // "Autographs", the book's caption face, and the soft italic its labels and
+  // bookmarks are set in. Fraunces is variable; only the italic is used.
+  '&family=Yesteryear' +
+  '&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400' +
+  '&family=Fraunces:ital,opsz,wght@1,9..144,500..700' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or
