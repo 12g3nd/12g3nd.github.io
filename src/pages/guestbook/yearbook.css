@@ -349,7 +349,6 @@
   text-overflow: ellipsis;
   pointer-events: none;
 }
-.yb-eg s { text-decoration-color: rgba(28, 58, 158, 0.25); text-decoration-thickness: 1.5px; margin-right: 0.35rem; }
 
 /* ── the removal slip ─────────────────────────────────────────────────── */
 .yb-errata {

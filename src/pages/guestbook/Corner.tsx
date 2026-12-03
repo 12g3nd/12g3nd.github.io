@@ -85,9 +85,9 @@ export default function Corner() {
           <span>{COPY.words}</span>
           <span className="yb-input">
             <input value={words} onChange={(e) => setWords(e.target.value)} maxLength={MAX_WORDS} aria-describedby="yb-words-eg" />
-            {/* The usual example, struck out by someone who knew better. */}
+            {/* An example for the three words, for anyone who has seen the film. */}
             <span id="yb-words-eg" className="yb-eg" hidden={words !== ''}>
-              <s>{COPY.wordsPh}</s> hello. there. high&#8209;ground.
+              hello. there. high&#8209;ground.
             </span>
           </span>
         </label>

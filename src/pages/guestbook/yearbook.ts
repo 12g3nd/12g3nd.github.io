@@ -11,7 +11,6 @@ export const COPY = {
   last: 'Last Name',
   lastPh: 'e.g. Kenobi or K.',
   words: "How you'd describe yourself in 3 words (or any 3 words I suppose)",
-  wordsPh: 'curious. builder. caffeinated.',
   sig: 'Sign your name / Leave a fun drawing',
   submit: 'Sign the log →',
   submitting: 'Signing…',
