@@ -3,7 +3,7 @@
  *
  * Three kinds of place, kept apart because they mean different things:
  *   - stations: stops on the Transmundane Subway Journey, in the order they
- *     were reached. `code` is the station number (TM-01, TM-02 …) and never
+ *     were reached. `code` is the station number (TSJ-01, TSJ-02 …) and never
  *     changes once given, even if a stop is later moved or removed.
  *   - homes:    places lived in, with the stretches lived there.
  *   - visits:   everywhere else — before the TSJ, beside it, and after it.
@@ -41,7 +41,7 @@ export type Home = Place & {
 };
 
 export type Station = Place & {
-  /** Station number, 1-based. Rendered TM-01. */
+  /** Station number, 1-based. Rendered TSJ-01. */
   code: number;
   /** Month the stop was reached, e.g. "Oct 2026". */
   date: string;
@@ -59,7 +59,7 @@ export type Station = Place & {
   };
 };
 
-export const stationCode = (s: Pick<Station, 'code'>) => `TM-${String(s.code).padStart(2, '0')}`;
+export const stationCode = (s: Pick<Station, 'code'>) => `TSJ-${String(s.code).padStart(2, '0')}`;
 
 /** Where every journey starts and ends. */
 export const TERMINUS_ID = 'toronto';
