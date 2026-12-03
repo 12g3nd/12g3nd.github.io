@@ -7,6 +7,7 @@
  *   POST /sign                → 201 { ok, message }   (inserts a pending row)
  *   GET  /visits              → { ok, count }         (read the session counter)
  *   POST /visit               → { ok, count }         (increment, then read)
+ *   POST /removal             → 201 { ok, message }   (asks for an entry to come down)
  *
  * Approval is manual: rows land with approved = 0 and are flipped to 1 from the
  * D1 dashboard or via `wrangler d1 execute` (see DEPLOY.md). That queue — not a
@@ -169,6 +170,60 @@ async function handleSign(request: Request, env: Env, origin: string | null): Pr
   return json({ ok: true, message: 'Entry submitted for review.' }, 201, origin);
 }
 
+/* ── Removal requests ───────────────────────────────────────────────────────
+ *
+ * The guestbook says entries can be taken down on request; this is where the
+ * request goes. It only records it. Nothing here deletes or hides an entry,
+ * because the form proves nothing about who is asking: anyone could type
+ * anyone's name. The removal itself stays a manual step (see DEPLOY.md).
+ *
+ * The email is kept only so the requester can be told it's done; delete the
+ * row once it's handled rather than letting addresses pile up.
+ */
+const MAX_REMOVAL_NAME = 80;
+const MAX_EMAIL = 254;
+const MAX_NOTE = 500;
+// Deliberately loose: the address is only ever read by a person, and a strict
+// pattern rejects real addresses more often than it stops bad ones.
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function handleRemoval(request: Request, env: Env, origin: string | null): Promise<Response> {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: 'Invalid JSON body.' }, 400, origin);
+  }
+
+  const { name, email, note } = (body ?? {}) as Record<string, unknown>;
+  if (typeof name !== 'string' || typeof email !== 'string' || (note !== undefined && typeof note !== 'string')) {
+    return json({ ok: false, error: 'Missing or invalid fields.' }, 400, origin);
+  }
+
+  const n = name.trim();
+  const e = email.trim();
+  const t = (note ?? '').trim();
+
+  if (!n || !e) {
+    return json({ ok: false, error: 'Your name and email are both needed.' }, 400, origin);
+  }
+  if (n.length > MAX_REMOVAL_NAME) {
+    return json({ ok: false, error: `Name must be ${MAX_REMOVAL_NAME} characters or fewer.` }, 400, origin);
+  }
+  if (e.length > MAX_EMAIL || !EMAIL_SHAPE.test(e)) {
+    return json({ ok: false, error: 'That email address does not look right.' }, 400, origin);
+  }
+  if (t.length > MAX_NOTE) {
+    return json({ ok: false, error: `The note must be ${MAX_NOTE} characters or fewer.` }, 400, origin);
+  }
+
+  await env.DB.prepare('INSERT INTO removal_requests (name, email, note) VALUES (?, ?, ?)')
+    .bind(n, e, t)
+    .run();
+
+  return json({ ok: true, message: 'Removal request received.' }, 201, origin);
+}
+
 /* ── Session counter ────────────────────────────────────────────────────────
  *
  * One row, one integer. The site increments it once per browser session and
@@ -219,6 +274,10 @@ export default {
 
     if (request.method === 'POST' && url.pathname === '/sign') {
       return handleSign(request, env, origin);
+    }
+
+    if (request.method === 'POST' && url.pathname === '/removal') {
+      return handleRemoval(request, env, origin);
     }
 
     if (request.method === 'GET' && url.pathname === '/visits') {

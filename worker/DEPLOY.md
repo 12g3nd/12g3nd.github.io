@@ -9,6 +9,18 @@ npm install        # pulls wrangler + @cloudflare/workers-types
 npx wrangler login # one-time browser auth
 ```
 
+## Back up before you touch it
+
+```bash
+npm run backup     # full D1 export to backups/, timestamped, with a row count
+```
+
+Run this before any `wrangler deploy`, schema change, or hand-run `UPDATE` /
+`DELETE`. The entries are people's drawn signatures; there is no other copy.
+`backups/` is gitignored, so a backup lives only on the machine that made it.
+Restore with `npx wrangler d1 execute sjsys-guestbook --remote --file=<backup>`
+into an empty database.
+
 ## The three commands that stand it up
 
 ```bash
@@ -53,6 +65,44 @@ npx wrangler d1 execute sjsys-guestbook --remote \
 
 You can also browse and edit rows directly in the Cloudflare dashboard
 (**Workers & Pages → D1 → sjsys-guestbook**).
+
+## Removal requests
+
+The guestbook says entries come down on request, and `POST /removal` is where
+that request goes. It takes `{ name, email, note? }` and stores it in
+`removal_requests`. **It never removes anything itself:** the form proves
+nothing about who is asking, so taking an entry down stays a step you do by
+hand after reading the request.
+
+Stand it up once (additive and safe to re-run; it does not touch `entries`):
+
+```bash
+npm run backup
+npx wrangler d1 execute sjsys-guestbook --remote --file=./removal.sql
+npx wrangler deploy
+```
+
+Apply the table **before** deploying: a request that arrives in between would
+fail against a table that is not there yet.
+
+Working the queue:
+
+```bash
+# What's waiting
+npx wrangler d1 execute sjsys-guestbook --remote   --command "SELECT id, name, email, note, created_at FROM removal_requests WHERE handled = 0 ORDER BY created_at DESC"
+
+# Find the entry it means, then remove it (back up first)
+npx wrangler d1 execute sjsys-guestbook --remote   --command "SELECT id, first_name, last_name, description FROM entries WHERE first_name LIKE '%Name%'"
+npx wrangler d1 execute sjsys-guestbook --remote --command "DELETE FROM entries WHERE id = 5"
+
+# Once you've told them it's done, delete the request: it holds their email,
+# and there is no reason to keep that.
+npx wrangler d1 execute sjsys-guestbook --remote --command "DELETE FROM removal_requests WHERE id = 1"
+```
+
+Nothing notifies you when a request arrives, so check the queue whenever you
+approve entries. The same WAF rate-limiting rule as `POST /sign` should cover
+`POST /removal`.
 
 ## Spam protection
 

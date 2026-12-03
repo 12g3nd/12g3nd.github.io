@@ -21,6 +21,7 @@ database_id = "a91ed003-a893-4e3e-b0ce-c2992367732b"
 # ── Endpoints (routed inside index.ts) ───────────────────────────────────────
 #   POST /sign     — submit a pending entry (approved = 0)
 #   GET  /entries  — list approved entries (approved = 1)
+#   POST /removal  — ask for an entry to come down (recorded, never acted on)
 #
 # CORS is allow-listed in index.ts to:
 #   https://12g3nd.github.io   (production GitHub Pages origin)
