@@ -625,7 +625,7 @@ export default function Travel() {
                     <span className="travel-index__terminus">TORONTO <Sep /> TERMINUS</span>
                     {/* The terminus is the one city lived in rather than
                         visited, so its photograph is a whole atlas. */}
-                    <a className="travel-index__atlas" href="https://atlas.jarabana.com/toronto" target="_blank" rel="noopener noreferrer">
+                    <a className="travel-index__atlas" href="https://toronto.jarabana.com" target="_blank" rel="noopener noreferrer">
                       The place book, with Mohid <span aria-hidden="true">↗</span>
                     </a>
                   </li>

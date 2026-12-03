@@ -219,8 +219,8 @@ const projects: Project[] = [
       "A place book and night map of Toronto, kept by two roommates: the bookshop on Bloor, the corner a photo only makes sense on. Either of us can add a place; a place holds many visits, and when we remember the same night differently there's room for both accounts. Drafts and private notes stay between us until both of us publish.",
     stack: ['Python', 'JavaScript', 'SQLite'],
     links: [
-      { href: 'https://atlas.jarabana.com/toronto', text: 'Open the map ↗' },
-      { href: 'https://atlas.jarabana.com/toronto/book', text: 'Read the place book ↗' },
+      { href: 'https://toronto.jarabana.com', text: 'Open the map ↗' },
+      { href: 'https://toronto.jarabana.com/book', text: 'Read the place book ↗' },
     ],
     status: 'LIVE',
     credit: 'with Mohid Khan',
