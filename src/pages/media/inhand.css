@@ -1,0 +1,63 @@
+/* Taken off the shelf: the object turned to its cover, and a card. */
+.bs-hand {
+  position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1.5rem; overflow-y: auto;
+  background: radial-gradient(60% 60% at 40% 40%, rgba(70, 45, 22, 0.9), rgba(18, 10, 4, 0.96));
+  animation: bs-fade 0.25s ease;
+}
+@keyframes bs-fade { from { opacity: 0; } }
+.bs-hand__inner { display: flex; flex-wrap: wrap; gap: 3rem; align-items: center; justify-content: center; max-width: 1000px; }
+.bs-hand__stage { perspective: 1400px; }
+.bs-hand__obj {
+  --s: min(1.5px, calc(60vh / var(--h)), calc(55vw / var(--w)));
+  position: relative; width: calc(var(--w) * var(--s)); height: calc(var(--h) * var(--s));
+  transform-style: preserve-3d; transform: rotateY(-22deg) rotateX(4deg);
+  animation: bs-turn 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+@keyframes bs-turn { from { transform: rotateY(90deg) translateZ(40px); } }
+.bs-hand__front, .bs-hand__spine, .bs-hand__pages { position: absolute; top: 0; height: 100%; backface-visibility: hidden; }
+.bs-hand__front {
+  inset: 0; transform: translateZ(calc(var(--t) * var(--s) / 2)); background: var(--c);
+  box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.7);
+}
+.bs-hand__front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bs-hand__type { display: grid; place-items: center; height: 100%; padding: 1rem; color: var(--ink); font: 600 1.6rem/1.1 var(--face); text-align: center; }
+.bs-hand__spine {
+  /* centred on the front's left edge, then turned to face left */
+  left: calc(var(--t) * var(--s) / -2); width: calc(var(--t) * var(--s)); transform: rotateY(-90deg);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.35)), var(--c);
+  writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  color: var(--ink); font: 600 clamp(8px, calc(var(--t) * var(--s) * 0.5), 15px)/1 var(--face); white-space: nowrap;
+}
+.bs-hand__pages {
+  right: calc(var(--t) * var(--s) / -2); width: calc(var(--t) * var(--s)); transform: rotateY(90deg);
+  background: repeating-linear-gradient(90deg, #f3ead6 0 1px, #d9ccb0 1px 2px);
+}
+.bs-hand__card {
+  width: min(380px, 88vw); max-height: 80vh; overflow-y: auto; padding: 1.4rem 1.5rem;
+  background: #f6efdf; color: #2b2118; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+}
+.bs-hand__inner.is-list .bs-hand__card { width: min(560px, 92vw); }
+.bs-hand__card h2 { margin: 0; font: 500 2rem/1.05 'EB Garamond', serif; letter-spacing: normal; text-transform: none; color: inherit; }
+.bs-hand__by { margin: 0.3rem 0 0; color: #6d5a45; }
+.bs-hand__facts { margin: 0.2rem 0 0; color: #8a7660; font-size: 0.85rem; }
+.bs-hand__line { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #d8cbb0; font: 400 1.2rem/1.45 'EB Garamond', serif; }
+.bs-hand__list { max-height: 46vh; overflow-y: auto; margin: 1rem 0 0.8rem; padding: 0 0 0 2.2rem; font-size: 0.88rem; }
+.bs-hand__list li { padding: 0.15rem 0; }
+.bs-hand__list a { color: inherit; font-weight: 600; text-decoration: none; }
+.bs-hand__list a:hover { text-decoration: underline; }
+.bs-hand__list span { color: #8a7660; }
+.bs-hand__list--films li { display: grid; grid-template-columns: 1fr auto auto; gap: 0 0.7rem; }
+.bs-hand__list--films li > span:first-of-type { display: none; }
+.bs-hand__stars { color: #a8452c !important; }
+.bs-hand__card > a { color: #7a3b1c; }
+.bs-hand__back {
+  display: block; margin-top: 1.2rem; padding: 0.5rem 1rem; border: 1px solid #8a7660; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .bs-hand__inner { gap: 1.5rem; }
+  .bs-hand__obj { --s: min(1.2px, calc(38vh / var(--h)), calc(70vw / var(--w))); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-hand__obj, .bs-hand { animation: none; }
+}

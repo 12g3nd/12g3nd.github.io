@@ -50,6 +50,12 @@ const GOOGLE_CSS =
   '&family=Yesteryear' +
   '&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400' +
   '&family=Fraunces:ital,opsz,wght@1,9..144,500..700' +
+  // /media, the bookcase: the wooden MEDIA letters and the card a pick is
+  // read on, the worn italic painted on the wall beside each shelf, and the
+  // condensed face of film-case spines. Both are variable, asked for as ranges.
+  '&family=EB+Garamond:ital,wght@0,400..600;1,400..700' +
+  '&family=IM+Fell+English:ital@1' +
+  '&family=Oswald:wght@500..600' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

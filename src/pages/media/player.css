@@ -1,0 +1,92 @@
+/* The cassette player on the bottom shelf. It keeps its own colours, as the
+   rest of the bookcase does. */
+.mplayer { position: relative; font: 400 0.9rem/1.35 'Libre Franklin', system-ui, sans-serif; }
+.pw-body {
+  /* A cream plastic portable with chrome keys on top, a smoked window and a
+     sunset stripe across the foot. --p is how far through the tape we are. */
+  position: relative; width: 300px; padding: 0 12px 18px; border-radius: 12px 12px 16px 16px;
+  background:
+    radial-gradient(120% 60% at 30% 0, rgba(255, 255, 255, 0.55), transparent 60%),
+    linear-gradient(#efe6d2, #ddd0b4 60%, #c9b994);
+  box-shadow:
+    inset 0 1px 0 #fff, inset 0 -4px 0 rgba(90, 60, 20, 0.22),
+    0 16px 26px -8px rgba(0, 0, 0, 0.65);
+  color: #3a2c1c;
+}
+.pw-keys { display: flex; gap: 5px; padding: 0 18px; transform: translateY(-11px); }
+.pw-keys > * {
+  flex: 1; display: grid; place-items: center; height: 24px; border: 0; border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #8f949b, #f4f5f7 30%, #c8ccd2 55%, #f9fafb 75%, #9aa0a8);
+  color: #30343b; font-size: 0.62rem; letter-spacing: -0.12em; text-decoration: none; cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 2px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.08s;
+}
+.pw-keys > *:active { transform: translateY(3px); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2); }
+.pw-key--play { background: linear-gradient(90deg, #b0582a, #f08a4b 35%, #f6a66c 60%, #b8602e) !important; color: #fff !important; }
+.pw-keys > *:focus-visible { outline: 2px solid #d0622c; outline-offset: 2px; }
+
+.pw-face { display: grid; gap: 8px; margin-top: -4px; }
+.pw-brand {
+  display: flex; align-items: center; gap: 6px; margin: 0 2px; color: #7a6548;
+  font: 500 0.6rem/1 'Space Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.pw-brand b { color: #3a2c1c; font: 700 italic 0.95rem/1 'EB Garamond', Georgia, serif; letter-spacing: 0; text-transform: none; }
+.pw-led { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #6b2a18; box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5); }
+.pw-led.is-on { background: #ff5a2b; box-shadow: 0 0 6px #ff5a2b, 0 0 2px #fff inset; }
+
+.pw-window {
+  padding: 7px; border-radius: 8px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), transparent 40%), #2a221b;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 3px #b9a780;
+}
+.pw-tape { display: grid; gap: 6px; padding: 7px 9px 9px; border-radius: 5px; background: linear-gradient(#3b3530, #24201c); }
+.pw-tape__label {
+  display: flex; align-items: center; gap: 6px; padding: 4px 7px 5px; border-radius: 2px; overflow: hidden;
+  background:
+    linear-gradient(transparent 0 calc(100% - 7px), #e9673a calc(100% - 7px) calc(100% - 5px), #f2a541 calc(100% - 5px) calc(100% - 3px), #f4d06f calc(100% - 3px)),
+    repeating-linear-gradient(transparent 0 9px, rgba(60, 90, 160, 0.18) 9px 10px),
+    #f6f0e1;
+  color: #2b2118;
+}
+.pw-tape__side { flex: none; font: 700 0.85rem/1 'Libre Franklin', sans-serif; }
+.pw-tape__name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 0.78rem/1.2 'Space Mono', 'Courier New', monospace; }
+.pw-tape__reels {
+  position: relative; display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 16px;
+  border-radius: 25px; background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+/* The tape between the spools, seen through the middle window. */
+.pw-tape__run { position: absolute; left: 50%; top: 50%; width: 46px; height: 16px; transform: translate(-50%, -50%); border-radius: 2px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.pw-reel {
+  /* the wound tape: the left spool empties as the right one fills */
+  --r: calc(14px + 10px * (1 - var(--p, 0)));
+  position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle, #4a2f1e 0 var(--r), transparent calc(var(--r) + 0.5px));
+}
+.pw-reel--r { --r: calc(14px + 10px * var(--p, 0)); }
+.pw-reel > span {
+  width: 26px; height: 26px; border-radius: 50%;
+  background:
+    radial-gradient(circle, #2a221b 0 4px, transparent 4.5px),
+    conic-gradient(#f3eee4 0 8%, transparent 8% 25%, #f3eee4 25% 33%, transparent 33% 50%, #f3eee4 50% 58%, transparent 58% 75%, #f3eee4 75% 83%, transparent 83%),
+    radial-gradient(circle, transparent 0 9px, #f3eee4 9.5px);
+  transition: none;
+}
+.pw-body.is-playing .pw-reel > span { animation: pw-turn 1.8s linear infinite; }
+@keyframes pw-turn { to { transform: rotate(-360deg); } }
+
+.pw-cue { display: flex; align-items: baseline; gap: 8px; margin: 0 2px; font-size: 0.74rem; color: #3a2c1c; }
+.pw-cue__n {
+  flex: none; padding: 2px 4px; border-radius: 2px; background: #2a221b; color: #ffb36b;
+  font: 500 0.66rem/1 'Space Mono', monospace; letter-spacing: 0.08em;
+}
+.pw-cue__t { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #6b5539; }
+.pw-cue__t b { color: #2b2118; }
+.pw-stripe {
+  position: absolute; left: 0; right: 0; bottom: 6px; height: 7px;
+  background: linear-gradient(#e9673a 0 33%, #f2a541 33% 66%, #f4d06f 66%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-body.is-playing .pw-reel > span { animation: none; }
+}
+

@@ -16,9 +16,10 @@
 //                 and the entry list grows. Served from a local cache instead.
 //                 This also stops the harness POSTing /visit and moving the
 //                 real counter, and makes /guestbook work offline.
-//   - spotify     A third-party iframe on /media. Nothing can make it stable, so
-//                 it is replaced by a blank frame of identical dimensions —
-//                 the surrounding layout is what this script is here to check.
+//   - nowplaying  /media's cassette asks the now-playing Worker whether Spotify
+//                 is playing, and its light is on or off by the answer. Always
+//                 answered "nothing playing", so the deck looks the same on
+//                 every pass and no run depends on that Worker.
 //   - webring     The footer's webring logo is fetched from another site and
 //                 sized `height: auto`, so the footer was one height when it had
 //                 arrived and another when it had not. Cached and served local.
@@ -256,6 +257,11 @@ const FACES = [
   '700 16px "Libre Franklin"',
   'italic 400 16px "Libre Franklin"',
   'italic 600 16px Fraunces',
+  '400 16px "EB Garamond"',
+  '600 16px "EB Garamond"',
+  'italic 700 16px "EB Garamond"',
+  'italic 400 16px "IM Fell English"',
+  '500 16px Oswald',
 ];
 
 /**
@@ -462,9 +468,9 @@ async function capture(outDir, fixture, logo) {
           return route.fulfill({ contentType: 'application/json', body: '{"count":1234}' });
         });
 
-        // The one thing that cannot be frozen. Same box, no content.
-        await context.route('https://open.spotify.com/**', (route) =>
-          route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' }),
+        // What Spotify is playing: always nothing — see nowplaying above.
+        await context.route('https://nowplaying.jarabana.com/**', (route) =>
+          route.fulfill({ contentType: 'application/json', body: '{"playing":false}' }),
         );
 
         // Real file, local timing — see WEBRING above.

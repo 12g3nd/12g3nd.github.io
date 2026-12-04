@@ -31,7 +31,7 @@ src/
     terminal/         the nav bar's command line: data, hook, markup
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
-    home/ projects/ guestbook/ poetry/ blog/    one file per part of the page
+    home/ projects/ guestbook/ poetry/ blog/ media/    one file per part of the page
     transmission/     a post page: the shared frame, and each post's own stage
   content/            transmissions, as .mdx — prose only, no frontmatter
   data/               posts.ts, postBodies.ts, poems.ts + poemContent.tsx,
@@ -39,19 +39,19 @@ src/
   hooks/ utils/ types/
 scripts/              vite plugins (feed, letterboxd, prerender, build-info,
                       wordcounts) and local tooling (capture-*, make-buttons.mjs,
-                      make-posters.mjs,
+                      make-posters.mjs, make-spines.mjs,
                       visual.mjs, fetch-fonts.mjs, optimize-images.mjs) — see
                       the header of each
 worker/               Cloudflare Worker: guestbook entries and the visit count
 nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
-                      turntable; owns no data, deployed by hand (DEPLOY.md)
+                      cassette; owns no data, deployed by hand (DEPLOY.md)
 public/               static assets; og/ cards are generated and committed
 ```
 
-Six pages keep their CSS in a folder rather than one file. Four of them for the
+Seven pages keep their CSS in a folder rather than one file. Four of them for the
 same reason: the single file had grown past the point where you could search
-it. `blog/` started that way, because the page is a world of its own, with its
-own components, art and tokens. `transmission/` holds the post page, which is
+it. `blog/` and `media/` started that way, because each page is a world of its
+own, with its own components, art and tokens. `transmission/` holds the post page, which is
 one shared frame and a stage per post, so it is split by post. Every one has an `index.css` whose `@import` order *is* the cascade — read
 the comment at the top before reordering, because `poetry/` has a pair where the
 order is load-bearing. `components/terminal/` is split by kind instead: tables,
@@ -187,6 +187,26 @@ screenshot harness sees the same page. The stored strokes are only re-inked,
 never changed. The Home preview is `HomeStrip` from the same folder, styled by
 the same `yearbook.css`. The removal slip posts to the Worker's `/removal`,
 which records a request and deletes nothing; see `worker/DEPLOY.md`.
+
+**/media is one bookcase in CSS 3D, and ignores the theme too.**
+`src/pages/media/` builds the case from real planes (a back, two sides,
+boards, and a box per pick with a spine and a cover) and reads none of the
+site's tokens. Firefox is the browser that punishes it, and the rules it
+taught are easy to undo by tidying. A plane that passes through another sends
+Firefox's depth sort wrong, so the shelf floor stops inside the side panels
+rather than running to the case's outer edge; a flat horizontal plane is drawn
+over whatever stands on it, which is why each board's top is painted on the
+back as `.s3-floor` instead of built. Changing `z-index` inside the case, an
+SVG filter anywhere in it (the wall's worn paint is `wall-noise.png` for that
+reason), and every extra face all cost a redraw of the whole case on each frame
+something moves, so the boxes have no top or back. The zoom glides with a CSS
+transition, not a view transition: capturing the case stalled up to 200ms. It
+is off for touch and for reduced motion, which is what the screenshot harness
+photographs. Spine colours come from `scripts/make-spines.mjs` into
+`spines.json`; `playlists.json` is a snapshot of both playlists read once from
+Spotify's public embed, not a feed. The page is measured in a browser nobody
+else is driving: a backgrounded tab pauses its animation frames and reads as
+lag that is not there.
 
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is
