@@ -1,0 +1,132 @@
+/* Lived, /travel/lived: a sleeper train. A velvet and walnut cabin, a dot-matrix board, and the
+ * world going past a rounded window. */
+
+@property --sky-top { syntax: '<color>'; inherits: true; initial-value: #05070f; }
+@property --sky-bot { syntax: '<color>'; inherits: true; initial-value: #141a33; }
+@property --far { syntax: '<color>'; inherits: true; initial-value: #0b0f1c; }
+@property --mid { syntax: '<color>'; inherits: true; initial-value: #070a12; }
+@property --near { syntax: '<color>'; inherits: true; initial-value: #020306; }
+
+.tw.sl {
+  --sl-velvet: #3a1216; --sl-wood: #3b2516; --sl-wood2: #2a1a0f; --sl-brass: #c8a15a;
+  --sl-amber: #ffb000; --sl-cream: #f1e6cf; --sl-ink: #1c140e; --sl-dim: rgba(241, 230, 207, 0.62);
+  background: var(--sl-velvet); color: var(--sl-cream); font-family: 'Space Mono', monospace;
+}
+
+/* ── destination board ────────────────────────────────── */
+.sl-board { max-width: 72rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; display: grid; gap: 1.5rem; }
+.sl-board__panel {
+  background: #050505; border: 10px solid #1d1d1d; box-shadow: inset 0 0 0 1px #333, 0 20px 50px rgba(0, 0, 0, 0.5);
+  padding: 1.25rem 1.5rem; display: grid; gap: 0.6rem; overflow: hidden;
+}
+.sl-board__dest { font: 900 clamp(2.2rem, 6.5vw, 5.2rem)/1 'Doto', monospace; color: var(--sl-amber); text-shadow: 0 0 10px rgba(255, 176, 0, 0.55); text-transform: uppercase; }
+.sl-board__call {
+  font: 700 clamp(0.9rem, 2vw, 1.3rem)/1 'Doto', monospace; color: var(--sl-amber); white-space: nowrap;
+  animation: sl-scroll 16s linear infinite;
+}
+@keyframes sl-scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+.sl-board__lede { max-width: 56ch; margin: 0; line-height: 1.75; color: var(--sl-dim); font-size: 0.9rem; }
+.sl-board__lede a { color: var(--sl-amber); }
+
+/* ── the ride ─────────────────────────────────────────── */
+.sl-ride { position: relative; }
+.sl-cabin {
+  position: sticky; top: 0; height: 100vh; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 1.5rem; align-items: center;
+  padding: calc(94px + 1.25rem) clamp(1rem, 3vw, 2.5rem) 2.5rem; /* clear the site nav, which is fixed */
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 7px),
+    linear-gradient(var(--sl-velvet), #2a0d10);
+  transition: --sky-top 1.2s, --sky-bot 1.2s, --far 1.2s, --mid 1.2s, --near 1.2s;
+}
+.sl-cabin[data-sky='day'] { --sky-top: #6fa6dd; --sky-bot: #d6e8f2; --far: #7d97a8; --mid: #3f5b3f; --near: #1f2a1c; }
+.sl-cabin[data-sky='dawn'] { --sky-top: #5b6aa3; --sky-bot: #f5b48a; --far: #6a5a73; --mid: #2f3140; --near: #15151d; }
+.sl-cabin[data-sky='dusk'] { --sky-top: #2e3266; --sky-bot: #ef8a5c; --far: #4a3a55; --mid: #22202e; --near: #0e0d14; }
+.sl-cabin[data-sky='night'] { --sky-top: #04060c; --sky-bot: #121a33; --far: #0d1222; --mid: #080b14; --near: #020306; }
+
+.sl-window {
+  position: relative; height: min(calc(100vh - 94px - 5rem), 40rem); border-radius: 3rem; overflow: hidden;
+  border: 18px solid var(--sl-wood); outline: 3px solid var(--sl-brass); outline-offset: -21px;
+  box-shadow: inset 0 0 0 2px #000, 0 30px 60px rgba(0, 0, 0, 0.55);
+}
+.sl-outside { position: absolute; inset: 0; }
+.sl-layer { position: absolute; left: 0; right: 0; bottom: 0; }
+.sl-layer--sky { top: 0; background: linear-gradient(var(--sky-top), var(--sky-bot) 85%); }
+.sl-layer--far {
+  height: 48%; background: var(--far);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='200'%3E%3Cpath d='M0 200V120Q60 70 130 100T260 80Q330 40 400 90T520 70Q580 60 640 120V200Z'/%3E%3C/svg%3E") repeat-x;
+  mask-size: 640px 100%; mask-position: calc(var(--x) * -90px) 100%;
+}
+.sl-layer--lights {
+  height: 30%; opacity: 0; transition: opacity 1.2s;
+  background-image: radial-gradient(circle, #ffd27a 0 1.5px, transparent 2.5px), radial-gradient(circle, #ffc65e 0 1px, transparent 2px);
+  background-size: 97px 40px, 61px 23px; background-position: calc(var(--x) * -140px) 30%, calc(var(--x) * -140px + 30px) 70%;
+}
+.sl-cabin[data-sky='night'] .sl-layer--lights, .sl-cabin[data-sky='dusk'] .sl-layer--lights { opacity: 0.9; }
+.sl-layer--mid {
+  height: 34%; background: var(--mid);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='160'%3E%3Cpath d='M0 160V110h40v-20a22 22 0 0 1 44 0v20h30V70a28 28 0 0 1 56 0v40h70V95a18 18 0 0 1 36 0v15h60V60a34 34 0 0 1 68 0v50h50V88a20 20 0 0 1 40 0v22h26V160Z'/%3E%3C/svg%3E") repeat-x;
+  mask-size: 520px 100%; mask-position: calc(var(--x) * -420px) 100%;
+}
+.sl-layer--poles {
+  top: 0; background: var(--near);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='600'%3E%3Crect x='40' y='90' width='14' height='510'/%3E%3Crect x='14' y='110' width='66' height='8'/%3E%3Cpath d='M47 114Q370 230 747 114' fill='none' stroke='black' stroke-width='3'/%3E%3Cpath d='M47 140Q370 250 747 140' fill='none' stroke='black' stroke-width='2'/%3E%3Crect x='0' y='560' width='700' height='40'/%3E%3C/svg%3E") repeat-x;
+  mask-size: auto 100%; mask-position: calc(var(--x) * -1500px) 100%;
+}
+.sl-photo { position: absolute; inset: -4% -12%; background: center / cover no-repeat; filter: saturate(0.85); will-change: transform, opacity; }
+/* the photos were all taken by day; the window promises the sky there right
+ * now, so dim them to match it rather than flash daylight at midnight */
+.sl-cabin[data-sky='dawn'] .sl-photo, .sl-cabin[data-sky='dusk'] .sl-photo { filter: saturate(0.7) brightness(0.62) sepia(0.25) hue-rotate(-12deg); }
+.sl-cabin[data-sky='night'] .sl-photo { filter: saturate(0.45) brightness(0.32) sepia(0.4) hue-rotate(185deg); }
+.sl-card__photo { display: block; width: 100%; height: auto; margin-top: 0.75rem; border: 6px solid #f1e6cf; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4); }
+.sl-sign {
+  position: absolute; left: 50%; bottom: 22%; margin-left: -9rem; width: 18rem;
+  display: grid; place-items: center; height: 4.5rem;
+  background: #0f2f5a; border: 5px solid #f1e6cf; box-shadow: 0 0 0 4px #0f2f5a, 0 18px 30px rgba(0, 0, 0, 0.45);
+  will-change: transform;
+}
+.sl-sign span { font: 900 2rem/1 'Doto', monospace; color: #fff; text-transform: uppercase; white-space: nowrap; }
+.sl-window__glare { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 42%, transparent 55%); }
+
+/* ── the table ────────────────────────────────────────── */
+.sl-table {
+  max-height: calc(100vh - 94px - 4.5rem); overflow-y: auto;
+  background: linear-gradient(var(--sl-wood), var(--sl-wood2)); padding: 14px; border-radius: 6px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+.sl-card { background: var(--sl-cream); color: var(--sl-ink); padding: 1.25rem 1.25rem 1.5rem; display: grid; gap: 0.6rem; font-size: 0.82rem; line-height: 1.55; }
+.sl-card__cat { margin: 0; font: 700 0.95rem/1 'Doto', monospace; color: #8a2020; text-transform: uppercase; }
+.sl-card__city { font: 900 clamp(2.2rem, 4vw, 3.4rem)/0.95 'Doto', monospace; text-transform: uppercase; }
+.sl-card__where { margin: 0.25rem 0 0; color: #5d4a3c; }
+.sl-card__clock { margin: 0; display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0; border-top: 2px dashed #b9a98b; border-bottom: 2px dashed #b9a98b; }
+.sl-card__clock time { font: 900 2.2rem/1 'Doto', monospace; }
+.sl-card__when { margin: 0; color: #5d4a3c; }
+
+.sl-progress { position: absolute; left: 0; right: 0; bottom: 0.9rem; display: flex; justify-content: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.sl-progress li { width: 8px; height: 8px; background: rgba(241, 230, 207, 0.2); }
+.sl-progress li.is-past { background: rgba(255, 176, 0, 0.55); }
+.sl-progress li.is-here { background: var(--sl-amber); box-shadow: 0 0 8px var(--sl-amber); }
+
+/* reduced motion: the ride as a plain list */
+.sl-still { list-style: none; margin: 0 auto; padding: 0 1.25rem; max-width: 44rem; display: grid; gap: 1rem; }
+
+/* ── after the ride ───────────────────────────────────── */
+.sl-timetable { max-width: 72rem; margin: 0 auto; padding: 4rem 1.25rem 0; }
+.sl-timetable h2 { font: 900 clamp(2rem, 5vw, 3.2rem)/1 'Doto', monospace; color: var(--sl-amber); text-transform: uppercase; }
+.sl-timetable table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.78rem; background: #050505; color: var(--sl-amber); }
+.sl-timetable th { text-align: left; font: 700 0.85rem/1 'Doto', monospace; text-transform: uppercase; padding: 0.8rem; border-bottom: 1px solid #3a2a00; }
+.sl-timetable td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #1d1600; vertical-align: top; }
+.sl-timetable td small { display: block; color: rgba(255, 176, 0, 0.55); }
+.sl-tt--tsj td, .sl-tt--terminus td { color: #fff; }
+
+@media (max-width: 820px) {
+  .sl-cabin { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: 0.75rem; padding: calc(64px + 0.75rem) 0.75rem 2rem; }
+  .sl-window { height: 34vh; border-width: 12px; outline-offset: -15px; border-radius: 2rem; }
+  .sl-sign { width: 12rem; margin-left: -6rem; height: 3.2rem; }
+  .sl-sign span { font-size: 1.3rem; }
+  .sl-table { max-height: none; }
+  .sl-timetable { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-board__call { animation: none; }
+}

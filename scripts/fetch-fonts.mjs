@@ -56,6 +56,23 @@ const GOOGLE_CSS =
   '&family=EB+Garamond:ital,wght@0,400..600;1,400..700' +
   '&family=IM+Fell+English:ital@1' +
   '&family=Oswald:wght@500..600' +
+  // /travel, one world per section. The hub's orrery: the Bodoni of the
+  // title, the small caps every label is set in, and the Garamond of its text.
+  // TSJ's tiled walls and signs, Orbit's sprites' menus and the motel's room
+  // numbers share Jersey 25; the sleeper's dot-matrix board is Doto; the clip
+  // captions and the neon are Instrument Serif and IBM Plex Mono; the motel
+  // sign is Danfo, and the aerogramme is typed in Special Elite under a
+  // Jacquard 24 head.
+  '&family=Bodoni+Moda:wght@700;900' +
+  '&family=Cormorant+SC:wght@500;700' +
+  '&family=Cormorant+Garamond:ital,wght@0,400;1,400' +
+  '&family=Jersey+25' +
+  '&family=Doto:wght@700;900' +
+  '&family=Instrument+Serif:ital@0;1' +
+  '&family=IBM+Plex+Mono' +
+  '&family=Danfo' +
+  '&family=Special+Elite' +
+  '&family=Jacquard+24' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

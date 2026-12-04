@@ -118,6 +118,11 @@ const ROUTES = [
   { route: '/media', name: '07-media' },
   // Suffixed rather than renumbered, so every existing baseline keeps its name.
   { route: '/travel', name: '07a-travel' },
+  { route: '/travel/tsj', name: '07b-travel-tsj' },
+  { route: '/travel/lived', name: '07c-travel-lived' },
+  { route: '/travel/trips', name: '07d-travel-trips' },
+  { route: '/travel/roots', name: '07e-travel-roots' },
+  { route: '/travel/orbit', name: '07f-travel-orbit' },
   { route: '/blog', name: '08-blog' },
   // Suffixed rather than renumbered, so every existing baseline keeps its name.
   { route: '/blog/family-resemblances', name: '08c-post-family' },
@@ -262,6 +267,21 @@ const FACES = [
   'italic 700 16px "EB Garamond"',
   'italic 400 16px "IM Fell English"',
   '500 16px Oswald',
+  '700 16px "Bodoni Moda"',
+  '900 16px "Bodoni Moda"',
+  '500 16px "Cormorant SC"',
+  '700 16px "Cormorant SC"',
+  '400 16px "Cormorant Garamond"',
+  'italic 400 16px "Cormorant Garamond"',
+  '400 16px "Jersey 25"',
+  '700 16px Doto',
+  '900 16px Doto',
+  '400 16px "Instrument Serif"',
+  'italic 400 16px "Instrument Serif"',
+  '400 16px "IBM Plex Mono"',
+  '400 16px Danfo',
+  '400 16px "Special Elite"',
+  '400 16px "Jacquard 24"',
 ];
 
 /**

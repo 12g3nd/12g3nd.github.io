@@ -1,0 +1,78 @@
+/* Orbit, /travel/orbit: a pixel overworld. Chunky panels with stepped borders, felt-table
+ * greens, gold and chip red: the poker scene's palette, not its subject. */
+
+.tw.px {
+  --px-bg: #0f1220; --px-panel: #f3ead2; --px-ink: #1c140e; --px-gold: #f4c542; --px-red: #d8433a; --px-blue: #3c7fd1;
+  background: var(--px-bg); color: var(--px-panel); font-family: 'Jersey 25', 'Space Mono', monospace; font-size: 1.25rem;
+  padding: 3rem clamp(0.75rem, 3vw, 2.5rem) 4rem;
+}
+
+/* a stepped pixel border, no rounded corners */
+.px-frame, .px-menu, .px-dialogue {
+  box-shadow:
+    0 -4px 0 0 var(--px-ink), 0 4px 0 0 var(--px-ink), -4px 0 0 0 var(--px-ink), 4px 0 0 0 var(--px-ink),
+    0 -8px 0 0 var(--px-gold), 0 8px 0 0 var(--px-gold), -8px 0 0 0 var(--px-gold), 8px 0 0 0 var(--px-gold);
+}
+
+.px-head { max-width: 80rem; margin: 0 auto 2.5rem; display: grid; gap: 1rem; justify-items: center; text-align: center; }
+.px-figlet {
+  margin: 0; font: 400 clamp(0.42rem, 1.55vw, 1.25rem)/1.02 'Space Mono', 'Consolas', monospace; color: var(--px-gold);
+  text-shadow: 0.12em 0.12em 0 var(--px-red); white-space: pre; overflow: hidden; max-width: 100%;
+}
+.px-sub { margin: 0; color: rgba(243, 234, 210, 0.75); font-size: 1.35rem; letter-spacing: 0.02em; }
+
+.px-frame { max-width: 80rem; margin: 0 auto; background: #0a0a12; padding: 0.75rem; }
+.px-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.75rem; }
+.px-tabs button, .px-menu button {
+  font: 400 1.2rem/1 'Jersey 25', monospace; color: var(--px-panel); background: #1d2238; border: 0; cursor: pointer;
+  padding: 0.55rem 0.8rem 0.45rem; min-height: 44px; box-shadow: inset 0 -4px 0 #0a0a12;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.px-tabs button[aria-selected='true'] { background: var(--px-gold); color: var(--px-ink); }
+.px-tabs button:hover, .px-menu button:hover { background: #2b3356; }
+.px-tabs button[aria-selected='true']:hover { background: var(--px-gold); }
+.px-tabs button:focus-visible, .px-menu button:focus-visible, .px-hit:focus-visible { outline: 3px solid var(--px-red); outline-offset: 2px; }
+
+.px-map { position: relative; }
+.px-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+.px-hit { position: absolute; padding: 0; background: transparent; border: 0; cursor: pointer; }
+.px-label {
+  position: absolute; pointer-events: none; font: 400 1.05rem/1 'Jersey 25', monospace; color: var(--px-panel);
+  text-shadow: 2px 0 0 #0a0a12, -2px 0 0 #0a0a12, 0 2px 0 #0a0a12, 0 -2px 0 #0a0a12; white-space: nowrap;
+}
+.px-label--tsj, .px-label--terminus { color: var(--px-gold); }
+.px-label--future { color: rgba(243, 234, 210, 0.7); }
+.px-cursor {
+  position: absolute; transform: translate(-50%, -110%); color: var(--px-gold); font-size: 1.6rem; line-height: 1;
+  text-shadow: 2px 2px 0 #000; animation: px-bob 0.8s steps(2) infinite; pointer-events: none;
+}
+@keyframes px-bob { 50% { transform: translate(-50%, -80%); } }
+
+/* ── dialogue ─────────────────────────────────────────── */
+.px-dialogue {
+  margin-top: 1.5rem; background: var(--px-panel); color: var(--px-ink); padding: 1rem 1.25rem;
+  display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start;
+}
+
+.px-dialogue__text { display: grid; gap: 0.5rem; min-width: 0; }
+.px-dialogue__name { margin: 0; justify-self: start; background: var(--px-ink); color: var(--px-gold); padding: 0.25rem 0.6rem 0.15rem; font-size: 1.15rem; text-transform: uppercase; }
+.px-dialogue__line { margin: 0; font-size: 1.6rem; line-height: 1.15; min-height: 3.6em; }
+.px-caret { margin-left: 0.3rem; color: var(--px-red); animation: px-blink 0.9s steps(1) infinite; }
+@keyframes px-blink { 50% { opacity: 0; } }
+
+/* ── menus ────────────────────────────────────────────── */
+.px-menus { max-width: 80rem; margin: 3.5rem auto 0; padding: 8px; columns: 14rem; column-gap: 2.25rem; }
+.px-menu { background: #161a2e; padding: 0.9rem 1rem 1rem; break-inside: avoid; margin-bottom: 2.25rem; }
+.px-menu h2 { font: 400 1.6rem/1 'Jersey 25', monospace; color: var(--px-gold); text-transform: uppercase; margin-bottom: 0.6rem; }
+.px-menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.px-menu button { width: 100%; text-align: left; background: transparent; box-shadow: none; min-height: 36px; padding: 0.35rem 0.5rem 0.25rem 1.4rem; position: relative; text-transform: none; font-size: 1.25rem; }
+.px-menu button[aria-pressed='true']::before { content: '▶'; position: absolute; left: 0.2rem; color: var(--px-red); }
+
+@media (max-width: 720px) {
+  .px-dialogue { grid-template-columns: 1fr; }
+  
+  .px-dialogue__line { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .px-cursor, .px-caret { animation: none; }
+}

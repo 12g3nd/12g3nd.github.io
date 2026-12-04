@@ -41,7 +41,7 @@ export const ROUTES: Record<string, string> = {
   travel: '/travel',
   'cd travel': '/travel',
   'open atlas.map': '/travel',
-  tsj: '/travel',
+  tsj: '/travel/tsj',
   poetry: '/poetry',
   guestbook: '/guestbook',
   'cat guestbook.log': '/guestbook',

@@ -1,0 +1,85 @@
+/* TSJ, /travel/tsj: the line map, the diagram's loop home, and London's
+ * before and after. Builds on nightline.css. */
+
+.tsj-back { color: var(--nl-cream); border: 1px solid rgba(236, 228, 207, 0.3); }
+.tsj-back:hover, .tsj-back:focus-visible { border-color: var(--nl-signal); color: var(--nl-signal); outline: none; }
+
+/* the line closes on itself: solid end to end, no planned section */
+.tsj-diagram ol::before { background: var(--nl-red); right: auto; width: calc(2 * 3.75rem + 13px); }
+
+/* ── the map ──────────────────────────────────────────── */
+.tsj-mapwrap { max-width: 72rem; margin: 3.5rem auto 0; padding: 0 1.25rem; }
+.tsj-map { display: block; width: 100%; height: auto; margin-top: 0.5rem; background: #121110; box-shadow: inset 0 0 0 1px #2a2724; }
+.tsj-map__land { fill: #1f1d1a; stroke: #2e2b27; stroke-width: 0.6; }
+.tsj-map__casing { fill: none; stroke: #121110; stroke-width: 9; stroke-linejoin: round; }
+.tsj-map__line { fill: none; stroke: #b3262d; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.tsj-map__line--back { stroke: #e05157; stroke-dasharray: 10 4; }
+.tsj-map__stn circle { fill: #ece4cf; stroke: #b3262d; stroke-width: 3.5; }
+.tsj-map__stn--home circle { fill: #b3262d; stroke: #ece4cf; }
+.tsj-map__stn text { font: 400 17px/1 'Jersey 25', sans-serif; fill: #ece4cf; paint-order: stroke; stroke: #121110; stroke-width: 4px; text-transform: uppercase; }
+.tsj-map__code { font-family: 'Space Mono', monospace; font-size: 9px; fill: rgba(236, 228, 207, 0.6); }
+.tsj-map__maybe circle { fill: #121110; stroke: rgba(236, 228, 207, 0.45); stroke-width: 1.2; stroke-dasharray: 2 2; }
+.tsj-map__maybe text { font: 700 9px/1 'Space Mono', monospace; fill: rgba(236, 228, 207, 0.75); }
+.tsj-map__maybe-name { font: 400 10px/1 'Jersey 25', sans-serif !important; fill: rgba(236, 228, 207, 0.4) !important; text-transform: uppercase; opacity: 0; transition: opacity 0.2s; }
+.tsj-map__maybe.is-on .tsj-map__maybe-name { opacity: 1; }
+.tsj-map__maybe.is-on circle { stroke: #ffd23f; }
+.tsj-map__clock { font: 400 12px/1 'Space Mono', monospace; fill: rgba(236, 228, 207, 0.5); }
+
+/* ── maybes: question marks, not hoardings ────────────── */
+.tsj-maybes { max-width: 72rem; margin: 4.5rem auto 0; padding: 0 1.25rem; }
+.tsj-maybes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 42%), 1fr)); gap: 1px; background: #2a2724; border: 1px solid #2a2724; }
+.tsj-maybe {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; align-items: center; padding: 0.9rem 1rem;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 22px),
+    #191816;
+}
+.tsj-maybe__q { grid-row: span 3; font: 400 3.4rem/1 'Jersey 25', sans-serif; color: rgba(236, 228, 207, 0.35); }
+.tsj-maybe__city { font: 400 1.5rem/1 'Jersey 25', sans-serif; text-transform: uppercase; }
+.tsj-maybe__country { font-size: 0.7rem; color: var(--nl-dim); }
+.tsj-maybe .nl-sky { font-size: 0.66rem; color: var(--nl-dim); }
+
+@media (max-width: 640px) {
+  .tsj-map__stn text { font-size: 30px; stroke-width: 6px; }
+  .tsj-map__code { font-size: 16px; }
+  .tsj-map__maybe text { font-size: 12px; }
+}
+
+/* Toronto's clip sits under its wall, the width of the wall's middle */
+.tsj-home-clip { max-width: 40rem; margin: 1.5rem auto 0; }
+
+/* ── the way home: one Toronto, and a dotted loop back to it ─────────── */
+/* the solid line runs Toronto to the last station; --n is how many there
+ * are. The loop drops from that station, runs back under the line and rises
+ * into Toronto's roundel. */
+.tsj-diagram ol { padding-bottom: 3.25rem; isolation: isolate; }
+.tsj-diagram ol::before { width: calc(var(--n) * 3.75rem + 2px); }
+.tsj-diagram ol::after {
+  content: ''; position: absolute; top: calc(7.5rem + 13px); height: 2.1rem;
+  left: calc(1rem + 13px); width: calc(var(--n) * 3.75rem - 2px);
+  border: 4px dotted var(--nl-red); border-top: 0; border-radius: 0 0 1.1rem 1.1rem;
+  box-sizing: border-box; z-index: -1;
+}
+.tsj-diagram ol > li { z-index: 1; }
+
+/* ── London: before and after, read across ──────────────────────────── */
+.tsj-ba {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr) minmax(0, 1fr); gap: 1.25rem;
+  margin-top: 1.25rem; align-items: start;
+}
+.tsj-ba .nl-notice { max-height: none; overflow: visible; }
+.tsj-ba__side--after .nl-notice__head { color: #1f4d3a; }
+.tsj-ba__lead { margin: 0 0 1rem; font: 400 clamp(1.5rem, 2.4vw, 2rem)/1.05 'Jersey 25', sans-serif; text-transform: uppercase; }
+.tsj-ba__side--before .tsj-ba__lead { color: var(--nl-red); }
+.tsj-ba__side--after .tsj-ba__lead { color: #1f4d3a; }
+.tsj-ba__list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.tsj-ba__day { margin-top: 1rem; }
+.tsj-ba__day h3 { margin: 0 0 0.25rem; font: 400 1.2rem/1 'Jersey 25', sans-serif; text-transform: uppercase; }
+.tsj-ba__day p { margin: 0 0 0.35rem; }
+/* the print is the hinge between the two, and stays in view while you read */
+.tsj-ba__print { position: sticky; top: 6.5rem; }
+@media (max-width: 900px) {
+  .tsj-ba { grid-template-columns: 1fr; }
+  .tsj-ba__print { position: static; order: -1; max-width: 22rem; justify-self: center; }
+}

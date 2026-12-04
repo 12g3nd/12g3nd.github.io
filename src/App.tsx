@@ -14,6 +14,11 @@ import Projects from './pages/Projects';
 import Business from './pages/Business';
 import Media from './pages/Media';
 import Travel from './pages/Travel';
+import TravelTsj from './pages/travel/Tsj';
+import TravelLived from './pages/travel/Lived';
+import TravelTrips from './pages/travel/Trips';
+import TravelRoots from './pages/travel/Roots';
+import TravelOrbit from './pages/travel/Orbit';
 import Blog from './pages/Blog';
 import Poetry from './pages/Poetry';
 import PoemPage from './pages/PoemPage';
@@ -49,6 +54,11 @@ function AnimatedRoutes() {
           <Route path="/business" element={<Business />} />
           <Route path="/media" element={<Media />} />
           <Route path="/travel" element={<Travel />} />
+          <Route path="/travel/tsj" element={<TravelTsj />} />
+          <Route path="/travel/lived" element={<TravelLived />} />
+          <Route path="/travel/trips" element={<TravelTrips />} />
+          <Route path="/travel/roots" element={<TravelRoots />} />
+          <Route path="/travel/orbit" element={<TravelOrbit />} />
           <Route path="/poetry" element={<Poetry />} />
           <Route path="/poetry/:slug" element={<PoemPage />} />
           <Route path="/guestbook" element={<Guestbook />} />

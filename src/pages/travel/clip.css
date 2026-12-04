@@ -1,0 +1,25 @@
+/* The clip, as Clip.tsx draws it. Neutral on purpose: each section that shows
+ * one dresses it from its own stylesheet. */
+.tclip { margin: 0; display: grid; gap: 0.5rem; }
+.tclip__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+.tclip__window {
+  position: relative; aspect-ratio: 1; overflow: hidden;
+  background-image: var(--print);
+  /* the photograph sits inside the print's white border; this frames just it */
+  background-size: 126.6% auto; background-position: 50% 41%;
+  animation: tclip-drift 18s ease-in-out infinite alternate;
+}
+@keyframes tclip-drift { to { background-size: 136% auto; background-position: 46% 44%; } }
+@media (prefers-reduced-motion: reduce) { .tclip__window { animation: none; } }
+/* the video is the switch; the speaker sign shows how it is set */
+.tclip__play { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.tclip__play:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.tclip__mute {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; width: 2.6rem; height: 2.6rem; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(0, 0, 0, 0.62); color: #fff; opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+.tclip__mute svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tclip__cone { fill: currentColor; }
+.tclip__play:hover .tclip__mute, .tclip__play:focus-visible .tclip__mute { opacity: 1; }
+@media (hover: none) { .tclip__mute { opacity: 0.8; } }
+@media (prefers-reduced-motion: reduce) { .tclip__mute { transition: none; } }

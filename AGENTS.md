@@ -32,6 +32,7 @@ src/
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
     home/ projects/ guestbook/ poetry/ blog/ media/    one file per part of the page
+    travel/           the hub's parts, and one page per section (/travel/tsj …)
     transmission/     a post page: the shared frame, and each post's own stage
   content/            transmissions, as .mdx — prose only, no frontmatter
   data/               posts.ts, postBodies.ts, poems.ts + poemContent.tsx,
@@ -48,9 +49,9 @@ nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
 public/               static assets; og/ cards are generated and committed
 ```
 
-Seven pages keep their CSS in a folder rather than one file. Four of them for the
+Eight pages keep their CSS in a folder rather than one file. Four of them for the
 same reason: the single file had grown past the point where you could search
-it. `blog/` and `media/` started that way, because each page is a world of its
+it. `blog/`, `media/` and `travel/` started that way, because each page is a world of its
 own, with its own components, art and tokens. `transmission/` holds the post page, which is
 one shared frame and a stage per post, so it is split by post. Every one has an `index.css` whose `@import` order *is* the cascade — read
 the comment at the top before reordering, because `poetry/` has a pair where the
@@ -208,6 +209,22 @@ Spotify's public embed, not a feed. The page is measured in a browser nobody
 else is driving: a backgrounded tab pauses its animation frames and reads as
 lag that is not there.
 
+**/travel is a hub and five worlds, and none of them reads the theme.**
+`src/pages/Travel.tsx` is the hub, an orrery of everywhere around Toronto;
+each section is its own route and its own world in `src/pages/travel/` (TSJ as
+a night line, Lived as a sleeper train, Trips as a motel, Roots as an
+aerogramme, Orbit as a pixel overworld). The places are `src/data/travel.ts`;
+which section a place belongs to is decided in `src/pages/travel/data.ts`.
+Every clock and every day or night shown is real, from the place's zone and
+the sun's height there now, so the harness's pinned clock is what holds them
+still. The coastline is ~110 KB and the pages are eagerly imported, so
+`world.ts` fetches it when a map mounts rather than letting a static import put
+it in the main bundle; a map carries `data-pending` until it has arrived, and
+so does each tiled station name until its face has loaded. All the stylesheets
+are imported once, from the hub, through `travel/index.css`. The clips and the
+photographs are the author's own, with their metadata stripped; nothing there
+is generated, and nothing should be.
+
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is
 unreachable, so a third party being down does not silently empty `/media`. Do
@@ -263,7 +280,7 @@ it, and a mistake there loses real data.
 ## Changing anything visual
 
 The site has no tests. What it has instead is `scripts/visual.mjs`, which
-screenshots all 16 routes in both themes at three widths and diffs the result
+screenshots all 21 routes in both themes at three widths and diffs the result
 against a stored baseline.
 
 ```bash

@@ -1,0 +1,11 @@
+/* PressTitle: a heading whose letters slip like paper in a press. At rest only
+ * the plain letter shows; the bands take over while it is being pulled. */
+.press { touch-action: pan-y; cursor: default; user-select: none; -webkit-user-select: none; }
+.press-l { position: relative; display: inline-block; }
+/* positioned, so the red impression (earlier in the DOM) sits beneath it */
+.press-l__main { position: relative; }
+.press-l__ghost, .press-l__band { position: absolute; inset: 0; pointer-events: none; }
+.press-l__ghost { color: var(--or-blood, #9b2222); opacity: 0; }
+.press-l__band { visibility: hidden; will-change: transform; }
+.press-l.is-live .press-l__band { visibility: visible; }
+.press-l.is-live .press-l__main { visibility: hidden; }

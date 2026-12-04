@@ -1,5 +1,6 @@
 /**
- * Everywhere on the Travel page, in one place.
+ * Everywhere on /travel, in one place. Which section a visit belongs to
+ * (Roots, Orbit or Trips) is decided in src/pages/travel/data.ts, not here.
  *
  * Three kinds of place, kept apart because they mean different things:
  *   - stations: stops on the Transmundane Subway Journey, in the order they
@@ -10,6 +11,9 @@
  *
  * Toronto is the line's terminus, not a station: every journey leaves from it
  * and the line closes back on it. It appears here once, as a home.
+ *
+ * Dates come from what I remember or, for the smaller places, from the dates on
+ * my own photographs of them.
  *
  * Coordinates are city centres, rounded, and never the spot a photograph was
  * taken. Dates are display strings, written the way they should read.
@@ -167,6 +171,9 @@ export const visits: Visit[] = [
   { id: 'vijayawada', city: 'Vijayawada', region: 'Andhra Pradesh', country: 'India', lat: 16.51, lng: 80.65, when: INDIA_SUMMERS },
   { id: 'hyderabad', city: 'Hyderabad', region: 'Telangana', country: 'India', lat: 17.39, lng: 78.49, when: INDIA_SUMMERS },
   { id: 'bengaluru', city: 'Bengaluru', region: 'Karnataka', country: 'India', lat: 12.97, lng: 77.59, when: INDIA_SUMMERS },
+  // Giddenahalli's dot is Google Maps' first match for the name.
+  { id: 'guntur', city: 'Guntur', region: 'Andhra Pradesh', country: 'India', lat: 16.31, lng: 80.44, when: ['Dec 2023', 'Dec 2012'] },
+  { id: 'giddenahalli', city: 'Giddenahalli', region: 'Karnataka', country: 'India', lat: 12.99, lng: 77.42, when: ['Jul–Aug 2019', 'Dec 2012'] },
 
   // Canada
   { id: 'montreal', city: 'Montréal', region: 'Québec', country: 'Canada', lat: 45.5, lng: -73.57, when: ['Jul 2025', 'Sep 2022'] },
@@ -183,6 +190,14 @@ export const visits: Visit[] = [
   { id: 'pickering', city: 'Pickering', region: 'Ontario', country: 'Canada', lat: 43.84, lng: -79.09, when: GTA },
   { id: 'whitby', city: 'Whitby', region: 'Ontario', country: 'Canada', lat: 43.9, lng: -78.94, when: GTA },
   { id: 'oshawa', city: 'Oshawa', region: 'Ontario', country: 'Canada', lat: 43.9, lng: -78.87, when: GTA },
+  { id: 'niagara-falls', city: 'Niagara Falls', region: 'Ontario', country: 'Canada', lat: 43.09, lng: -79.08, when: ['Jul 2025', 'May 2015', 'Jul – Aug 2011'] },
+  { id: 'richmond-hill', city: 'Richmond Hill', region: 'Ontario', country: 'Canada', lat: 43.88, lng: -79.44, when: ['Jun 2025', 'Jul 2024', 'Jul 2023'] },
+  { id: 'brampton', city: 'Brampton', region: 'Ontario', country: 'Canada', lat: 43.73, lng: -79.76, when: ['Nov 2024', 'Feb 2023'] },
+  { id: 'cambridge-on', city: 'Cambridge', region: 'Ontario', country: 'Canada', lat: 43.36, lng: -80.31, when: ['Jun 2013'] },
+  { id: 'breslau', city: 'Breslau', region: 'Ontario', country: 'Canada', lat: 43.47, lng: -80.41, when: ['Jun 2013'] },
+  { id: 'st-jacobs', city: 'St. Jacobs', region: 'Ontario', country: 'Canada', lat: 43.54, lng: -80.55, when: ['Aug 2011'] },
+  { id: 'arthur', city: 'Arthur', region: 'Ontario', country: 'Canada', lat: 43.83, lng: -80.53, when: ['Jun 2012'] },
+  { id: 'sauble-beach', city: 'Sauble Beach', region: 'Ontario', country: 'Canada', lat: 44.63, lng: -81.27, when: ['Jun 2012'] },
 
   // United States
   { id: 'buffalo', city: 'Buffalo', region: 'New York', country: 'United States', lat: 42.89, lng: -78.88, when: ['most recently Mar 2025'] },
@@ -197,16 +212,11 @@ export const visits: Visit[] = [
   { id: 'dallas', city: 'Dallas', region: 'Texas', country: 'United States', lat: 32.78, lng: -96.8, when: ['Dec 2022'] },
   { id: 'los-angeles', city: 'Los Angeles', region: 'California', country: 'United States', lat: 34.05, lng: -118.24, when: ['Apr – May 2024'] },
   { id: 'anaheim', city: 'Anaheim', region: 'California', country: 'United States', lat: 33.84, lng: -117.91, when: ['Apr – May 2024'] },
+  { id: 'east-windsor', city: 'East Windsor', region: 'New Jersey', country: 'United States', lat: 40.27, lng: -74.53, when: ['Aug 2016'] },
+  { id: 'washington', city: 'Washington', region: 'D.C.', country: 'United States', lat: 38.9, lng: -77.04, when: ['Sep 2018'] },
+  { id: 'cocoa-beach', city: 'Cocoa Beach', region: 'Florida', country: 'United States', lat: 28.32, lng: -80.61, when: ['Sep 2015'] },
+  { id: 'winchester-ma', city: 'Winchester', region: 'Massachusetts', country: 'United States', lat: 42.45, lng: -71.14, when: ['Oct 2022'] },
+
+  // United Kingdom: beside the London station, not on the line
+  { id: 'bibury', city: 'Bibury', region: 'England', country: 'United Kingdom', lat: 51.76, lng: -1.83, when: ['Oct 2026'] },
 ];
-
-/** Preset views, as longitude/latitude boxes; the page fits each to the map. */
-export const regions = [
-  { id: 'world', label: 'World', box: null },
-  { id: 'north-america', label: 'N. America', box: { west: -124, east: -66, south: 24, north: 50 } },
-  { id: 'ontario-quebec', label: 'Ont. & Qué.', box: { west: -82.2, east: -70.6, south: 41.9, north: 47.4 } },
-  { id: 'gta', label: 'GTA', box: { west: -80.8, east: -78.6, south: 43.1, north: 44.1 } },
-  { id: 'india', label: 'India', box: { west: 73.5, east: 84.5, south: 10.5, north: 19.5 } },
-  { id: 'europe', label: 'Europe', box: { west: -12, east: 20, south: 40, north: 60 } },
-] as const;
-
-export type RegionId = (typeof regions)[number]['id'];

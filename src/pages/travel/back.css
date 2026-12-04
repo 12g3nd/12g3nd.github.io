@@ -1,0 +1,25 @@
+/* The way back to the hub; each section dresses it. */
+.tw-back {
+  justify-self: start; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.9rem;
+  text-decoration: none; font-size: 0.85rem;
+}
+
+.sl-back { color: #ffb000; border: 1px solid rgba(255, 176, 0, 0.4); }
+.sl-back:hover, .sl-back:focus-visible { background: rgba(255, 176, 0, 0.12); outline: none; }
+.px-back { justify-self: start; font: 400 1.25rem/1 'Jersey 25', monospace; text-transform: uppercase; color: #f4c542; background: #1d2238; box-shadow: inset 0 -4px 0 #0a0a12; }
+.px-back:hover, .px-back:focus-visible { background: #2b3356; outline: 3px solid #d8433a; outline-offset: 2px; }
+
+/* Orbit's three menus: Orbit on the left with its list in two columns, Home
+ * and Lived nearby stacked beside it, every box ending on the same line. The
+ * 8px pixel border sits outside each box, so the gaps allow for it. */
+.px--orbit .px-menus {
+  columns: auto; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr; gap: calc(1.5rem + 16px); padding: 8px; max-width: 56rem;
+}
+.px--orbit .px-menu { margin: 0; }
+.px--orbit .px-menu:first-child { grid-row: span 2; }
+.px--orbit .px-menu:first-child ul { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+@media (max-width: 640px) {
+  .px--orbit .px-menus { grid-template-columns: 1fr; grid-template-rows: none; }
+  .px--orbit .px-menu:first-child { grid-row: auto; }
+}

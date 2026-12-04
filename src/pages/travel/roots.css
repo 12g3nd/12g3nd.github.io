@@ -1,0 +1,94 @@
+/* Roots, /travel/roots: an airmail aerogramme on a dark desk. Pale blue paper,
+ * chevron border, rubber-stamp postmarks, fold lines. */
+
+.tw.rt {
+  --rt-paper: #cfe0ef; --rt-paper2: #bdd2e6; --rt-ink: #1d2b4f; --rt-red: #c8323a; --rt-navy: #23366e; --rt-stamp: #7a2333;
+  background:
+    radial-gradient(70% 50% at 50% 30%, rgba(255, 220, 160, 0.08), transparent 70%),
+    repeating-linear-gradient(92deg, #2a1d14 0 7px, #2f2117 7px 15px, #26190f 15px 22px);
+  color: var(--rt-ink); padding: calc(94px + 1.5rem) 1.25rem 5rem; overflow-x: clip;
+}
+.tw.rt .rt-back { color: #f1e6d2; border: 1px solid rgba(241, 230, 210, 0.35); margin: 0 auto 1.5rem; display: flex; width: max-content; }
+.tw.rt .rt-back:hover, .tw.rt .rt-back:focus-visible { background: rgba(241, 230, 210, 0.1); outline: none; }
+
+/* ── the sheet: chevron airmail border, then paper ───── */
+.rt-sheet {
+  max-width: 50rem; margin: 0 auto; padding: 14px; transform: rotate(-0.6deg);
+  background: repeating-linear-gradient(-45deg, var(--rt-red) 0 16px, var(--rt-paper) 16px 24px, var(--rt-navy) 24px 40px, var(--rt-paper) 40px 48px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 40px 80px rgba(0, 0, 0, 0.55);
+}
+.rt-sheet__inner {
+  position: relative; padding: 2rem 2.25rem 1.5rem;
+  background:
+    radial-gradient(120% 80% at 80% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(29, 43, 79, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(var(--rt-paper), var(--rt-paper2));
+  font-family: 'Elite', 'Special Elite', 'Courier New', monospace;
+}
+
+.rt-top { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: start; }
+.rt-label {
+  display: grid; gap: 0.1rem; padding: 0.45rem 0.8rem; background: var(--rt-navy); color: #f4f1e6;
+  font: 400 1.2rem/1 'Jersey 25', sans-serif; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.rt-label span:last-child { font-size: 0.9rem; color: #b9c8ea; }
+.rt-aero {
+  margin: 0.2rem 0 0; font: 400 clamp(2.4rem, 7vw, 4.4rem)/0.9 'Jacquard 24', serif; color: var(--rt-navy);
+  letter-spacing: 0.02em;
+}
+
+/* a stamp: perforated edge from a radial mask */
+.rt-stamp {
+  margin: 0; width: 7.5rem; padding: 6px; background: #f7f1e2; transform: rotate(3deg);
+  /* holes only along the edge: the hole grid sits on the border line, and a
+   * solid layer covers everything inside the 6px margin */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3.2px at 4.5px 4.5px, transparent 97%, #000) -4.5px -4.5px / 9px 9px;
+  mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 3.2px at 4.5px 4.5px, transparent 97%, #000) -4.5px -4.5px / 9px 9px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
+}
+.rt-stamp svg { display: block; width: 100%; height: auto; background: #e9a94d; }
+.rt-stamp__land { fill: #a8432c; stroke: none; }
+.rt-stamp circle { fill: #f7f1e2; }
+.rt-stamp circle.rt-stamp__home { fill: #fff; stroke: #23366e; stroke-width: 0.5; }
+.rt-stamp figcaption { padding: 0.3rem 0 0.1rem; text-align: center; font: 400 0.8rem/1 'Jersey 25', sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #6b2b20; }
+
+/* ── address block, with postmarks over it ───────────── */
+.rt-address { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; min-height: 11rem; }
+.rt-postmarks { display: flex; flex-wrap: wrap; align-content: start; gap: 0 0; }
+.rt-postmark { width: 7.2rem; height: 7.2rem; margin-right: -1.6rem; transform: rotate(var(--tilt)); mix-blend-mode: multiply; opacity: 0.78; }
+.rt-postmark circle { fill: none; stroke: var(--rt-stamp); stroke-width: 2.2; stroke-dasharray: 26 1.5 9 2; }
+.rt-postmark text { fill: var(--rt-stamp); }
+.rt-postmark__ring { font: 700 8.2px/1 'Space Mono', monospace; letter-spacing: 0.02em; }
+.rt-postmark__yr { font: 400 22px/1 'Jersey 25', sans-serif; }
+.rt-postmark__mo { font: 700 8px/1 'Space Mono', monospace; letter-spacing: 0.08em; }
+.rt-address dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; align-content: start; font-size: 1.05rem; line-height: 1.5; }
+.rt-address dt { font: 400 0.95rem/1.9 'Jersey 25', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; color: var(--rt-red); }
+.rt-address dd { margin: 0; border-bottom: 1px solid rgba(29, 43, 79, 0.3); padding-bottom: 0.4rem; }
+.rt-address dd b { font-weight: 400; font-size: 1.35rem; }
+
+/* fold lines: a crease with a highlight beside it */
+.rt-fold { height: 2px; margin: 1.75rem -2.25rem; background: linear-gradient(rgba(29, 43, 79, 0.14), rgba(255, 255, 255, 0.6)); }
+
+.rt-letter { font-size: 1rem; line-height: 1.8; max-width: 38rem; }
+.rt-letter p { margin: 0 0 0.9rem; }
+.rt-letter__date { text-align: right; color: rgba(29, 43, 79, 0.75); font-size: 0.9rem; }
+.rt-cities { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 2rem; }
+.rt-city { display: grid; gap: 0.1rem; border-left: 3px solid var(--rt-red); padding-left: 0.75rem; }
+.rt-city__name { font: 400 1.6rem/1 'Jersey 25', sans-serif; text-transform: uppercase; letter-spacing: 0.03em; color: var(--rt-navy); }
+.rt-city__where, .rt-city__when, .rt-city__now { font-size: 0.82rem; line-height: 1.45; }
+.rt-city__now { color: rgba(29, 43, 79, 0.75); }
+.rt-flap { margin: 0; text-align: center; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(29, 43, 79, 0.55); }
+
+@media (max-width: 640px) {
+  .tw.rt { padding: calc(71px + 1rem) 0.75rem 3rem; }
+  .rt-sheet { padding: 9px; transform: none; }
+  .rt-sheet__inner { padding: 1.25rem 1rem 1rem; }
+  .rt-fold { margin: 1.4rem -1rem; }
+  .rt-top { grid-template-columns: 1fr auto; }
+  .rt-label { grid-column: 1; justify-self: start; }
+  .rt-aero { grid-column: 1; grid-row: 2; }
+  .rt-stamp { grid-column: 2; grid-row: 1 / span 2; width: 5.5rem; }
+  .rt-address { grid-template-columns: 1fr; }
+  .rt-postmark { width: 5.6rem; height: 5.6rem; margin-right: -1.2rem; }
+  .rt-cities { grid-template-columns: 1fr; }
+}

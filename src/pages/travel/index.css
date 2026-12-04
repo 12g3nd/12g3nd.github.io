@@ -1,0 +1,18 @@
+/* Every travel world's stylesheet, imported once from the hub (pages/Travel.tsx)
+ * so the lot lands where the old Travel.css did in the bundle. This order is the
+ * cascade. world.css and clip.css are the shared ground and go first; the hub's
+ * orrery and its doors next; then each section, which only ever builds on its
+ * own base (tsj.css on nightline.css). back.css dresses Back.tsx and reaches into
+ * Orbit's menus with two-class selectors, which is why it can sit early. */
+@import './world.css';
+@import './clip.css';
+@import './orrery.css';
+@import './press.css';
+@import './back.css';
+@import './hub.css';
+@import './nightline.css';
+@import './tsj.css';
+@import './sleeper.css';
+@import './motel.css';
+@import './roots.css';
+@import './overworld.css';

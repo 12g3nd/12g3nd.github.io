@@ -1,0 +1,92 @@
+/* TSJ, /travel/tsj: a night line. Glazed tile, enamel signs, a line diagram.
+ * tsj.css carries what is particular to the page; this is the station. */
+
+.tw.nl {
+  --nl-tunnel: #0e0d0c; --nl-enamel: #111;
+  --nl-cream: #ece4cf; --nl-ink: #161412; --nl-dim: rgba(236, 228, 207, 0.62);
+  --nl-red: #b3262d; --nl-signal: #ffd23f;
+  background: var(--nl-tunnel); color: var(--nl-cream);
+  font-family: 'Space Mono', monospace; padding-bottom: 4rem; overflow-x: clip;
+}
+
+/* ── entrance ─────────────────────────────────────────── */
+.nl-entrance { max-width: 72rem; margin: 0 auto; padding: 4rem 1.25rem 2.5rem; display: grid; gap: 1rem; }
+
+.nl-entrance__title { font: 400 clamp(3.2rem, 9vw, 7.5rem)/0.86 'Jersey 25', sans-serif; text-transform: uppercase; color: var(--nl-cream); }
+.nl-entrance__lede { max-width: 58ch; margin: 0.5rem 0 0; line-height: 1.75; color: var(--nl-dim); font-size: 0.9rem; }
+
+/* ── line diagram ─────────────────────────────────────── */
+.nl-diagram { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; overflow-x: auto; }
+.nl-diagram ol {
+  list-style: none; margin: 0; padding: 7.5rem 1rem 1.5rem; display: flex; min-width: max-content; position: relative;
+}
+.nl-diagram ol::before { /* the line: solid where it runs, dashed where it is planned */
+  content: ''; position: absolute; left: 1rem; right: 1rem; top: calc(7.5rem + 9px); height: 8px;
+  background: linear-gradient(90deg, var(--nl-red) 0 7.5rem, transparent 7.5rem), repeating-linear-gradient(90deg, rgba(179, 38, 45, 0.55) 0 10px, transparent 10px 18px);
+}
+.nl-diagram__stop { position: relative; width: 3.75rem; flex: none; }
+.nl-diagram__stop a { display: block; color: inherit; text-decoration: none; height: 26px; position: relative; }
+.nl-diagram__stop a::before {
+  content: ''; position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--nl-cream); border: 5px solid var(--nl-red); box-sizing: border-box;
+}
+.nl-diagram__stop--terminus a::before { width: 26px; height: 26px; top: 0; background: var(--nl-red); border-color: var(--nl-cream); }
+
+.nl-diagram__stop span, .nl-diagram__stop small {
+  position: absolute; left: 10px; bottom: 34px; transform-origin: 0 100%; transform: rotate(-45deg); white-space: nowrap;
+}
+.nl-diagram__stop span { font: 400 1.35rem/1 'Jersey 25', sans-serif; }
+.nl-diagram__stop small { bottom: 20px; left: 26px; font-size: 0.62rem; color: var(--nl-dim); }
+
+.nl-diagram__stop a:focus-visible { outline: 2px solid var(--nl-signal); outline-offset: 4px; }
+
+/* ── platform wall ────────────────────────────────────── */
+.nl-platform { max-width: 72rem; margin: 3rem auto 0; padding: 0 1.25rem; }
+.nl-wall {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.35), transparent 6%, transparent 94%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(0deg, #1a1816 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, #1a1816 0 1px, transparent 1px 22px),
+    #e8dfc8;
+  padding: 1.5rem; display: grid; gap: 1.25rem; color: var(--nl-ink);
+  box-shadow: inset 0 0 0 6px #1a1816;
+}
+.nl-wall--green { background-color: #e3ddc8; }
+.nl-mosaic { display: block; width: 100%; height: auto; }
+.nl-wall__band { height: 44px; background: repeating-linear-gradient(90deg, #7a1d22 0 22px, #161412 22px 44px), #7a1d22; box-shadow: inset 0 0 0 1px #1a1816; }
+.nl-wall__band--green { background: repeating-linear-gradient(90deg, #1f4d3a 0 22px, #c99a2e 22px 44px); }
+.nl-wall__row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+.nl-wall__code { display: grid; gap: 0.25rem; background: var(--nl-enamel); color: var(--nl-cream); padding: 0.9rem 1rem; justify-self: start; max-width: 22rem; }
+.nl-wall__code span { font: 400 2.6rem/0.9 'Jersey 25', sans-serif; text-transform: uppercase; }
+.nl-wall__code small { font-size: 0.7rem; color: var(--nl-dim); line-height: 1.5; }
+.nl-wall__time { justify-self: end; display: grid; gap: 0.2rem; text-align: right; background: var(--nl-enamel); color: var(--nl-cream); padding: 0.9rem 1rem; }
+.nl-wall__time > span:first-child { font-size: 0.7rem; color: var(--nl-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+.nl-wall__time .nl-sky { font: 900 1.6rem/1 'Doto', monospace; }
+.nl-clock { width: 8.5rem; height: 8.5rem; }
+.nl-clock__rim { fill: #161412; }
+.nl-clock__face { fill: #f7f2e4; }
+.nl-clock__tick, .nl-clock__hand { fill: #161412; }
+.nl-clock__pin { fill: var(--nl-red); }
+
+.nl-lightbox {
+  background: #000; padding: 10px; border: 2px solid #333; box-shadow: 0 0 0 1px #000, 0 0 40px rgba(255, 240, 200, 0.12);
+  display: grid; gap: 0.6rem; color: var(--nl-cream);
+}
+.nl-lightbox img { width: 100%; height: auto; display: block; }
+.nl-lightbox__cap { margin: 0; font-size: 0.7rem; color: var(--nl-dim); line-height: 1.5; }
+
+.nl-notice { background: #f3ecd9; color: var(--nl-ink); padding: 1.25rem 1.25rem 1.5rem; border: 10px solid #161412; font-size: 0.8rem; line-height: 1.6; max-height: 34rem; overflow: auto; }
+.nl-notice__head { margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 3px double var(--nl-ink); font: 400 1.6rem/1 'Jersey 25', sans-serif; text-transform: uppercase; color: var(--nl-red); }
+
+/* ── hoardings ────────────────────────────────────────── */
+.nl-section-h { font: 400 clamp(2.2rem, 5vw, 3.4rem)/0.9 'Jersey 25', sans-serif; text-transform: uppercase; }
+.nl-section-p { margin: 0.5rem 0 1.5rem; color: var(--nl-dim); font-size: 0.85rem; }
+
+@media (max-width: 820px) {
+  .nl-wall { padding: 0.9rem; }
+  .nl-wall__row { grid-template-columns: 1fr auto; }
+  .nl-wall__time { grid-column: 1 / -1; justify-self: stretch; text-align: left; }
+  .nl-clock { width: 6rem; height: 6rem; }
+  
+  .nl-notice { max-height: none; }
+}

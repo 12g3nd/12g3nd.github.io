@@ -51,7 +51,33 @@ export const routeMeta = {
     path: '/travel',
     title: 'Travel ✦ Srihith Jarabana',
     description:
-      'Where Srihith Jarabana has been and lived, and the Transmundane Subway Journey: one city, new country, one photograph.',
+      'Everywhere Srihith Jarabana has been, in circles around Toronto, each at its own hour: the Transmundane Subway Journey, every home, every trip.',
+  },
+  travelTsj: {
+    path: '/travel/tsj',
+    title: 'Transmundane Subway Journey ✦ Srihith Jarabana',
+    description:
+      'One city, new country, one photograph. An imaginary line out of Toronto that ignores the laws of nature, including geography and time.',
+  },
+  travelLived: {
+    path: '/travel/lived',
+    title: 'Lived ✦ Srihith Jarabana',
+    description: 'Every place Srihith Jarabana has lived, oldest first, as one overnight sleeper train.',
+  },
+  travelTrips: {
+    path: '/travel/trips',
+    title: 'Trips ✦ Srihith Jarabana',
+    description: 'A roadside motel with one room for every trip Srihith Jarabana packed a bag for.',
+  },
+  travelRoots: {
+    path: '/travel/roots',
+    title: 'Roots ✦ Srihith Jarabana',
+    description: 'The India summers, as an airmail aerogramme from Toronto to Guraja.',
+  },
+  travelOrbit: {
+    path: '/travel/orbit',
+    title: 'Orbit ✦ Srihith Jarabana',
+    description: 'Places Srihith Jarabana can go back to without having to pack a bag, as a pixel overworld.',
   },
   poetry: {
     path: '/poetry',

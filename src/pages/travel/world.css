@@ -1,0 +1,11 @@
+/* The ground every travel world stands on. Each section is a fixed world in
+ * its own palette and type (see the stylesheet named for it); none of them
+ * reads the site's theme tokens, so the theme toggle does not reach inside. */
+.tw {
+  position: relative;
+  isolation: isolate;
+  font-family: 'Space Mono', monospace;
+}
+.tw a { color: inherit; }
+.tw h1, .tw h2 { margin: 0; text-transform: none; letter-spacing: normal; }
+.tw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

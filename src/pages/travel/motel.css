@@ -1,0 +1,120 @@
+/* Trips, /travel/trips: a roadside motel at night. Neon, stucco, painted doors, asphalt. */
+
+.tw.mo {
+  --mo-night: #0b0c14; --mo-asphalt: #16171c; --mo-stucco: #3b3329; --mo-stucco2: #2d271f;
+  --mo-pink: #ff3fa4; --mo-teal: #3ff0e0; --mo-green: #7dff6a; --mo-cream: #f2e9d8; --mo-dim: rgba(242, 233, 216, 0.62);
+  background: linear-gradient(var(--mo-night), #14121f 30rem, var(--mo-night) 48rem);
+  color: var(--mo-cream); font-family: 'Space Mono', monospace; overflow-x: clip;
+}
+
+.mo-back { color: var(--mo-teal); border: 1px solid rgba(63, 240, 224, 0.35); }
+.mo-back:hover, .mo-back:focus-visible { background: rgba(63, 240, 224, 0.1); outline: none; }
+
+/* ── the sign ─────────────────────────────────────────── */
+.mo-head { max-width: 76rem; margin: 0 auto; padding: 3rem 1.25rem 0; display: grid; gap: 2rem; }
+.mo-sign {
+  justify-self: center; position: relative; display: grid; justify-items: center; gap: 0.2rem;
+  padding: 1.2rem 2.4rem 1.4rem; border: 4px solid var(--mo-teal); border-radius: 1.2rem 1.2rem 1.2rem 0;
+  box-shadow: 0 0 10px var(--mo-teal), inset 0 0 10px rgba(63, 240, 224, 0.5);
+}
+.mo-sign::after { /* the pole */
+  content: ''; position: absolute; left: -4px; top: 100%; width: 14px; height: 6rem;
+  background: linear-gradient(90deg, #2a2d35, #4b4f58, #2a2d35);
+}
+.mo-sign__motel {
+  font: italic 400 2rem/1 'Instrument Serif', Georgia, serif; color: #e9fffd; letter-spacing: 0.04em;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--mo-teal), 0 0 26px var(--mo-teal);
+}
+.mo-sign__word {
+  font: 400 clamp(4.5rem, 16vw, 9.5rem)/0.9 'Danfo', 'Anton', sans-serif; color: #ffe6f4;
+  text-shadow: 0 0 4px #fff, 0 0 14px var(--mo-pink), 0 0 34px var(--mo-pink), 0 0 70px rgba(255, 63, 164, 0.55);
+  animation: mo-buzz 9s steps(1) infinite;
+}
+@keyframes mo-buzz { 0%, 100% { opacity: 1; } 63% { opacity: 1; } 64% { opacity: 0.6; } 65% { opacity: 1; } }
+.mo-sign__vacancy { font: 400 1.6rem/1 'Jersey 25', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: #eaffe6; text-shadow: 0 0 6px var(--mo-green), 0 0 16px var(--mo-green); }
+/* NO stays off: there is always room for another one */
+.mo-sign__vacancy b { font-weight: 400; color: #3a3d46; text-shadow: none; margin-right: 0.3em; }
+.mo-lede { justify-self: center; max-width: 52ch; margin: 5rem 0 0; text-align: center; line-height: 1.75; font-size: 0.88rem; color: var(--mo-dim); }
+
+/* ── the building ─────────────────────────────────────── */
+.mo-building { max-width: 76rem; margin: 3rem auto 0; padding: 0 1.25rem; }
+.mo-fascia {
+  height: 3rem; display: grid; place-items: center; background: #d9cdb4; color: #2a2118; box-shadow: 0 8px 0 #1c1813;
+  font: 400 1.4rem/1 'Jersey 25', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; position: relative; z-index: 1;
+}
+.mo-rooms {
+  list-style: none; margin: 0; padding: 2rem 1.5rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: 2.2rem 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 6 - 2px), rgba(0, 0, 0, 0.18) calc(100% / 6 - 2px) calc(100% / 6)),
+    linear-gradient(var(--mo-stucco), var(--mo-stucco2));
+}
+.mo-room { display: grid; grid-template-columns: 4rem 1fr; grid-template-rows: auto auto; gap: 0.6rem 0.8rem; padding: 0 0.75rem; align-items: end; align-content: start; }
+.mo-room__door {
+  position: relative; height: 7.5rem; padding: 0; cursor: pointer; border: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.2), transparent 30%), var(--door);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.25), 0 0 0 5px #1c1813;
+  transition: filter 0.2s;
+}
+.mo-room__door:hover { filter: brightness(1.15); }
+.mo-room__door:focus-visible { outline: 3px solid var(--mo-teal); outline-offset: 6px; }
+.mo-room__no {
+  position: absolute; top: 0.9rem; left: 50%; transform: translateX(-50%);
+  font: 400 1.25rem/1 'Jersey 25', sans-serif; color: #f6e7b5; background: #1c1813; padding: 0.25rem 0.35rem 0.1rem;
+}
+.mo-room__knob { position: absolute; right: 0.55rem; top: 55%; width: 7px; height: 7px; border-radius: 50%; background: #e9c46a; }
+.mo-room__window {
+  position: relative; height: 4.2rem; align-self: center; margin-top: -1rem;
+  border: 5px solid #1c1813; background: #0d1220; overflow: hidden; transition: background 0.6s, box-shadow 0.6s;
+}
+.mo-room__curtain { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(120, 30, 40, 0.75) 0 22%, transparent 22% 78%, rgba(120, 30, 40, 0.75) 78%); opacity: 0; }
+.mo-room__window[data-light='lit'] { background: radial-gradient(90% 90% at 50% 40%, #ffe3a6, #ffbe62 55%, #e88936); box-shadow: 0 0 30px rgba(255, 170, 80, 0.4); }
+.mo-room__window[data-light='low'] { background: radial-gradient(90% 90% at 50% 40%, #f1b36a, #b86a33); box-shadow: 0 0 16px rgba(255, 150, 70, 0.2); }
+.mo-room__window[data-light='lit'] .mo-room__curtain, .mo-room__window[data-light='low'] .mo-room__curtain { opacity: 1; }
+.mo-room__window[data-light='day'] { background: linear-gradient(160deg, #c7d8ea, #7e98b6 45%, #3e5470); }
+.mo-room__window[data-light='day']::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.4) 36%, transparent 44%); }
+.mo-room__window[data-light='asleep'] { background: linear-gradient(170deg, #121a2c, #070a12); }
+.mo-room__plate { grid-column: 1 / -1; display: grid; gap: 0.15rem; padding-bottom: 0.4rem; font-size: 0.72rem; line-height: 1.35; }
+.mo-room__plate small { color: var(--mo-dim); font-size: 0.66rem; }
+.mo-walk { height: 1.6rem; background: linear-gradient(#5a5248, #3a342c); box-shadow: 0 6px 0 #1c1813; }
+.mo-lot {
+  height: 12rem; max-width: 76rem; margin: 0 auto 4rem; padding: 0 1.25rem; box-sizing: border-box;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 8 - 4px), rgba(242, 233, 216, 0.55) calc(100% / 8 - 4px) calc(100% / 8)) top / 100% 6rem no-repeat,
+    radial-gradient(60% 80% at 50% 0%, rgba(255, 190, 110, 0.08), transparent 70%),
+    var(--mo-asphalt);
+  background-origin: content-box;
+}
+
+/* ── the key tag ──────────────────────────────────────── */
+.mo-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(5, 5, 10, 0.7); }
+.mo-key {
+  position: fixed; z-index: 41; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(26rem, calc(100% - 2rem));
+  max-height: calc(100vh - 7rem); overflow-y: auto; display: grid; gap: 1.25rem; justify-items: center; padding: 1.5rem 1.25rem;
+  background: #f2e9d8; color: #1c1813; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.mo-key__tag {
+  position: relative; width: 15rem; height: 7.5rem; display: grid; place-content: center; justify-items: center; gap: 0.3rem;
+  background: var(--tag); color: #fff;
+  clip-path: polygon(14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%, 0 50%);
+  box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.25);
+}
+.mo-key__ring { position: absolute; left: 8%; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #f2e9d8; }
+.mo-key__no { font: 400 3rem/0.9 'Jersey 25', sans-serif; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.mo-key__when { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.mo-key__places { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 0.75rem; }
+.mo-key__places li { display: grid; gap: 0.15rem; border-top: 1px dashed #b9a98b; padding-top: 0.6rem; }
+.mo-key__city { font: 400 1.7rem/1 'Jersey 25', sans-serif; text-transform: uppercase; }
+.mo-key__where, .mo-key__now { font-size: 0.75rem; color: #5d4a3c; }
+.mo-key__close { font: inherit; min-height: 44px; padding: 0 1.25rem; cursor: pointer; background: #1c1813; color: #f2e9d8; border: 0; }
+.mo-key__close:focus-visible { outline: 3px solid var(--mo-pink); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .mo-rooms { padding: 1.5rem 0.5rem 0; grid-template-columns: 1fr 1fr; }
+  .mo-room { grid-template-columns: 3.2rem 1fr; padding: 0 0.5rem; }
+  .mo-room__door { height: 6.2rem; }
+  .mo-sign { padding: 1rem 1.4rem 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-sign__word { animation: none; }
+  .mo-room__window { transition: none; }
+}
