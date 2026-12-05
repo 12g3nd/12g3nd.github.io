@@ -81,3 +81,11 @@
 .hub-atlas { grid-column: span 2; }
 @media (max-width: 1100px) { .hub-atlas { grid-column: auto; } }
 @media (max-width: 640px) { .hub-tsj__stop--b { left: 52%; } }
+
+/* Bodoni Moda is now the variable face with an optical-size axis, for
+   /poetry (scripts/fetch-fonts.mjs). The orrery was drawn on the face without
+   one, so its Bodoni stays at the axis default, which is what that face was.
+   Set per selector: each of these uses the `font` shorthand, which resets
+   font-optical-sizing, so an inherited value would never reach them. */
+.hub-tsj__stop b, .hub-tsj__title, .hub-door__title,
+.or-title, .or-body--future text.or-q, .or-detail h2 { font-optical-sizing: none; }

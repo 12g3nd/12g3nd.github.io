@@ -6,7 +6,8 @@
  * everywhere.
  *
  * Four consumers, and they must not drift:
- *   - src/pages/Poetry.tsx          the collection (the PDF viewer)
+ *   - src/pages/Poetry.tsx          the collection: a title per poem, and the
+ *                                   plain text of all of them (poetry/data.ts)
  *   - src/pages/PoemPage.tsx        one poem per route, at /poetry/<slug>
  *   - scripts/prerenderPlugin.ts    a real HTML file per poem, with its own card
  *   - scripts/capture-og-cards.mjs  the social card PNGs
@@ -33,17 +34,17 @@ export interface Poem {
   blurb: string;
   /** Competition placing, where there is one. */
   award?: string;
-  /** Director's note — the craft behind the poem, revealed by `--director`. */
+  /** The author's note on the poem, set beside it on its page. */
   note: string;
   /**
-   * Long lines that cannot wrap without breaking the form. Renders on the
-   * landscape fold-out page instead of in the portrait stack.
+   * Long lines that cannot wrap without breaking the form. The verse takes
+   * the page's whole width instead of its middle column, and never wraps.
    */
   wide?: boolean;
   /**
    * A concrete poem: the silhouette the lines draw IS the poem, so it must
-   * never be re-wrapped by a narrow viewport. See `.doc-page__shape` — it
-   * scrolls sideways rather than reflowing.
+   * never be re-wrapped by a narrow viewport. See `.pv--shape` in
+   * src/pages/poetry/base.css — it scrolls sideways rather than reflowing.
    */
   shape?: boolean;
   footnotes?: readonly Footnote[];
@@ -109,7 +110,8 @@ export function poemBySlug(slug: string): Poem | undefined {
   return poems.find((p) => p.slug === slug);
 }
 
-/** A poem's 1-based position in the collection, for its printed page number. */
+/** A poem's 1-based position in the collection, newest first: its place in
+ *  the prerendered ItemList and the number on its social card. */
 export function pageOf(slug: string): number {
   return poemsSorted.findIndex((p) => p.slug === slug) + 1;
 }

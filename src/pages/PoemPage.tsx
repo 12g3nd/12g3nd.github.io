@@ -1,24 +1,123 @@
-import { useState } from 'react';
+import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageTransition from '../components/PageTransition';
-import Reveal from '../components/Reveal';
-import StationHeader from '../components/StationHeader';
-import PoemPaper from '../components/poetry/PoemPaper';
 import NotFound from './NotFound';
 import useDocumentMeta from '../hooks/useDocumentMeta';
-import { pageOf, poemBySlug, poemNeighbours, poemsSorted } from '../data/poems';
-import './poetry/index.css';
-import Sep from '../components/Sep';
+import { poemBySlug } from '../data/poems';
+import { READINGS, type Poem } from './poetry/data';
+import { Frame, Neighbours, Scrape, Verse } from './poetry/parts';
+import { bookHref, bookPoemOf, hash, revised, seeded } from './poetry/lib';
 
 /**
  * One poem on its own route, so a single piece can be linked, shared and
- * scraped on its own terms. The collection at /poetry stays the place you read
- * them all; this is the page you send someone.
+ * scraped on its own terms. The date and the note sit out in the open ground
+ * either side of the verse; a poem that began in Obvious Culprits carries a
+ * dagger to it, and when the site's text has been revised from the book's, the
+ * earlier text stands in the margin.
  */
+
+/** The title, staged by poem: Strawberry's letters scattered in its red,
+ *  Spade's lines stepped down the page in green, the ghazal set plain and
+ *  small, and every other title's words pushed apart by a seed. The dagger
+ *  rides inside the last word so it never strands on a line of its own. */
+function Title({ poem, footnote }: { poem: Poem; footnote?: boolean }) {
+  const rnd = seeded(hash(poem.slug));
+  const mark = footnote ? <sup className="pg-fn-mark"><a href="#pg-fn" aria-label="Footnote: in Obvious Culprits">†</a></sup> : null;
+  const last = (n: number, i: number) => (i === n - 1 ? mark : null);
+  let body: ReactNode;
+  if (poem.slug === 'strawberry') {
+    const cs = [...poem.title];
+    body = cs.map((c, i) => <span key={i} style={{ '--y': `${((rnd() - 0.5) * 0.5).toFixed(2)}em` } as CSSProperties}>{c}{last(cs.length, i)}</span>);
+  } else if (poem.slug === 'a-ghazal-for-gaza') {
+    body = <>{poem.title}{mark}</>;
+  } else if (poem.slug === 'a-spade-of-leaves-for-your-tears') {
+    const ls = ['A Spade', 'of Leaves', 'for Your', 'Tears'];
+    body = ls.map((l, i) => <span key={i} style={{ '--k': i } as CSSProperties}>{l}{last(ls.length, i)}</span>);
+  } else {
+    const ws = poem.title.split(' ');
+    body = ws.map((w, i) => <span key={i} style={{ '--in': `${Math.round(rnd() * 58)}%` } as CSSProperties}>{w}{last(ws.length, i)}</span>);
+  }
+  return <h1 className="pg-poem__title" data-stage={poem.slug}>{body}</h1>;
+}
+
+const clock = (n: number) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, '0')}`;
+
+/** The author reading. Nothing loads until it is asked for, and it never
+ *  plays on its own. */
+function Reading({ src, secs, title }: { src: string; secs: number; title: string }) {
+  const ref = useRef<HTMLAudioElement>(null);
+  const [on, setOn] = useState(false);
+  const [t, setT] = useState(0);
+  const [len, setLen] = useState(secs);
+  const toggle = () => {
+    const a = ref.current;
+    if (!a) return;
+    // A browser that refuses (no user gesture it trusts) leaves it paused,
+    // which the control already shows; there is nothing else to say.
+    if (a.paused) a.play().catch(() => {});
+    else a.pause();
+  };
+  return (
+    <div className={`pg-listen ${on ? 'is-on' : ''}`} style={{ '--p': Math.min(1, t / len) } as CSSProperties}>
+      <button type="button" onClick={toggle} aria-label={`${on ? 'Pause' : 'Play'} the author reading ${title}`}>
+        <span className="pg-listen__glyph" aria-hidden="true">{on ? '❚❚' : '▶'}</span>
+        <span>{on ? 'listening' : 'hear me read it'}</span>
+      </button>
+      <span className="pg-listen__time">{t > 0 ? `${clock(t)} / ` : ''}{clock(len)}</span>
+      <span className="pg-listen__bar" aria-hidden="true" />
+      <audio ref={ref} src={src} preload="none"
+        onLoadedMetadata={(e) => setLen(e.currentTarget.duration || secs)}
+        onPlay={() => setOn(true)} onPause={() => setOn(false)}
+        onEnded={() => { setOn(false); setT(0); }}
+        onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} />
+    </div>
+  );
+}
+
+function Poem({ poem }: { poem: Poem }) {
+  const b = bookPoemOf(poem);
+  const earlier = b && revised(poem, b) ? b : undefined;
+  const wide = poem.wide || poem.shape;
+  const reading = READINGS[poem.slug];
+  const date = new Date(poem.date + 'T12:00').toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+  return (
+    <article className={`pg-poem ${wide ? 'pg-poem--wide' : ''} ${earlier ? 'has-earlier' : ''}`}>
+      <Scrape className="pg-poem__head"><Title poem={poem} footnote={!!b} /></Scrape>
+      <div className="pg-poem__field">
+        {earlier ? (
+          <Scrape as="aside" className="pg-earlier">
+            <Link className="pg-label" to={bookHref(earlier)}>Obvious Culprits {earlier.part}.{earlier.n}, the earlier text</Link>
+            <div className="pg-earlier__lines">{earlier.lines.map((l, i) => (l ? <span key={i}>{l}</span> : <i key={i} />))}</div>
+          </Scrape>
+        ) : (
+          <Scrape as="p" className="pg-island pg-island--date">{date}</Scrape>
+        )}
+        <Scrape className="pg-sheet">
+          {reading && <Reading {...reading} title={poem.title} />}
+          <Verse poem={poem} className="pg-verse" />
+          {b && (
+            <p className="pg-fn" id="pg-fn">
+              <span aria-hidden="true">†</span>{' '}
+              {earlier
+                ? <>An earlier, longer version is in <Link to={bookHref(b)}>Obvious Culprits, {b.part}.{b.n}</Link>; it stands in the margin.</>
+                : <>Also in <Link to={bookHref(b)}>Obvious Culprits, {b.part}.{b.n}</Link>, as here.</>}
+            </p>
+          )}
+        </Scrape>
+        <Scrape as="aside" className="pg-island pg-island--note">
+          {earlier && <p className="pg-island__date">{date}</p>}
+          {poem.award && <p className="pg-island__award">{poem.award}</p>}
+          <p>{poem.note}</p>
+        </Scrape>
+      </div>
+      <Scrape className="pg-next-wrap"><Neighbours poem={poem} /></Scrape>
+    </article>
+  );
+}
+
 export default function PoemPage() {
   const { slug = '' } = useParams();
   const poem = poemBySlug(slug);
-  const [director, setDirector] = useState(false);
 
   // Called unconditionally (rules of hooks); falls back for the missing case.
   useDocumentMeta(
@@ -27,83 +126,11 @@ export default function PoemPage() {
   );
 
   if (!poem) return <NotFound />;
-
-  const { prev, next } = poemNeighbours(slug);
-  const page = pageOf(slug);
-
   return (
     <PageTransition>
-      <section className="section section--poetry line--poetry" style={{ paddingBottom: '5rem' }}>
-        <StationHeader
-          line="poetry"
-          name="Poetry"
-          file="poetry.pdf"
-          as="p"
-          desc={<>page {page} of {poemsSorted.length} — <Link className="poem-nav__all" to="/poetry">open the whole collection</Link></>}
-          meta={poem.date}
-        />
-
-        <div className="poetry-shell">
-          <div className="page-tools">
-            <div className="page-tools__group">
-              <button
-                type="button"
-                className="tool-toggle"
-                onClick={() => setDirector((d) => !d)}
-                aria-pressed={director}
-              >
-                Director's commentary
-              </button>
-              {/* The commentary is the best writing on this page and it used to
-                  sit behind an unlabelled button nobody pressed. The hint says
-                  what it does without spending the reveal. */}
-              <span className="poetry-tools__hint" aria-hidden="true">
-                {director ? 'on: the margins talk back' : 'the margins have notes'}
-              </span>
-            </div>
-            
-          </div>
-
-          <div className="doc-viewer">
-            <div className="doc-viewer__chrome">
-              <span className="doc-viewer__filename">{poem.slug}.pdf</span>
-              <span className="doc-viewer__meta">1 page <Sep /> serif</span>
-            </div>
-            <div className="doc-viewer__pages">
-              <Reveal>
-                <PoemPaper
-                  poem={poem}
-                  page={page}
-                  total={poemsSorted.length}
-                  director={director}
-                  titleLink={false}
-                />
-              </Reveal>
-            </div>
-          </div>
-
-          {/* Prev/next in reading order. The ends of the collection show a dead
-              slot rather than wrapping, so the shape of the book stays legible. */}
-          <nav className="poem-nav" aria-label="More poems">
-            {prev ? (
-              <Link className="poem-nav__link poem-nav__link--prev" to={`/poetry/${prev.slug}`}>
-                <span className="poem-nav__dir">← newer</span>
-                <span className="poem-nav__title">{prev.title}</span>
-              </Link>
-            ) : (
-              <span className="poem-nav__end">— start of collection —</span>
-            )}
-            {next ? (
-              <Link className="poem-nav__link poem-nav__link--next" to={`/poetry/${next.slug}`}>
-                <span className="poem-nav__dir">older →</span>
-                <span className="poem-nav__title">{next.title}</span>
-              </Link>
-            ) : (
-              <span className="poem-nav__end">— end of collection —</span>
-            )}
-          </nav>
-        </div>
-      </section>
+      <Frame view="poem" stage={poem.slug}>
+        <Poem key={poem.slug} poem={poem} />
+      </Frame>
     </PageTransition>
   );
 }

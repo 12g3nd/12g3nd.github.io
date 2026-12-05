@@ -63,7 +63,14 @@ const GOOGLE_CSS =
   // captions and the neon are Instrument Serif and IBM Plex Mono; the motel
   // sign is Danfo, and the aerogramme is typed in Special Elite under a
   // Jacquard 24 head.
-  '&family=Bodoni+Moda:wght@700;900' +
+  //
+  // Bodoni is shared with /poetry, which sets nearly everything in it, upright
+  // and italic, from the faint ground to the largest capitals. So it is the
+  // variable face, with the optical-size axis: /poetry lets it follow the size
+  // (font-optical-sizing: auto), and /travel pins it off in hub.css so the
+  // orrery keeps the letterforms it was drawn with. Courier Prime is
+  // /poetry's one other face, for the door to the book.
+  '&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900' +
   '&family=Cormorant+SC:wght@500;700' +
   '&family=Cormorant+Garamond:ital,wght@0,400;1,400' +
   '&family=Jersey+25' +
@@ -73,6 +80,7 @@ const GOOGLE_CSS =
   '&family=Danfo' +
   '&family=Special+Elite' +
   '&family=Jacquard+24' +
+  '&family=Courier+Prime' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

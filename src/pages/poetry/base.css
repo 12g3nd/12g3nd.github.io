@@ -1,0 +1,78 @@
+/* The world: Bodoni on cream, over Obvious Culprits run faint as the ground.
+   Every sharp thing sits in a patch scraped out of the book, its edge left
+   soft so the ground runs back in around it. */
+
+.pg {
+  --bg: #f1e9d6;
+  --ink: #1c1813;
+  --soft: #786d5c;
+  --rule: #c9bea8;
+  --ghost: rgba(86, 62, 30, 0.12);
+  --hue: var(--ink);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Bodoni Moda', serif;
+  font-optical-sizing: auto;
+}
+.pg a { color: inherit; text-decoration: none; }
+/* The site sets every heading in spaced capitals; this page sets its own. */
+.pg h1, .pg h2 { text-transform: none; letter-spacing: normal; }
+
+/* A staged poem colours its own page. */
+.pg[data-stage='strawberry'] { --hue: #9c1027; }
+.pg[data-stage='a-spade-of-leaves-for-your-tears'] { --hue: #2e4a2b; }
+/* The ghazal: the ground scraped almost away, and no colour. */
+.pg[data-stage='a-ghazal-for-gaza'] { --ghost: rgba(86, 62, 30, 0.05); }
+
+.pg-ground {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
+  padding: 1rem; columns: 16rem; column-gap: 1.4rem; column-fill: auto;
+  font: italic 400 0.8rem/1.5 'Bodoni Moda', serif; color: var(--ghost);
+  animation: pg-ground 1.6s ease-out both;
+}
+.pg-ground p { margin: 0 0 0.6rem; }
+.pg-ground b { font-style: normal; font-weight: 600; }
+@keyframes pg-ground { from { opacity: 0; } }
+
+.pg-layer { position: relative; padding: 1.6rem clamp(1rem, 5vw, 4.5rem) 5rem; }
+
+.pg-scrape {
+  background: var(--bg); box-shadow: 0 0 1.3rem 1rem var(--bg); width: fit-content; max-width: 100%;
+  transition: box-shadow 0.5s ease;
+}
+@keyframes pg-in { from { opacity: 0; transform: translateY(0.4rem); box-shadow: 0 0 0 0 var(--bg); } }
+
+.pg-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.pg-head__by, .pg-parts a, .pg-label { font: 500 0.95rem/1.2 'Bodoni Moda', serif; font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
+.pg-parts { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+/* All in ink; the current part is the one underlined. */
+.pg-parts a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+.pg-label { display: inline-block; margin-bottom: 0.9rem; border-bottom: 1px solid currentColor; padding-bottom: 0.25rem; }
+
+/* Lines are lines and gaps are stanza breaks, in the verse, the margin's
+   earlier text and the book alike. */
+.pg [class$='__lines'] > span { display: block; }
+.pg [class$='__lines'] > i { display: block; height: 0.9em; }
+
+/* ── The verse ────────────────────────────────────────────── */
+/* Wide lines never wrap and the shape poem never reflows: both scroll
+   sideways in their own box rather than breaking a line the poem set. */
+.pv__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.pv__lines { line-height: 1.7; }
+.pv--wide .pv__lines,
+.pv--shape .pv__lines { white-space: nowrap; width: max-content; }
+.pv--shape .pv__lines { text-align: center; margin-inline: auto; padding-inline: 1rem; }
+/* On a phone a wide poem gets a smaller size before it gets a scrollbar. */
+@media (max-width: 700px) { .pv--wide .pv__lines { font-size: 0.86em; } }
+
+.pv .doc-fn-ref a { color: inherit; text-decoration: none; font-size: 0.7em; padding: 0 0.1em; }
+.pv .doc-fn { margin-top: 1.6em; padding-top: 0.8em; border-top: 1px solid currentColor; opacity: 0.8; font-size: 0.85em; }
+.pv .doc-fn__item { margin: 0; display: flex; gap: 0.6em; }
+.pv .doc-fn__back { color: inherit; text-decoration: none; }
+.pv u { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+/* Reduced motion, and the screenshot harness: everything already in place. */
+.pg.is-still * { animation: none !important; transition: none !important; }

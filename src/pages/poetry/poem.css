@@ -1,0 +1,79 @@
+/* /poetry/<slug>: the staged title, the verse in the middle of the field with
+   the date and the note out in the ground either side, the reading, the
+   dagger to the book, and the earlier text in the margin. */
+
+.pg-poem { max-width: 86rem; margin: clamp(2.5rem, 7vh, 5rem) auto 0; }
+.pg-poem__head { width: 100%; margin-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+.pg-poem__title { margin: 0; font: 800 clamp(2.6rem, 8.5vw, 7rem)/0.95 'Bodoni Moda', serif; color: var(--hue); }
+.pg-poem__title > span { display: block; width: fit-content; max-width: 100%; margin-left: var(--in, 0); }
+.pg-poem__title[data-stage='strawberry'] { display: flex; justify-content: space-between; font-weight: 500; font-style: italic; }
+.pg-poem__title[data-stage='strawberry'] > span { margin: 0; transform: translateY(var(--y)); }
+.pg-poem__title[data-stage='a-ghazal-for-gaza'] { font: 400 clamp(1.4rem, 2.8vw, 1.8rem)/1.3 'Bodoni Moda', serif; text-align: center; }
+.pg-poem__title[data-stage='a-spade-of-leaves-for-your-tears'] { font-style: italic; font-weight: 400; }
+.pg-poem__title[data-stage='a-spade-of-leaves-for-your-tears'] > span { margin-left: calc(var(--k) * 14%); font-size: calc(1em - var(--k) * 0.16em); }
+
+.pg-poem__field { display: grid; grid-template-columns: 1fr minmax(0, 34rem) 1fr; column-gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
+.pg-sheet { grid-column: 2; grid-row: 1; width: auto; min-width: 0; }
+.pg-verse { font-size: clamp(1.04rem, 1.9vw, 1.2rem); }
+.pg-verse .pv__lines { line-height: 1.75; }
+
+.pg-island { margin: 0; font-style: italic; font-size: 0.92rem; line-height: 1.55; color: var(--soft); }
+.pg-island--date { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; margin-top: 0.4rem; }
+.pg-island--note { grid-column: 3; grid-row: 1; max-width: 17rem; margin-top: 9rem; color: var(--ink); }
+.pg-island--note p { margin: 0 0 0.8rem; }
+.pg-island__date { color: var(--soft); }
+.pg-island__award { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.05em; }
+.pg-island--note a { border-bottom: 1px solid var(--rule); }
+
+/* The reading: one line of small caps over the verse and a hairline that
+   fills as it plays. Nothing loads until it is asked for. */
+.pg-listen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin: 0 0 2.2rem; font-size: 0.95rem; }
+.pg-listen button {
+  display: inline-flex; align-items: baseline; gap: 0.55rem; padding: 0; border: 0; background: none; cursor: pointer; color: var(--hue);
+  font: 500 1rem/1.2 'Bodoni Moda', serif; font-variant-caps: all-small-caps; letter-spacing: 0.12em;
+}
+.pg-listen button:hover span:last-child, .pg-listen button:focus-visible span:last-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.pg-listen button:focus-visible { outline: 1px solid var(--ink); outline-offset: 0.3rem; }
+.pg-listen__glyph { font-size: 0.7rem; font-variant-caps: normal; letter-spacing: 0; }
+.pg-listen__time { font-size: 0.82rem; font-style: italic; color: var(--soft); font-variant-numeric: tabular-nums oldstyle-nums; }
+.pg-listen__bar { flex-basis: 100%; height: 1px; background: linear-gradient(to right, var(--hue) calc(var(--p) * 100%), #d6ccb6 0); }
+.pg-listen:not(.is-on) .pg-listen__bar { opacity: 0.7; }
+
+/* The book, as a footnote: a dagger on the title, the note under the verse. */
+.pg-fn-mark { margin-left: 0.08em; font: 400 0.36em/1 'Bodoni Moda', serif; font-style: normal; vertical-align: 1.4em; }
+.pg-fn { margin: 2.6rem 0 0; padding-top: 0.7rem; max-width: 26rem; border-top: 1px solid var(--rule); font-size: 0.86rem; font-style: italic; line-height: 1.5; color: var(--soft); scroll-margin-top: 40vh; }
+.pg-fn a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+.pg-fn a:hover { border-color: var(--ink); }
+.pg-fn:target { color: var(--ink); }
+
+/* A poem revised from the book keeps the book's text in the margin, where
+   the date would otherwise stand; the date moves over to the note. */
+.pg-earlier { grid-column: 1; grid-row: 1; justify-self: end; max-width: 19rem; margin-top: 4rem; }
+.pg-earlier .pg-label { color: var(--soft); border-bottom-color: var(--rule); }
+.pg-earlier__lines { font: italic 400 0.86rem/1.55 'Bodoni Moda', serif; color: #8c826f; }
+
+/* A poem too wide for the middle column takes the whole width under its
+   date and note. */
+.pg-poem--wide .pg-poem__field { grid-template-columns: 1fr 1fr; }
+.pg-poem--wide .pg-sheet { grid-column: 1 / -1; grid-row: 2; justify-self: center; max-width: 100%; }
+.pg-poem--wide .pg-island--date, .pg-poem--wide .pg-earlier { grid-column: 1; grid-row: 1; margin: 0 0 3rem; }
+.pg-poem--wide .pg-island--note { grid-column: 2; grid-row: 1; margin: 0 0 3rem; }
+
+.pg-next-wrap { width: 100%; margin-top: 6rem; }
+.pg-next { display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: end; }
+.pg-next a { font-style: italic; font-size: 1.25rem; }
+.pg-next a span { display: block; font-style: normal; font-size: 0.85rem; font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--soft); }
+.pg-next__next { text-align: right; }
+.pg .pg-next__all { font-variant-caps: all-small-caps; letter-spacing: 0.12em; font-style: normal; font-size: 0.95rem; }
+
+@media (max-width: 760px) {
+  .pg-poem__field, .pg-poem--wide .pg-poem__field { grid-template-columns: minmax(0, 1fr); }
+  .pg-sheet, .pg-poem--wide .pg-sheet { grid-column: 1; grid-row: 2; justify-self: stretch; }
+  .pg-island--date, .pg-earlier, .pg-poem--wide .pg-island--date, .pg-poem--wide .pg-earlier {
+    grid-column: 1; grid-row: 1; justify-self: start; text-align: left; margin: 0 0 2rem; max-width: none;
+  }
+  .pg-island--note, .pg-poem--wide .pg-island--note { grid-column: 1; grid-row: 3; margin: 3rem 0 0; max-width: none; }
+  .pg-earlier__lines { max-height: 9rem; overflow: hidden; mask-image: linear-gradient(#000 60%, transparent); }
+  .pg-next { grid-template-columns: 1fr 1fr; }
+  .pg-next__all { grid-column: 1 / -1; grid-row: 2; }
+}

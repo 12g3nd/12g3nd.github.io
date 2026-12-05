@@ -8,7 +8,7 @@
  *     the route's own card instead of the homepage's
  *
  * Blog posts and poems aren't listed here — their metadata comes from
- * src/data/posts.ts and src/data/poems.tsx, which are already the one source
+ * src/data/posts.ts and src/data/poems.ts, which are already the one source
  * for the feed, the archive and the collection.
  */
 
@@ -83,6 +83,24 @@ export const routeMeta = {
     path: '/poetry',
     title: 'Poetry ✦ Srihith Jarabana',
     description: 'A selection of poems Srihith Jarabana has written, including award-winning work.',
+  },
+  // Obvious Culprits is not in the /poetry nav; it is reached from inside the
+  // page. It is listed here anyway so the prerenderer writes it a real HTML
+  // file, which is what lets a direct link to it, or to a poem in it, load.
+  poetryProse: {
+    path: '/poetry/prose',
+    title: 'Prose ✦ Srihith Jarabana',
+    description: 'Prose by Srihith Jarabana: a feature in The Varsity, humour in The Milking Cat, and flash fiction in Corvus Review.',
+  },
+  poetryInPrint: {
+    path: '/poetry/in-print',
+    title: 'In Print ✦ Srihith Jarabana',
+    description: "Where Srihith Jarabana's poems and prose have been published, from The Varsity to the Scholastic Art & Writing Awards.",
+  },
+  poetryBook: {
+    path: '/poetry/obvious-culprits',
+    title: 'Obvious Culprits ✦ Srihith Jarabana',
+    description: 'Obvious Culprits, the 54 poems Srihith Jarabana wrote between fifteen and eighteen, in full.',
   },
   blog: {
     path: '/blog',

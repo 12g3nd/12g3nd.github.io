@@ -31,7 +31,9 @@ src/
     terminal/         the nav bar's command line: data, hook, markup
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
-    home/ projects/ guestbook/ poetry/ blog/ media/    one file per part of the page
+    home/ projects/ guestbook/ blog/ media/    one file per part of the page
+    poetry/           the collection's world, its words and facts, the book,
+                      and the pages under /poetry (prose, in-print, the book)
     travel/           the hub's parts, and one page per section (/travel/tsj …)
     transmission/     a post page: the shared frame, and each post's own stage
   content/            transmissions, as .mdx — prose only, no frontmatter
@@ -49,13 +51,12 @@ nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
 public/               static assets; og/ cards are generated and committed
 ```
 
-Eight pages keep their CSS in a folder rather than one file. Four of them for the
+Eight pages keep their CSS in a folder rather than one file. Some of them for the
 same reason: the single file had grown past the point where you could search
-it. `blog/`, `media/` and `travel/` started that way, because each page is a world of its
+it. `blog/`, `media/`, `travel/` and `poetry/` started that way, because each page is a world of its
 own, with its own components, art and tokens. `transmission/` holds the post page, which is
 one shared frame and a stage per post, so it is split by post. Every one has an `index.css` whose `@import` order *is* the cascade — read
-the comment at the top before reordering, because `poetry/` has a pair where the
-order is load-bearing. `components/terminal/` is split by kind instead: tables,
+the comment at the top before reordering. `components/terminal/` is split by kind instead: tables,
 state, markup.
 
 ## Invariants
@@ -225,6 +226,28 @@ are imported once, from the hub, through `travel/index.css`. The clips and the
 photographs are the author's own, with their metadata stripped; nothing there
 is generated, and nothing should be.
 
+**/poetry is one cream page over a faint book, and ignores the theme too.**
+`src/pages/Poetry.tsx` is the collection, `PoemPage.tsx` a poem, and
+`src/pages/poetry/` holds the rest: Prose and In Print (`Record.tsx`), the
+book (`ObviousCulprits.tsx`), the frame they all share (`parts.tsx`), the facts
+(`data.ts`: the published record, the Wayback copies, the book's JSON) and the
+author's words (`words.ts`). Obvious Culprits, written at fifteen to eighteen,
+runs faint under every page, and anything sharp sits in a `Scrape`, a patch
+cleared of it; on the book's own page the layers trade places. The book is
+kept out of the parts nav on purpose: it is reached from the dagger on each
+poem that came out of it and from the door at the foot of the collection, and
+`/sitemap` leaves it out for the same reason. `IN_BOOK` says which poems
+those are, and `revised()` decides from the two texts whether the book's
+version stands in the margin, so a poem revised later moves itself there. A
+staged poem (Strawberry, Spade, the ghazal) is staged by its slug in
+`PoemPage.tsx` and `base.css`. Every placement is seeded, never `Math.random`.
+The book's PDF and the two readings are in `public/poetry/`; the readings are
+`preload="none"` and play only when asked. Every outside link carries an
+archived copy in `data.ts`, saved and then opened to make sure it holds the
+page and not a bot check; add one the same way. Bodoni Moda is the variable
+face with an optical-size axis for this page; /travel pins that axis off in
+`hub.css`, so a new Bodoni selector there needs adding to that rule.
+
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is
 unreachable, so a third party being down does not silently empty `/media`. Do
@@ -248,9 +271,9 @@ deliberate: they are colours that are meant *not* to follow the theme.
 CSS lands in the bundle in module-graph order, so anything imported before App
 is overridden by the page stylesheets App pulls in — and print.css exists to
 override exactly those. Move that import up and the print rules quietly stop
-winning. The poetry collection is the thing it is written for: that page is
-dressed as a document, and `Ctrl+P` on it used to produce the nav, the webring
-and the counter.
+winning. A poem and the book are what it is written for: `Ctrl+P` on the
+collection used to produce the nav, the webring and the counter, and on paper
+/poetry drops its faint ground and prints top down.
 
 **`ScrollRestoration` waits for the incoming page before it restores.**
 `src/components/ScrollRestoration.tsx` puts a new navigation at the top and a

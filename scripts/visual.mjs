@@ -269,6 +269,9 @@ const FACES = [
   '500 16px Oswald',
   '700 16px "Bodoni Moda"',
   '900 16px "Bodoni Moda"',
+  '400 16px "Bodoni Moda"',
+  'italic 400 16px "Bodoni Moda"',
+  'italic 800 16px "Bodoni Moda"',
   '500 16px "Cormorant SC"',
   '700 16px "Cormorant SC"',
   '400 16px "Cormorant Garamond"',
@@ -282,6 +285,7 @@ const FACES = [
   '400 16px Danfo',
   '400 16px "Special Elite"',
   '400 16px "Jacquard 24"',
+  '400 16px "Courier Prime"',
 ];
 
 /**

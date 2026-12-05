@@ -99,13 +99,19 @@ export default function Sitemap() {
     description: transmissionOf(post.slug).toLowerCase().replace('_', ' '),
   }));
 
-  const poetry: Row[] = poemsSorted.map((poem) => ({
-    icon: 'TXT',
-    name: `${poem.slug}.txt`,
-    to: `/poetry/${poem.slug}`,
-    modified: poem.date,
-    description: poem.award ? `${poem.title} ✦` : poem.title,
-  }));
+  // Obvious Culprits is left out on purpose: /poetry hides it from its own
+  // nav too, and it is found from inside the poems.
+  const poetry: Row[] = [
+    { icon: 'DIR', name: 'prose/', to: '/poetry/prose', modified: built, description: 'prose, a selection' },
+    { icon: 'DIR', name: 'in-print/', to: '/poetry/in-print', modified: built, description: 'where it has been published' },
+    ...poemsSorted.map((poem): Row => ({
+      icon: 'TXT',
+      name: `${poem.slug}.txt`,
+      to: `/poetry/${poem.slug}`,
+      modified: poem.date,
+      description: poem.award ? `${poem.title} ✦` : poem.title,
+    })),
+  ];
 
   return (
     <PageTransition>

@@ -1,0 +1,59 @@
+/* /poetry/prose, /poetry/in-print and /poetry/obvious-culprits: the published
+   record, and the book, where the layers trade places. */
+
+.pg-record, .pg-book { max-width: 86rem; margin: clamp(2.5rem, 7vh, 5rem) auto 0; }
+.pg-record__head h1, .pg-book__head h1 { margin: 0; font: 800 clamp(2.8rem, 10vw, 7.6rem)/0.92 'Bodoni Moda', serif; }
+/* The record's heads are in the thread's capitals; the book keeps its own
+   title's case. */
+.pg-record__head h1 { text-transform: uppercase; }
+
+/* ── Prose and In Print ───────────────────────────────────── */
+.pg-record__sel { margin: 1.4rem 0 0 8%; max-width: 30rem; font-style: italic; font-size: 1.05rem; color: var(--soft); }
+.pg-record__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 8vw, 8rem); margin-top: 3.5rem; }
+.pg-work { margin: 0 0 2.8rem; animation: pg-in 0.9s calc(var(--i) * 70ms) both ease-out; }
+.pg-work--l { grid-column: 1; }
+.pg-work--r { grid-column: 2; margin-left: 12%; }
+.pg-work p { margin: 0; }
+.pg-work__title { font: italic 400 clamp(1.5rem, 2.8vw, 2.2rem)/1.1 'Bodoni Moda', serif; }
+.pg .pg-work__venue { margin-top: 0.4rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.05rem; }
+.pg-work__meta { font-size: 0.9rem; color: var(--soft); }
+.pg-work__links { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin-top: 0.4rem; font-size: 0.88rem; }
+.pg-work__links a, .pg-quiet a { border-bottom: 1px solid var(--rule); }
+.pg-work__links a:hover, .pg-quiet a:hover { border-color: var(--ink); }
+.pg-quiet { margin: 1rem 0 0; font-size: 0.88rem; color: var(--soft); font-style: italic; }
+.pg-quiet__links { display: inline-flex; gap: 0.8rem; font-style: normal; }
+
+/* ── The book ─────────────────────────────────────────────── */
+.pg-book__head h1 span:last-child { display: block; margin-left: 30%; }
+.pg-book__intro { display: grid; grid-template-columns: minmax(0, 32rem) auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; margin: 3.6rem 0 4rem 8%; }
+.pg-book__note { margin: 0; font-style: italic; font-size: 1.1rem; line-height: 1.6; }
+/* The one obvious thing on a hidden page. */
+.pg-book__pdf a { display: block; padding: 1rem 1.3rem; border: 1px solid var(--ink); transition: background 0.2s, color 0.2s; }
+.pg-book__pdf a:hover, .pg-book__pdf a:focus-visible { background: var(--ink); color: var(--bg); }
+.pg-book__pdf-t { display: block; font: 800 clamp(1.3rem, 2.4vw, 1.9rem)/1.05 'Bodoni Moda', serif; text-transform: uppercase; }
+.pg-book__pdf-m { display: block; margin-top: 0.4rem; font-size: 0.85rem; font-style: italic; }
+
+/* Every poem in the book, as one run of titles under its part numbers. */
+.pg-stars { max-width: 62rem; margin: 0 0 5rem; font-size: 0.88rem; line-height: 2.1; color: var(--soft); }
+.pg-stars a { display: inline-block; max-width: 100%; margin-right: 1.4em; line-height: 1.4; }
+.pg-stars a:hover { color: var(--ink); }
+.pg-stars b { margin: 0 1em 0 0.4em; font: 400 1.7rem/1 'Bodoni Moda', serif; color: var(--ink); vertical-align: -0.2em; }
+
+.pg-sheet--book { margin: 0 auto; max-width: 34rem; }
+.pg-text { font-size: 1.05rem; line-height: 1.7; }
+.pg-text__dedication { margin: 0 0 6rem; font-style: italic; text-align: center; color: var(--soft); }
+.pg-text__dedication p { margin: 0; }
+.pg-text__partno { margin: 6rem 0 3rem; font: 300 clamp(4rem, 12vw, 8rem)/1 'Bodoni Moda', serif; text-align: center; }
+.pg-text__poem { margin: 0 0 4.5rem; scroll-margin-top: 6rem; }
+.pg-text__title { margin: 0 0 1.2rem; font: italic 500 1.5rem/1.2 'Bodoni Moda', serif; }
+.pg-text__line:target { background: #e6d9b8; }
+.pg-text__back { margin-top: 6rem; font-size: 0.98rem; }
+.pg-text__backhead { margin: 3rem 0 1rem; font: 500 1rem 'Bodoni Moda', serif; font-variant-caps: all-small-caps; letter-spacing: 0.14em; }
+
+@media (max-width: 760px) {
+  .pg-record__list { grid-template-columns: 1fr; }
+  .pg-work--l, .pg-work--r { grid-column: 1; }
+  .pg-work--r { margin-left: 8%; }
+  .pg-record__sel { margin-left: 0; }
+  .pg-book__intro { grid-template-columns: 1fr; margin-left: 0; }
+}

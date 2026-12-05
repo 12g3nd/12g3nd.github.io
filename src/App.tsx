@@ -22,6 +22,8 @@ import TravelOrbit from './pages/travel/Orbit';
 import Blog from './pages/Blog';
 import Poetry from './pages/Poetry';
 import PoemPage from './pages/PoemPage';
+import { PoetryProse, PoetryInPrint } from './pages/poetry/Record';
+import PoetryBook from './pages/poetry/ObviousCulprits';
 import Guestbook from './pages/Guestbook';
 import Sitemap from './pages/Sitemap';
 import BlogPostPage from './pages/BlogPostPage';
@@ -60,6 +62,9 @@ function AnimatedRoutes() {
           <Route path="/travel/roots" element={<TravelRoots />} />
           <Route path="/travel/orbit" element={<TravelOrbit />} />
           <Route path="/poetry" element={<Poetry />} />
+          <Route path="/poetry/prose" element={<PoetryProse />} />
+          <Route path="/poetry/in-print" element={<PoetryInPrint />} />
+          <Route path="/poetry/obvious-culprits" element={<PoetryBook />} />
           <Route path="/poetry/:slug" element={<PoemPage />} />
           <Route path="/guestbook" element={<Guestbook />} />
           <Route path="/blog" element={<Blog />} />

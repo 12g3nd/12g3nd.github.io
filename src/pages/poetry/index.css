@@ -1,24 +1,16 @@
-/* Poetry page styles, one file per part of the page.
+/* Every /poetry stylesheet, imported once from pages/Poetry.tsx. The order is
+ * the cascade. footnotes.css styles the markers FnRef puts in the verse and
+ * the list under it, and goes first so that base.css's `.pv` trims of it win
+ * every tie, the hover on the way-back arrow included. base.css is the world
+ * every page stands on; each page's sheet after it only styles its own
+ * classes.
  *
- * Split out of a 466-line Poetry.css.
- *
- * The order below is the cascade, and one pair of it is load-bearing:
- * compact.css MUST stay after page.css. `.doc-page__body--compact` and
- * `.doc-page__body` are both single-class selectors, so they have equal
- * specificity and the compact override wins on source order alone. Move
- * compact above page and compact mode stops applying, silently — nothing
- * errors, the text just stops shrinking.
- *
- * toc / footnotes / nav are additive — they style their own elements and
- * nothing else declares those classes — so their position is free. They sit
- * after the pair that isn't.
- */
+ * /poetry reads none of the site's tokens and ignores the theme, like /blog,
+ * /guestbook, /media and /travel: it is a cream page with the book faint
+ * under it in either theme. */
 
-@import './bar.css';
-@import './viewer.css';
-@import './page.css';
-@import './compact.css';
-@import './toc.css';
 @import './footnotes.css';
-@import './nav.css';
-@import './ack.css';
+@import './base.css';
+@import './collection.css';
+@import './poem.css';
+@import './record.css';
