@@ -164,8 +164,9 @@ function renderHead(html: string, route: Route): string {
   );
 
   if (route.preload?.length) {
-    // Next to the entry script, so the browser requests the post body alongside
-    // the app instead of after the app has run and asked for it.
+    // Next to the entry script, so the browser requests the post body (or, on
+    // /poetry, the book) alongside the app instead of after the app has run
+    // and asked for it.
     const links = route.preload
       .map((href) => `<link rel="modulepreload" crossorigin href="${attr(href)}">`)
       .join('\n    ');
@@ -212,11 +213,11 @@ export default function prerenderPlugin(): Plugin {
       const chunks = Object.values(bundle).filter(
         (file): file is Rollup.OutputChunk => file.type === 'chunk'
       );
-      const bodyChunkFor = (slug: string): string[] => {
-        const chunk = chunks.find((c) => c.facadeModuleId?.endsWith(`/src/content/${slug}.mdx`));
+      const chunkFor = (source: string, what: string): string[] => {
+        const chunk = chunks.find((c) => c.facadeModuleId?.endsWith(source));
         if (!chunk) {
           throw new Error(
-            `[prerender] no chunk for src/content/${slug}.mdx — post bodies are no ` +
+            `[prerender] no chunk for ${source.slice(1)} — ${what} no ` +
               `longer split the way scripts/prerenderPlugin.ts expects.`
           );
         }
@@ -227,6 +228,11 @@ export default function prerenderPlugin(): Plugin {
           .filter((file) => !loaded.has(file))
           .map((file) => `/${file}`);
       };
+      const bodyChunkFor = (slug: string) => chunkFor(`/src/content/${slug}.mdx`, 'post bodies are');
+      // Every /poetry page is drawn over the book, which is split out the same
+      // way (src/pages/poetry/book.ts) and waited for the same way.
+      const bookChunk = chunkFor('/src/pages/poetry/obvious-culprits.json', 'the book is');
+      const isPoetry = (p: string) => /^\/poetry(\/|$)/.test(p);
       const shell = await readFile(path.join(root, 'index.html'), 'utf8');
 
       // Per-post cards are generated separately (scripts/capture-og-cards.mjs)
@@ -249,6 +255,7 @@ export default function prerenderPlugin(): Plugin {
         image: DEFAULT_CARD,
         imageAlt: DEFAULT_CARD_ALT,
         ogType: 'website',
+        preload: isPoetry(r.path) ? bookChunk : undefined,
       }));
 
       // Poems. `CreativeWork` rather than `BlogPosting`: this is a poem in a
@@ -258,6 +265,7 @@ export default function prerenderPlugin(): Plugin {
         const image = await cardFor(poem.slug);
         routes.push({
           path: `/poetry/${poem.slug}`,
+          preload: bookChunk,
           title: `${poem.title} ✦ Srihith Jarabana`,
           description: poem.blurb,
           image,

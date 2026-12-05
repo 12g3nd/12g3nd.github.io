@@ -1,7 +1,6 @@
 import { isValidElement, type ReactNode } from 'react';
 import { poemsSorted, type Poem } from '../../data/poems';
 import { POEM_CONTENT } from '../../data/poemContent';
-import bookJson from './obvious-culprits.json';
 
 /* Facts only: every venue, date and link here was checked on 2026-12-04, and
  * every archive copy opened to make sure it holds the page and not a bot
@@ -16,19 +15,26 @@ export const AUTHOR = 'Srihith Jarabana';
 /**
  * Obvious Culprits, word for word from the book: written at fifteen to
  * eighteen, printed in March 2026 and withdrawn. Nothing in it is edited, and
- * the PDF in public/poetry/ is the same book.
+ * the PDF in public/poetry/ is the same book. The text itself is
+ * obvious-culprits.json, loaded on its own by book.ts rather than bundled.
  */
 export interface BookPoem { part: string; n: number; slug: string; title: string; heading: string; lines: string[] }
 export interface Book { title: string; dedication: string[]; poems: BookPoem[]; acknowledgements: string[]; about: string[] }
-export const BOOK = bookJson as Book;
 export const BOOK_PARTS = ['I', 'II', 'III', 'IV', 'V'] as const;
 export const BOOK_PDF = '/poetry/obvious-culprits.pdf';
+/** What the PDF holds, said beside the link to it. */
+export const BOOK_PDF_NOTE = '54 poems in five parts, 2.6 MB';
 
-/** Site poems that first appeared in the book, by site slug → book slug. */
-export const IN_BOOK: Record<string, string> = {
-  strawberry: 'strawberry',
-  'perpetual-state-of-wanting-to-sneeze': 'perpetual-state-of-wanting-to-sneeze',
-  'who-am-i-to-judge-another-sinner': 'who-am-i-to-judge-another-sinner',
+/**
+ * Site poems that first appeared in the book: where each sits in it. Kept
+ * here rather than looked up in the text so the dagger and its note never wait
+ * on the book; book.ts checks them against the text in development.
+ */
+export interface BookRef { slug: string; part: string; n: number }
+export const IN_BOOK: Record<string, BookRef> = {
+  strawberry: { slug: 'strawberry', part: 'III', n: 29 },
+  'perpetual-state-of-wanting-to-sneeze': { slug: 'perpetual-state-of-wanting-to-sneeze', part: 'IV', n: 42 },
+  'who-am-i-to-judge-another-sinner': { slug: 'who-am-i-to-judge-another-sinner', part: 'IV', n: 44 },
 };
 
 /* The author reading, served from public/poetry/<slug>.mp3 at 64 kbps mono.

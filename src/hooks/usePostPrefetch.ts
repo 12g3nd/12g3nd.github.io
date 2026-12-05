@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { preloadPostBody } from '../data/postBodies';
+import { preloadBook } from '../pages/poetry/book';
 
 type Connection = { saveData?: boolean };
 
@@ -12,6 +13,9 @@ type Connection = { saveData?: boolean };
  * after the outgoing page's 300ms exit — so without this every click would pay
  * for a round trip the single bundle never did. The gap between pointing at a
  * link and the new page mounting is usually longer than the fetch.
+ *
+ * The same for /poetry, whose pages wait on the book they are drawn over
+ * (src/pages/poetry/book.ts).
  *
  * One listener on the document rather than one per link: post links live in the
  * archive, the sitemap, the home page and the prev/next rail of a post, and
@@ -27,6 +31,7 @@ export default function usePostPrefetch() {
       const link = (event.target as Element | null)?.closest?.('a[href]');
       if (!(link instanceof HTMLAnchorElement) || link.origin !== window.location.origin) return;
       preloadPostBody(link.pathname).catch(() => {});
+      void preloadBook(link.pathname);
     };
 
     document.addEventListener('pointerover', onIntent, { passive: true });

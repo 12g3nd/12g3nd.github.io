@@ -87,6 +87,14 @@ reorders the cascade. That was measured at about 15 kB gzipped over the current
 split, which is not worth a cascade that changes silently. If you split pages
 anyway, diff the built CSS against the previous build byte for byte.
 
+The text of Obvious Culprits is split the same way and for the same reason:
+`src/pages/poetry/book.ts` loads the book's JSON as its own chunk, every
+/poetry page's HTML preloads it, `main.tsx` waits for it on a direct visit,
+`usePostPrefetch` fetches it when a link to /poetry is pointed at, and the
+pages suspend on `useBook()` until it is in, so one never draws without its
+ground. Nothing outside /poetry may import the JSON or `book.ts`'s result
+statically, or the 23 kB comes back into every page.
+
 **`src/data/poems.ts` holds the records; `poemContent.tsx` holds the verse.**
 Same split as `posts.ts` + `content/*.mdx`, and it is not stylistic. `poems.ts`
 is imported directly by `scripts/prerenderPlugin.ts` — which runs inside
@@ -230,14 +238,16 @@ is generated, and nothing should be.
 `src/pages/Poetry.tsx` is the collection, `PoemPage.tsx` a poem, and
 `src/pages/poetry/` holds the rest: Prose and In Print (`Record.tsx`), the
 book (`ObviousCulprits.tsx`), the frame they all share (`parts.tsx`), the facts
-(`data.ts`: the published record, the Wayback copies, the book's JSON) and the
-author's words (`words.ts`). Obvious Culprits, written at fifteen to eighteen,
+(`data.ts`: the published record, the Wayback copies, where the book's poems
+sit in it), the book's text (`book.ts`, see the split above) and the author's
+words (`words.ts`). Obvious Culprits, written at fifteen to eighteen,
 runs faint under every page, and anything sharp sits in a `Scrape`, a patch
 cleared of it; on the book's own page the layers trade places. The book is
 kept out of the parts nav on purpose: it is reached from the dagger on each
 poem that came out of it and from the door at the foot of the collection, and
 `/sitemap` leaves it out for the same reason. `IN_BOOK` says which poems
-those are, and `revised()` decides from the two texts whether the book's
+those are and where, kept by hand so the dagger never waits on the book (a
+mismatch is logged in development), and `revised()` decides from the two texts whether the book's
 version stands in the margin, so a poem revised later moves itself there. A
 staged poem (Strawberry, Spade, the ghazal) is staged by its slug in
 `PoemPage.tsx` and `base.css`. Every placement is seeded, never `Math.random`.

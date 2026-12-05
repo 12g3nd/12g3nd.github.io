@@ -1,4 +1,4 @@
-import { BOOK, BOOK_PARTS, IN_BOOK, TEENINK, archiveOf, poemLines, type BookPoem, type Poem, type Work } from './data';
+import { BOOK_PARTS, TEENINK, archiveOf, poemLines, type Book, type BookPoem, type Poem, type Work } from './data';
 
 /* The helpers the /poetry pages share that are not components: paths, seeds,
  * a work's links, and where a poem sits in the book. parts.tsx holds the
@@ -54,12 +54,9 @@ export const workDate = (w: Work) => {
 };
 
 // ── The book ──────────────────────────────────────────────────
-export const bookByPart = BOOK_PARTS.map((part) => ({ part, poems: BOOK.poems.filter((p) => p.part === part) }));
-export const bookAnchor = (p: BookPoem, line?: number) => `oc-${p.slug}${line == null ? '' : `-l${line}`}`;
-export const bookHref = (b?: BookPoem) => `${to('obvious-culprits')}${b ? '#' + bookAnchor(b) : ''}`;
-
-export const bookPoemOf = (p: Poem): BookPoem | undefined =>
-  IN_BOOK[p.slug] ? BOOK.poems.find((b) => b.slug === IN_BOOK[p.slug]) : undefined;
+export const byPart = (book: Book) => BOOK_PARTS.map((part) => ({ part, poems: book.poems.filter((p) => p.part === part) }));
+export const bookAnchor = (p: { slug: string }, line?: number) => `oc-${p.slug}${line == null ? '' : `-l${line}`}`;
+export const bookHref = (b?: { slug: string }) => `${to('obvious-culprits')}${b ? '#' + bookAnchor(b) : ''}`;
 
 const norm = (l: string) => l.replace(/\s+/g, ' ').trim().toLowerCase();
 /** True when the site's text is not the book's, word for word. Decided from

@@ -2,10 +2,11 @@ import { Fragment } from 'react';
 import PageTransition from '../../components/PageTransition';
 import useDocumentMeta from '../../hooks/useDocumentMeta';
 import { routeMeta } from '../../data/routeMeta';
-import { BOOK, BOOK_PDF } from './data';
+import { BOOK_PDF, BOOK_PDF_NOTE } from './data';
+import { useBook } from './book';
 import { BOOK_NOTE } from './words';
 import { BookText, Frame, Scrape } from './parts';
-import { bookAnchor, bookByPart } from './lib';
+import { bookAnchor, byPart } from './lib';
 
 /**
  * The book, whole. Deliberately absent from the parts nav: it is reached from
@@ -16,6 +17,7 @@ import { bookAnchor, bookByPart } from './lib';
  */
 export default function ObviousCulprits() {
   useDocumentMeta(routeMeta.poetryBook.title, routeMeta.poetryBook.description);
+  const book = useBook();
   return (
     <PageTransition>
       <Frame view="book">
@@ -27,12 +29,12 @@ export default function ObviousCulprits() {
             <Scrape className="pg-book__pdf">
               <a href={BOOK_PDF} target="_blank" rel="noreferrer">
                 <span className="pg-book__pdf-t">The whole book, as a PDF</span>
-                <span className="pg-book__pdf-m">{BOOK.poems.length} poems in five parts, 2.6 MB</span>
+                <span className="pg-book__pdf-m">{BOOK_PDF_NOTE}</span>
               </a>
             </Scrape>
           </div>
           <Scrape as="p" className="pg-stars">
-            {bookByPart.map(({ part, poems }) => (
+            {byPart(book).map(({ part, poems }) => (
               <Fragment key={part}>
                 <a href={`#oc-part-${part}`}><b>{part}</b></a>
                 {poems.map((p) => <a key={p.slug} href={`#${bookAnchor(p)}`}>{p.title}</a>)}

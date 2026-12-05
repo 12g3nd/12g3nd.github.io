@@ -4,9 +4,10 @@ import PageTransition from '../components/PageTransition';
 import NotFound from './NotFound';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { poemBySlug } from '../data/poems';
-import { READINGS, type Poem } from './poetry/data';
+import { IN_BOOK, READINGS, type Poem } from './poetry/data';
+import { useBook } from './poetry/book';
 import { Frame, Neighbours, Scrape, Verse } from './poetry/parts';
-import { bookHref, bookPoemOf, hash, revised, seeded } from './poetry/lib';
+import { bookHref, hash, revised, seeded } from './poetry/lib';
 
 /**
  * One poem on its own route, so a single piece can be linked, shared and
@@ -75,8 +76,12 @@ function Reading({ src, secs, title }: { src: string; secs: number; title: strin
 }
 
 function Poem({ poem }: { poem: Poem }) {
-  const b = bookPoemOf(poem);
-  const earlier = b && revised(poem, b) ? b : undefined;
+  const book = useBook();
+  // Where the poem sits in the book is known without the book; whether the
+  // site's text was revised from it is decided from the book's own lines.
+  const b = IN_BOOK[poem.slug];
+  const inBook = b && book.poems.find((x) => x.slug === b.slug);
+  const earlier = inBook && revised(poem, inBook) ? inBook : undefined;
   const wide = poem.wide || poem.shape;
   const reading = READINGS[poem.slug];
   const date = new Date(poem.date + 'T12:00').toLocaleDateString('en-CA', { day: 'numeric', month: 'long', year: 'numeric' });

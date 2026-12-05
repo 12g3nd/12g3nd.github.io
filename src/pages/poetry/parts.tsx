@@ -4,8 +4,9 @@ import { poemNeighbours } from '../../data/poems';
 import { POEM_CONTENT } from '../../data/poemContent';
 import { FootnoteList, PoemScope } from '../../components/poetry/footnotes';
 import useMediaQuery from '../../hooks/useMediaQuery';
-import { AUTHOR, BOOK, POEMS, poemLines, type Poem } from './data';
-import { bookAnchor, bookByPart, to, type View, type WLink } from './lib';
+import { AUTHOR, POEMS, poemLines, type Poem } from './data';
+import { useBook } from './book';
+import { bookAnchor, byPart, to, type View, type WLink } from './lib';
 
 /* What every /poetry page shares: the faint book under it, the patches scraped
  * clear of it, the header, and the pieces more than one page sets (a work's
@@ -27,13 +28,14 @@ const PARTS: { seg?: string; label: string; view: View }[] = [
  * until they fill the ground.
  */
 function Ground({ inverse }: { inverse?: boolean }) {
+  const book = useBook();
   return (
     <div className="pg-ground" aria-hidden="true">
       {inverse
         ? Array.from({ length: 8 }, (_, k) => POEMS.map((p) => (
             <p key={k + p.slug}><b>{p.title}</b> {poemLines(p.slug).filter(Boolean).join(' / ')}</p>
           )))
-        : BOOK.poems.map((p) => <p key={p.slug}><b>{p.title}</b> {p.lines.filter(Boolean).join(' / ')}</p>)}
+        : book.poems.map((p) => <p key={p.slug}><b>{p.title}</b> {p.lines.filter(Boolean).join(' / ')}</p>)}
     </div>
   );
 }
@@ -46,7 +48,8 @@ export function Scrape({ children, className = '', style, as: Tag = 'div' }: {
 }
 
 /**
- * The page itself. Under reduced motion `is-still` stops every entrance, which
+ * The page itself. It suspends until the book is in (book.ts), because the
+ * ground is drawn from it. Under reduced motion `is-still` stops every entrance, which
  * is also what the screenshot harness photographs. `stage` colours a staged
  * poem's page (see base.css).
  */
@@ -131,12 +134,13 @@ export function Neighbours({ poem }: { poem: Poem }) {
  * line has an id, so a footnote can land on it.
  */
 export function BookText() {
+  const book = useBook();
   return (
     <div className="pg-text">
       <section className="pg-text__front">
-        <div className="pg-text__dedication">{BOOK.dedication.map((l, i) => <p key={i}>{l}</p>)}</div>
+        <div className="pg-text__dedication">{book.dedication.map((l, i) => <p key={i}>{l}</p>)}</div>
       </section>
-      {bookByPart.map(({ part, poems }) => (
+      {byPart(book).map(({ part, poems }) => (
         <section key={part} className="pg-text__part" id={`oc-part-${part}`} aria-label={`Part ${part}`}>
           <h2 className="pg-text__partno">{part}</h2>
           {poems.map((p) => (
@@ -153,9 +157,9 @@ export function BookText() {
       ))}
       <section className="pg-text__back">
         <h2 className="pg-text__backhead">Acknowledgements</h2>
-        {BOOK.acknowledgements.map((p, i) => <p key={i}>{p}</p>)}
+        {book.acknowledgements.map((p, i) => <p key={i}>{p}</p>)}
         <h2 className="pg-text__backhead">About the Author</h2>
-        {BOOK.about.map((p, i) => <p key={i}>{p}</p>)}
+        {book.about.map((p, i) => <p key={i}>{p}</p>)}
       </section>
     </div>
   );
