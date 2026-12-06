@@ -71,18 +71,26 @@ function maxScroll() {
  * Scroll to the element a `#hash` names, once it exists. The same wait as a
  * restore and for the same reason: a link to /#connect from another page lands
  * while the outgoing page is still on its way out, and the section does not
- * mount until it has gone. Already on the page, it glides there; arriving
- * from elsewhere, it jumps, so the new page is not seen scrolling itself.
+ * mount until it has gone. A link within the page already on screen glides
+ * there; anything else jumps, so the new page is not seen scrolling itself.
  * Returns a cancel for a navigation that supersedes it.
+ *
+ * `glide` is only ever true for a link within the current page. A direct load
+ * can find its target already mounted too (main.tsx holds the first render
+ * for a post's body or /poetry's book, so the page arrives whole), but its
+ * webfonts are usually still arriving: a glide aimed at where the target was
+ * then ended about 1,100px short of a poem deep in /poetry/obvious-culprits
+ * once Bodoni had loaded and reflowed the book above it. So a load jumps and
+ * holds the target, for as long as fonts are still loading as well.
  */
-function scrollToHash(id: string) {
+function scrollToHash(id: string, glide: boolean) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const here = document.getElementById(id);
-  if (here) {
+  if (here && glide) {
     here.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
     return () => {};
   }
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  if (!here) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   const deadline = performance.now() + RESTORE_BUDGET_MS * 2;
   let frame = 0;
   let done = false;
@@ -104,7 +112,8 @@ function scrollToHash(id: string) {
         el.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
       if (!landedAt) landedAt = now;
-      if (now - landedAt < settleFor) frame = requestAnimationFrame(step);
+      const fontsPending = document.fonts?.status === 'loading';
+      if (now - landedAt < settleFor || (fontsPending && now < deadline)) frame = requestAnimationFrame(step);
       return;
     }
     if (now < deadline) frame = requestAnimationFrame(step);
@@ -120,13 +129,14 @@ function scrollToHash(id: string) {
 }
 
 export default function ScrollRestoration() {
-  const { key, hash } = useLocation();
+  const { key, hash, pathname } = useLocation();
   const navigationType = useNavigationType();
 
   const positions = useRef<Positions>(null!);
   if (positions.current === null) positions.current = loadPositions();
 
   const currentKey = useRef(key);
+  const currentPath = useRef(pathname);
   const offset = useRef(0);
   const firstRender = useRef(true);
 
@@ -155,16 +165,31 @@ export default function ScrollRestoration() {
       currentKey.current = key;
       // A direct load of /#connect: the browser looked for the target before
       // React had rendered it, so do it now that it can be found.
-      return hashId ? scrollToHash(hashId) : undefined;
+      return hashId ? scrollToHash(hashId, false) : undefined;
     }
 
     positions.current[currentKey.current] = offset.current;
     currentKey.current = key;
     savePositions(positions.current);
+    const samePage = pathname === currentPath.current;
+    currentPath.current = pathname;
+
+    // A plain `<a href="#…">` is the browser's own fragment navigation, and
+    // the router hears it as a POP; so is back or forward between two places
+    // on one page. The browser has already scrolled for both, and the entry
+    // it made carries no router state, so its key is the shared 'default'.
+    // Restoring "this entry's offset" here used to snap the page back to
+    // wherever 'default' was last left: a title in the contents of
+    // /poetry/obvious-culprits went nowhere, and so could any other plain
+    // in-page link (a transmission's rail, the TSJ diagram, a footnote).
+    if (navigationType === 'POP' && samePage) {
+      offset.current = window.scrollY;
+      return;
+    }
 
     // A link to a section of a page goes to that section, not the top.
     if (hashId && navigationType !== 'POP') {
-      const cancel = scrollToHash(hashId);
+      const cancel = scrollToHash(hashId, true);
       return cancel;
     }
 
@@ -205,7 +230,7 @@ export default function ScrollRestoration() {
       window.removeEventListener('touchstart', abandon);
       window.removeEventListener('keydown', abandon);
     };
-  }, [key, hash, navigationType]);
+  }, [key, hash, pathname, navigationType]);
 
   return null;
 }
