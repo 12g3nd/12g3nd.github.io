@@ -6,6 +6,7 @@ import letterboxdPlugin from './scripts/letterboxdPlugin'
 import prerenderPlugin from './scripts/prerenderPlugin'
 import buildInfoPlugin from './scripts/buildInfoPlugin'
 import wordcountPlugin from './scripts/wordcountPlugin'
+import githubPlugin from './scripts/githubPlugin'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -26,6 +27,9 @@ export default defineConfig({
     // Bakes the Letterboxd ratings into `virtual:letterboxd` at build time —
     // the feed sends no CORS headers, so the browser cannot fetch it itself.
     letterboxdPlugin(),
+    // Bakes each project's last push into `virtual:github` for /projects, with
+    // a committed cache for when GitHub is unreachable.
+    githubPlugin(),
     // Writes a real HTML file per route (and per transmission) with its own
     // title, canonical URL, OG/Twitter tags and JSON-LD, so scrapers that never
     // run JS stop seeing the homepage's card on every page. Must come last:

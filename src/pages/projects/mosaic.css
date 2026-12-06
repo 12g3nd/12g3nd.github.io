@@ -1,0 +1,238 @@
+/* /projects: the work edge to edge on black, one hot red for numbers and the
+ * hand. Prefix pmo-. Like /blog, /media and /travel it reads none of the
+ * site's tokens, so the theme toggle does not reach inside it. The grid's
+ * rows are minmax(64px, auto) because the tiles' content is absolutely
+ * placed (they add no height of their own) and the opened panel, which sits
+ * in the grid, has to be allowed to grow to its text. */
+
+.pmo {
+  --bg: #0a0a0a;
+  --fg: #f4f1ea;
+  --mute: #9d9a93;
+  --hot: #ff4d2e;
+  --bone: #e9e6df;
+  --ink: #160400;
+  --tile: #18181a;
+  position: relative;
+  padding: clamp(1rem, 2.4vw, 2rem) clamp(0.75rem, 2vw, 1.5rem) 5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.45 'Schibsted Grotesk', system-ui, sans-serif;
+}
+.pmo h1, .pmo h2, .pmo h3 { margin: 0; text-transform: none; }
+.pmo img, .pmo video { display: block; }
+.pmo ::selection { background: var(--hot); color: var(--ink); }
+
+/* ── head ── */
+/* The word runs edge to edge at every width. 3.99 is "Projects" in Bagel Fat
+   One measured as a multiple of its font size (3.977) plus a hair, so the size
+   follows from the width with no script and no shift once the face loads.
+   Change the word or the face and measure again. The padding makes room for
+   the tail of the j; the clip is for the moment before the face arrives, when
+   the wider fallback would push the page sideways.
+   Then it is squashed to 0.7 of its height, on purpose: the distortion is the
+   look. A transform takes no space back from the layout, so the margin
+   returns the other 0.3 of the 0.98em box (0.78 line plus 0.2 padding). */
+.pmo-head { container-type: inline-size; padding: 0 0 1.4rem; overflow-x: clip; }
+.pmo-head h1 { font: 400 calc(100cqw / 3.99)/0.78 'Bagel Fat One', 'Schibsted Grotesk', sans-serif; letter-spacing: 0; white-space: nowrap; padding-bottom: 0.2em; transform: scaleY(0.7); transform-origin: 0 0; margin-bottom: -0.294em; }
+
+/* ── the filter, beside the first heading. The panel hangs from the heading
+   row rather than the button, so on a phone, where the button wraps under
+   the heading, it still opens across the width instead of off the left. ── */
+.pmo-sec__head { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap; }
+.pmo-filter { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.2rem 0.7rem; }
+.pmo-filter__toggle, .pmo-filter__on { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.3rem 0.1rem; font: 400 0.75rem/1 'IBM Plex Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); cursor: pointer; }
+.pmo-filter__toggle svg { width: 12px; height: 10px; }
+.pmo-filter__toggle:hover, .pmo-filter__toggle[aria-expanded="true"] { color: var(--fg); }
+.pmo-filter__on { padding: 0.3rem 0.55rem; border-radius: 999px; background: var(--hot); color: var(--ink); text-transform: none; letter-spacing: 0; }
+.pmo-filter__on svg { width: 9px; height: 9px; }
+.pmo-filter__toggle:focus-visible, .pmo-filter__on:focus-visible, .pmo-filter__group button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.pmo-filter__panel { position: absolute; top: 100%; right: 0; z-index: 8; display: grid; gap: 1rem; width: min(34rem, 100%); max-height: min(70vh, 30rem); overflow: auto; padding: 1rem 1.1rem 1.1rem; border: 1px solid #2c2c2f; border-radius: 4px; background: #121214; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6); }
+.pmo .pmo-filter__group h3 { margin: 0 0 0.5rem; font: 400 0.7rem/1 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.pmo-filter__group ul { display: flex; flex-wrap: wrap; gap: 0.15rem 0.9rem; margin: 0; padding: 0; list-style: none; }
+.pmo-filter__group button { all: unset; font-weight: 600; font-size: 0.88rem; line-height: 1.7; color: var(--fg); cursor: pointer; }
+.pmo-filter__group button:hover { color: var(--hot); }
+.pmo-filter__group button[aria-pressed="true"] { color: var(--hot); }
+.pmo-filter__group sup { margin-left: 0.2rem; font: 400 0.6rem/0 'IBM Plex Mono', monospace; color: var(--mute); }
+
+/* While a pick is on, a clear button rides the bottom of the screen. Sticky,
+   not fixed: the page sits inside PageTransition, and a transformed ancestor
+   would turn fixed into absolute. */
+.pmo-picked { position: sticky; bottom: 1rem; z-index: 7; display: flex; align-items: center; gap: 0.9rem; width: fit-content; margin: 2rem auto 0; padding: 0.4rem 0.4rem 0.4rem 1rem; border-radius: 999px; background: var(--fg); color: var(--ink); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55); font-size: 0.9rem; }
+.pmo-picked button { all: unset; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--ink); color: var(--fg); font-weight: 700; cursor: pointer; }
+.pmo-picked button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+
+/* ── sections ── */
+.pmo-sec { margin-top: 2.6rem; }
+.pmo-sec:first-of-type { margin-top: 0.4rem; }
+.pmo-sec h2 { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; padding: 0 0.2rem 0.7rem; font-weight: 900; font-size: clamp(1.6rem, 3.4vw, 2.6rem); letter-spacing: -0.035em; line-height: 1; }
+.pmo-sec__n { color: var(--hot); }
+.pmo-sec__of { font-weight: 500; font-size: 0.42em; letter-spacing: 0; color: var(--mute); }
+
+.pmo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(64px, auto); grid-auto-flow: dense; gap: 6px; }
+
+/* ── tiles ── */
+.pmo-tile { grid-column: span var(--pmo-c, 3); grid-row: span var(--pmo-r, 3); position: relative; min-width: 0; transition: opacity 250ms, filter 250ms; }
+.pmo-tile > button { all: unset; box-sizing: border-box; position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 3px; background: var(--tile); color: var(--fg); cursor: pointer; }
+.pmo-tile > button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.pmo-tile.is-dim { opacity: 0.32; filter: grayscale(1); }
+.pmo-tile.is-near > button { box-shadow: 0 0 0 2px #fff; }
+.pmo-tile.is-open > button { box-shadow: 0 0 0 3px var(--hot); }
+
+/* Spans by weight, as --pmo-c columns by --pmo-r rows. Every rule here has the
+   specificity of one class (the section is inside :where), so source order
+   alone decides and the phone block below can restate any of them.
+   The two lower sections are laid out by hand so each row closes at twelve:
+   pictures take half a row, README excerpts a third, words a quarter, with
+   the exceptions named. Moving a project between sections means checking its
+   rows still close. */
+:where(.pmo-sec--selected) .pmo-tile { --pmo-c: 4; --pmo-r: 4; }
+.pmo-tile--waive { --pmo-c: 7; --pmo-r: 6; }
+.pmo-tile--fi99 { --pmo-c: 5; --pmo-r: 6; }
+:where(.pmo-sec--index, .pmo-sec--earlier) .pmo-tile { --pmo-r: 4; }
+:where(.pmo-sec--index, .pmo-sec--earlier) .pmo-tile:where(:has(.pmo-face--drawn)) { --pmo-c: 6; }
+:where(.pmo-sec--index, .pmo-sec--earlier) .pmo-tile:where(:has(.pmo-face--shell)) { --pmo-c: 4; }
+/* Everything else: aubade 4, trace 3 (tall, two rows), lacquer 5 /
+   courtiq 4, fallow 5 / sartorial 4, ploton 8 / personal-atlas 6, oikist 6, at
+   half height. */
+.pmo-tile--trace { --pmo-c: 3; --pmo-r: 8; }
+.pmo-tile--lacquer, .pmo-tile--fallow { --pmo-c: 5; }
+.pmo-tile--courtiq, .pmo-tile--sartorial { --pmo-c: 4; }
+.pmo-tile--ploton { --pmo-c: 8; }
+/* Words only, a line or two each: half the height of a picture row. */
+.pmo-tile--personal-atlas, .pmo-tile--oikist { --pmo-c: 6; --pmo-r: 2; }
+/* Archived / Older: krine 9, snapchat 3 (tall) / linguascape 6, stillwell 3 /
+   ai-rule-miner, drift, clearwater 4 each / frame-loop 3, reddit 3, spring-break 6. */
+.pmo-tile--krine { --pmo-c: 9; }
+.pmo-tile--snapchat { --pmo-c: 3; --pmo-r: 8; }
+.pmo-tile--stillwell, .pmo-tile--frame-loop, .pmo-tile--reddit { --pmo-c: 3; }
+.pmo-tile--drift { --pmo-c: 4; }
+
+/* faces */
+.pmo-face { position: absolute; inset: 0; }
+.pmo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.pmo-face--colour .pmo-img { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+.pmo-tile:hover .pmo-face--colour .pmo-img, .pmo-tile > button:focus-visible .pmo-face--colour .pmo-img { transform: scale(1.025); }
+.pmo-img--colour { opacity: 0; transition: opacity 320ms; }
+.pmo-tile:hover .pmo-img--colour, .pmo-tile > button:focus-visible .pmo-img--colour, .pmo-tile.is-open .pmo-img--colour { opacity: 1; }
+.pmo-face--drawn.is-tall .pmo-img { object-fit: cover; object-position: center 25%; }
+/* A logo, not a screen: its middle is the point, not its top-left corner. */
+.pmo-tile--sartorial .pmo-img { object-position: center; }
+.pmo-face--drawn { background: #000; }
+
+.pmo-face--shell { background: var(--bone); color: var(--ink); padding: 0.85rem 0.9rem 3.2rem; overflow: hidden; }
+.pmo-face--shell code { display: block; white-space: pre; font: 400 0.78rem/1.5 'IBM Plex Mono', monospace; }
+.pmo-face--words { background: var(--hot); color: var(--ink); padding: 0.8rem 0.8rem 3rem; }
+.pmo-tile:has(.pmo-mark) .pmo-face--words { padding-top: 2.1rem; }
+.pmo-face--words span { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; font-weight: 500; font-size: 0.86rem; line-height: 1.3; }
+
+/* The number a project has earned, worn on its card like a tag; its source
+   is in the open panel. Top right, so it never meets the FI99 / Sartorial mark. */
+.pmo-stat { position: absolute; top: 0.5rem; right: 0.5rem; display: grid; justify-items: end; max-width: 62%; padding: 0.35rem 0.5rem 0.4rem; border-radius: 2px; background: var(--hot); color: var(--ink); text-align: right; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.pmo-stat b { font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 0.85; letter-spacing: -0.045em; }
+.pmo-stat small { margin-top: 0.2rem; font-weight: 700; font-size: 0.7rem; line-height: 1.15; }
+.pmo-tile--waive .pmo-stat b, .pmo-tile--fi99 .pmo-stat b { font-size: clamp(2rem, 3.6vw, 3.4rem); }
+.pmo-tile--waive .pmo-stat small, .pmo-tile--fi99 .pmo-stat small { font-size: 0.8rem; }
+
+.pmo-mark { position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.15rem 0.4rem; border-radius: 2px; background: var(--fg); color: var(--ink); font: 400 0.68rem/1.2 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+
+.pmo-cap { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 0.6rem; padding: 2rem 0.7rem 0.55rem; background: linear-gradient(transparent, rgba(0, 0, 0, 0.86)); }
+.pmo-cap b { min-width: 0; font-weight: 900; font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.05; }
+.pmo-cap i { font-style: normal; font-weight: 600; font-size: 0.76rem; color: #ffb6a6; text-align: right; white-space: nowrap; }
+.pmo-cap small { grid-column: 1 / -1; font-size: 0.74rem; color: #d8d4cc; }
+.pmo-sec--selected .pmo-cap b { font-size: 1.6rem; }
+.pmo-tile--waive .pmo-cap b, .pmo-tile--fi99 .pmo-cap b { font-size: clamp(2rem, 3.6vw, 3.4rem); letter-spacing: -0.045em; }
+.pmo-tile--waive .pmo-cap i, .pmo-tile--fi99 .pmo-cap i { font-size: 0.95rem; }
+.pmo-tile:has(.pmo-face--shell) .pmo-cap, .pmo-tile:has(.pmo-face--words) .pmo-cap { background: none; color: var(--ink); }
+.pmo-tile:has(.pmo-face--shell) .pmo-cap i, .pmo-tile:has(.pmo-face--words) .pmo-cap i { color: #5a1d0f; }
+.pmo-tile:has(.pmo-face--words) .pmo-cap { grid-template-columns: 1fr; }
+.pmo-tile:has(.pmo-face--words) .pmo-cap i { text-align: left; }
+
+/* ── open, across the grid under its row ── */
+.pmo-open { grid-column: 1 / -1; grid-row: auto; position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); margin: 0.4rem 0 0.6rem; padding: clamp(1rem, 2.4vw, 1.8rem); border-radius: 3px; background: #151517; box-shadow: inset 0 3px 0 var(--hot); animation: pmo-in 380ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes pmo-in { from { opacity: 0; transform: translateY(-8px); } }
+.pmo-open__media { display: grid; gap: 0.75rem; align-content: start; }
+.pmo-open__main { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top left; border-radius: 2px; background: #000; }
+.pmo-open__main.is-tall { aspect-ratio: auto; max-height: 520px; object-fit: contain; object-position: center top; }
+.pmo-open__extra { margin: 0; }
+.pmo-open__extra img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 2px; }
+.pmo-open__extra figcaption { margin-top: 0.35rem; font-size: 0.78rem; color: var(--mute); }
+/* Pictures that are not screens. Sartorial is a logo and an icon, both square,
+   so they sit side by side whole; the Trace sidecar is a strip of taskbar,
+   which a 2:1 crop would reduce to a smear. */
+.pmo-open--sartorial .pmo-open__media { grid-template-columns: 1fr 1fr; align-items: start; }
+.pmo-open--sartorial .pmo-open__main { aspect-ratio: 1; object-fit: cover; }
+.pmo-open--sartorial .pmo-open__extra img { aspect-ratio: 1; object-fit: contain; }
+.pmo-open--trace .pmo-open__extra img { aspect-ratio: auto; }
+.pmo-open__shell { margin: 0; }
+.pmo-open__shell pre { margin: 0; padding: 1.2rem 1.3rem; border-radius: 2px; background: var(--bone); color: var(--ink); font: 400 0.92rem/1.6 'IBM Plex Mono', monospace; white-space: pre-wrap; }
+.pmo-open__shell figcaption { margin-top: 0.35rem; font-size: 0.78rem; color: var(--mute); }
+.pmo-open__none { margin: 0; display: grid; place-items: center; aspect-ratio: 2 / 1; border: 1px dashed #3a3a3e; border-radius: 2px; color: var(--mute); }
+.pmo-close { all: unset; position: absolute; top: 0.7rem; right: 0.7rem; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--fg); cursor: pointer; }
+.pmo-close:hover { background: #26262a; }
+.pmo-close:focus-visible { outline: 3px solid var(--hot); }
+.pmo-close svg { width: 16px; height: 16px; }
+
+.pmo-detail { min-width: 0; padding-right: 2.2rem; }
+.pmo-detail__name { font-weight: 900; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 0.9; letter-spacing: -0.045em; }
+.pmo-detail__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.7rem; margin: 0.8rem 0 0; font-size: 0.84rem; color: var(--mute); }
+.pmo-status { padding: 0.1rem 0.5rem; border: 1px solid currentColor; border-radius: 99px; font-weight: 700; color: var(--fg); }
+.pmo-status--live { background: var(--hot); border-color: var(--hot); color: var(--ink); }
+.pmo-under { font-weight: 700; color: var(--fg); }
+.pmo-dates { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; }
+.pmo-detail__metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; margin: 1.2rem 0 0; }
+.pmo-detail__metric b { font-weight: 900; font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 0.85; letter-spacing: -0.05em; color: var(--hot); }
+.pmo-detail__metric span { font-weight: 700; font-size: 1.05rem; }
+.pmo-proof { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin: 0.6rem 0 0; font-size: 0.88rem; }
+.pmo .pmo-proof__label { font: 400 0.7rem 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.pmo-proof a { color: var(--fg); text-underline-offset: 3px; }
+.pmo-proof a:hover { color: var(--hot); }
+.pmo .pmo-proof__copy { margin-left: 0.45rem; font: 400 0.72rem 'IBM Plex Mono', monospace; color: var(--mute); }
+.pmo-proof small { flex-basis: 100%; font-size: 0.8rem; color: var(--mute); }
+.pmo-detail__metric small { flex-basis: 100%; margin-top: 0.3rem; font-size: 0.8rem; color: var(--mute); }
+.pmo-detail__summary { margin: 1.1rem 0 0; font-weight: 600; font-size: 1.12rem; line-height: 1.35; max-width: 52ch; }
+.pmo-detail__body { margin: 0.6rem 0 0; color: #cfcbc3; max-width: 60ch; }
+.pmo-with { margin: 0.8rem 0 0; font-size: 0.9rem; color: var(--fg); }
+.pmo-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.pmo-stack li { padding: 0.15rem 0.5rem; border: 1px solid #3a3a3e; border-radius: 2px; font: 400 0.74rem/1.4 'IBM Plex Mono', monospace; color: #d8d4cc; }
+.pmo-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin: 1.2rem 0 0; }
+.pmo-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--fg); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.pmo-link--main { padding: 0.55rem 0.9rem; border-radius: 2px; background: var(--hot); color: var(--ink); text-decoration: none; }
+.pmo-link:hover { text-decoration-thickness: 2px; }
+.pmo-link--main:hover { background: #ff6a50; }
+.pmo-link:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.pmo-arrow { width: 0.7em; height: 0.7em; }
+.pmo-links--none { color: var(--mute); font-size: 0.88rem; }
+.pmo-artefact { margin: 1.1rem 0 0; }
+.pmo-artefact pre { margin: 0; padding: 0.8rem 0.9rem; border-radius: 2px; background: var(--bone); color: var(--ink); font: 400 0.8rem/1.55 'IBM Plex Mono', monospace; white-space: pre-wrap; }
+.pmo-artefact figcaption { margin-top: 0.3rem; font-size: 0.76rem; color: var(--mute); }
+.pmo-rel { margin: 1.3rem 0 0; padding: 0.9rem 0 0; border-top: 1px solid #2c2c30; list-style: none; display: grid; gap: 0.35rem; }
+.pmo-rel li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; font-size: 0.88rem; color: var(--mute); }
+.pmo-rel button { all: unset; cursor: pointer; font-weight: 800; color: var(--fg); text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 0.25em; }
+.pmo-rel button:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+/* ── the relation lines ── */
+.pmo-lines { position: absolute; left: 0; top: 0; z-index: 5; overflow: visible; pointer-events: none; }
+.pmo-lines path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 7 6; filter: drop-shadow(0 0 2px #000); }
+.pmo-lines text { fill: #fff; font: 800 0.8rem 'Schibsted Grotesk', sans-serif; paint-order: stroke; stroke: #0a0a0a; stroke-width: 6px; stroke-linejoin: round; }
+
+/* ── phone ── */
+@media (max-width: 719px) {
+  .pmo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(52px, auto); gap: 5px; }
+  .pmo-tile { --pmo-c: 2; --pmo-r: 3; }
+  :where(.pmo-sec--selected) .pmo-tile, .pmo-tile--waive, .pmo-tile--fi99 { --pmo-c: 4; --pmo-r: 4; }
+  .pmo-tile--write, .pmo-tile--verdant { --pmo-c: 2; --pmo-r: 3; }
+  .pmo-tile--ai-rule-miner, .pmo-tile--krine, .pmo-tile--spring-break { --pmo-c: 4; }
+  .pmo-tile--snapchat, .pmo-tile--trace { --pmo-c: 2; --pmo-r: 6; }
+  .pmo-stat b { font-size: 1.35rem; }
+  .pmo-open { grid-template-columns: 1fr; }
+  .pmo-detail { padding-right: 0; }
+  .pmo-face--shell code { font-size: 0.66rem; }
+  .pmo-lines text { font-size: 0.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmo-open { animation: none; }
+  .pmo-face--colour .pmo-img, .pmo-tile, .pmo-img--colour { transition: none; }
+  .pmo-tile:hover .pmo-face--colour .pmo-img { transform: none; }
+}

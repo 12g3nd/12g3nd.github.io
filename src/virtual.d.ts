@@ -32,3 +32,8 @@ declare module 'virtual:wordcounts' {
   /** Words in each transmission's body, by slug. See scripts/wordcountPlugin.ts. */
   export const wordcounts: Record<string, number>;
 }
+
+declare module 'virtual:github' {
+  /** 'owner/name' -> 'YYYY-MM' of the last push. See scripts/githubPlugin.ts. */
+  export const pushed: Record<string, string>;
+}

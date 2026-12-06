@@ -5,9 +5,12 @@
 // came from where, so the captures are scripted and the mapping lives here.
 //
 // Only projects with a public URL are listed. ai-rule-miner is a CLI, lacquer is
-// a desktop app and frame-loop is a browser extension — there is no page to
-// photograph, and a mocked-up screenshot would be a worse lie than the
-// placeholder treatment Projects.css already draws for them.
+// a desktop app and frame-loop is a browser extension: there is no page to
+// photograph, and a mocked-up screenshot would be a worse lie than what the page
+// shows for them instead (an excerpt of the project's own README).
+//
+// After a capture, run make-traces.mjs: the page draws most of these as line
+// drawings traced from the capture, and a stale trace of a fresh shot shows.
 //
 // reducedMotion: 'reduce' is doing real work here, same as in capture-pdf.mjs:
 // fi99.ca hides its hero behind an `html.motion` class until GSAP boots and
@@ -40,6 +43,11 @@ const TARGETS = [
   { name: 'write', url: 'https://write.fi99.ca', viewport: { width: 1280, height: 420 } },
   { name: 'verdant', url: 'https://fi99.ca/research/verdant/' },
   { name: 'courtiq', url: 'https://fantasy-agent-kappa.vercel.app' },
+  { name: 'waive', url: 'https://waivelegal.vercel.app/' },
+  { name: 'toronto', url: 'https://toronto.jarabana.com' },
+  { name: 'toronto-book', url: 'https://toronto.jarabana.com/book' },
+  // The read-only archive Krine was retired into, not its old logo.
+  { name: 'krine', url: 'https://krine.ca/' },
 ];
 
 async function main() {
@@ -65,7 +73,7 @@ async function main() {
 
   for (const { name, url, viewport } of targets) {
     const out = path.join(OUT_DIR, `${name}.jpg`);
-    process.stdout.write(`capturing ${name.padEnd(8)} ${url} ... `);
+    process.stdout.write(`capturing ${name.padEnd(12)} ${url} ... `);
     try {
       await page.setViewportSize(viewport ?? VIEWPORT);
       await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });

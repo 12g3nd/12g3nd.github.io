@@ -40,9 +40,10 @@ src/
   data/               posts.ts, postBodies.ts, poems.ts + poemContent.tsx,
                       routeMeta.ts, buttons.ts; each has more than one consumer
   hooks/ utils/ types/
-scripts/              vite plugins (feed, letterboxd, prerender, build-info,
-                      wordcounts) and local tooling (capture-*, make-buttons.mjs,
-                      make-posters.mjs, make-spines.mjs,
+scripts/              vite plugins (feed, letterboxd, github, prerender,
+                      build-info, wordcounts) and local tooling (capture-*,
+                      make-buttons.mjs, make-posters.mjs, make-spines.mjs,
+                      make-traces.mjs,
                       visual.mjs, fetch-fonts.mjs, optimize-images.mjs) — see
                       the header of each
 worker/               Cloudflare Worker: guestbook entries and the visit count
@@ -258,10 +259,38 @@ page and not a bot check; add one the same way. Bodoni Moda is the variable
 face with an optical-size axis for this page; /travel pins that axis off in
 `hub.css`, so a new Bodoni selector there needs adding to that rule.
 
+**/projects is a grid of the work, and ignores the theme too.**
+`src/pages/projects/Mosaic.tsx` is the page and `data.ts` the projects, grouped
+by weight: five featured, everything else newest started first, and the
+archived or older work, which stays open on purpose. The status words are plain facts
+(Live, Building, Paused, Code only, Private, Internal, Retired); awards and
+virality are numbers in `metric`, never statuses. Every picture is real: the
+shots come from `capture-previews.mjs`, the two moving ones from
+`capture-loops.mjs`, and the line drawings the index shows until you look are
+traced from those same shots by `make-traces.mjs` (ffmpeg's edge detector, not
+an SVG filter, because the drawing fades into the photograph under the
+pointer). A new drawn shot needs an entry in that script's `SHOTS`, or its
+tile has a photograph and no drawing. A project with no screen shows an
+excerpt of its own README, never a mock-up. The lines between tiles are only
+the pairs in `RELATIONS`. `data.ts` must stay free of React:
+`scripts/githubPlugin.ts` imports it to find each `repo` and bakes its last
+push into `virtual:github`, which the page prefers to the hand-written
+`touched`. The loops play only on screen and are a plain image under reduced
+motion, which is what the screenshot harness photographs. The filter beside
+Featured lists every stack item and collaborator, tallied from each project's
+`stack` and `with`, so it follows the data; picking one lights its projects. A project's `metric`
+is worn on its card as a tag. Where something outside the site can back it,
+`proof` holds that source and a Wayback copy saved and then opened, as on
+/poetry, shown in the open panel; a number with no public page says so in
+`aside` instead of linking one that does not show it. The lower two sections are laid out by hand in `mosaic.css` so each row
+closes; moving a project between sections means checking that it still does.
+
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is
 unreachable, so a third party being down does not silently empty `/media`. Do
-not "clean it up".
+not "clean it up". `scripts/github.cache.json` is the same bargain for the last
+push dates on /projects; dev servers read only the cache, so restarting one
+does not spend GitHub's hourly allowance.
 
 **`.impeccable/config.json` is committed on purpose too.** It records *why* a
 design-lint rule is suppressed. Deleting it loses the reasoning, not just the

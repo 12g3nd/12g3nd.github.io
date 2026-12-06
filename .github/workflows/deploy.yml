@@ -44,8 +44,12 @@ jobs:
       # remembered to run it locally. Same one-command check, now enforced.
       - name: Lint
         run: npm run lint
+      # The token only raises GitHub's API allowance for the last-push dates on
+      # /projects (scripts/githubPlugin.ts); every repo it reads is public.
       - name: Build
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:

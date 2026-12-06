@@ -81,6 +81,12 @@ const GOOGLE_CSS =
   '&family=Special+Elite' +
   '&family=Jacquard+24' +
   '&family=Courier+Prime' +
+  // /projects, the mosaic: the fat, round face of the title, stretched across
+  // the page, and one grotesque for everything else, variable, from the
+  // body's 400 to the 900 of the names and the numbers. Its code and dates
+  // reuse /travel's IBM Plex Mono at the one weight already hosted.
+  '&family=Bagel+Fat+One' +
+  '&family=Schibsted+Grotesk:wght@400..900' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or
