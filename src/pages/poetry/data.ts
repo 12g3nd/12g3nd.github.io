@@ -89,8 +89,13 @@ export const IN_PRINT: Work[] = [
     url: 'https://www.themilkingcat.com/post/the-absolutely-deranged-death-note-of-a-delirious-banker',
   },
   {
-    title: 'The Ghost of Enola Echoes Loud', kind: 'flash fiction', venue: 'Corvus Review', where: 'Issue 21, Winter 2023, p. 66',
-    date: '2023-12', url: 'https://corev.ink/', urlLabel: 'journal',
+    title: 'The Ghost of Enola Echoes Loud', kind: 'flash fiction', venue: 'Corvus Review', where: 'Issue 21, Fall/Winter 2023, pp. 66–67',
+    // The issue itself, which corev.ink no longer links, opened at the piece.
+    // Wayback's copy of this PDF (20241211033400) stops at exactly 1 MiB and
+    // will not open, so instead of an archive link the site keeps the two
+    // pages that are the piece, cut from the issue on 2026-12-07.
+    date: '2023-12', url: 'https://img1.wsimg.com/blobby/go/611fabd3-8220-45e3-bf9d-d2a394260000/downloads/Corvus%20Winter%2023.pdf#page=66', urlLabel: 'issue',
+    also: { label: 'saved copy', url: '/poetry/the-ghost-of-enola-echoes-loud.pdf' },
   },
   {
     title: 't-shirts & teapots', kind: 'poem', venue: 'The WEIGHT Journal', date: '2023-11',
