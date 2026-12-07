@@ -15,7 +15,25 @@
 .tx-chart__dot.is-hover rect { fill: var(--tx-paper); stroke: var(--tx-signal); stroke-width: 1.5; }
 .tx-chart__dot text { fill: var(--tx-paper); font: 700 9px var(--tx-pixel); }
 
-.tx-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+/* The rocket stands behind the table, as tall as it, and lifts on its own
+   plume (Rocket.tsx). Its type is sized from its box, so it always fits the
+   table however many rows the log has: 0.612 is Space Mono's advance. */
+.tx-log__table { position: relative; }
+.tx-rocket {
+  /* In the clear band between the longest title and the word counts, and a
+     little past the table's foot, where the smoke settles. */
+  position: absolute; top: 0; bottom: -2.5rem; left: 70%; transform: translateX(-50%);
+  aspect-ratio: calc(var(--cols) * 0.612) / var(--rows);
+  container-type: size;
+  pointer-events: none; user-select: none;
+}
+.tx-rocket pre {
+  position: absolute; inset: 0; margin: 0; overflow: hidden;
+  font: 400 calc(100cqh / var(--rows))/1 var(--tx-mono); letter-spacing: 0; white-space: pre;
+}
+.tx-rocket__ink { color: rgba(27, 23, 18, 0.2); }
+.tx-rocket__fire { color: rgba(255, 90, 31, 0.55); }
+.tx-table { position: relative; width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .tx-table th { text-align: left; font: 400 0.66rem/1 var(--tx-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--tx-dim); padding: 0 0.75rem 0.6rem 0; border-bottom: 1px solid var(--tx-ink); }
 .tx-table td { padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--tx-rule); vertical-align: baseline; }
 .tx-table td:nth-child(2) { white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.06em; }
@@ -30,6 +48,8 @@
   .tx-log { padding: 2rem 1rem 2.5rem; }
   .tx-log__body { grid-template-columns: 1fr; gap: 1.5rem; }
   .tx-chart { position: static; max-width: 13rem; }
+  .tx-rocket { left: auto; right: -0.5rem; transform: none; }
+  .tx-rocket__ink { color: rgba(27, 23, 18, 0.14); }
   /* on a phone the table keeps number, date and title; the rest is on each post */
   .tx-table th:nth-child(4), .tx-table td:nth-child(4), .tx-table th:nth-child(5), .tx-table td:nth-child(5) { display: none; }
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { rng, silence, stamp, transmissions } from './data';
+import Rocket from './Rocket';
 
 /* The way out, small: a disc of deep space with every transmission plotted on
  * one path from home (the blue pixel), oldest nearest, newest furthest. */
@@ -63,6 +64,8 @@ export default function StationLog({ sel }: { sel: string }) {
       <h2 id="tx-log-h" className="tx-log__head">Station log</h2>
       <div className="tx-log__body">
         <Chart sel={sel} hover={hover} />
+        <div className="tx-log__table">
+        <Rocket num={transmissions[0].num} />
         <table className="tx-table">
           <thead>
             <tr>
@@ -86,6 +89,7 @@ export default function StationLog({ sel }: { sel: string }) {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </section>
   );
