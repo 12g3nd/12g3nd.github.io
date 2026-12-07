@@ -12,11 +12,24 @@ import { useEffect, useRef } from 'react';
  *
  * The glide is a plain CSS transition on the scene. A view transition was
  * tried and measured: capturing the 3D case cost up to 200ms per glide on a
- * slowed CPU, where the transition dropped no frames. */
+ * slowed CPU, where the transition dropped no frames.
+ *
+ * Even so, a glide re-draws all ~160 planes of the case at a new scale, and
+ * where Firefox renders without the GPU that measured 250-530ms stalls on
+ * every glide, and 50-200ms at the start of one even with it. So each glide
+ * in is timed, and a machine that stutters through one gets the case held
+ * still for the rest of the visit: the zoom is a nicety, a shelf that lurches
+ * under the pointer is a bug. */
 
 const DWELL = 260;
 const LEAVE = 420;
 const MAX = 1.55;
+/* A glide that holds up a frame this long, or three frames past JANK, is a
+   glide this machine cannot draw. Module scope: it lasts the visit, across
+   leaving /media and coming back, and resets on a reload. */
+const STALL = 120;
+const JANK = 50;
+let tooSlow = false;
 
 type Rect = { x: number; y: number; w: number; h: number };
 type View = { s: number; ox: number; oy: number; dx: number; dy: number };
@@ -40,7 +53,7 @@ export function useShelfZoom(on: boolean) {
     };
     const reset = () => { clearTimeout(st.timer); st.at = -1; st.pending = -1; apply(REST); };
     const still = window.matchMedia('(pointer: coarse), (prefers-reduced-motion: reduce)').matches;
-    if (!on || still) { reset(); return; }
+    if (!on || still || tooSlow) { reset(); return; }
 
     /* Resting rectangles, relative to the scene's own box. */
     const measure = () => {
@@ -61,11 +74,35 @@ export function useShelfZoom(on: boolean) {
     };
     measure();
 
+    let watch = 0;
+    const timeGlide = () => {
+      cancelAnimationFrame(watch);
+      let last = performance.now(), slow = 0;
+      const end = last + 700;
+      const tick = (t: number) => {
+        const gap = t - last;
+        last = t;
+        if (gap > JANK) slow++;
+        if (gap > STALL || slow >= 3) {
+          tooSlow = true;
+          stop();
+          return;
+        }
+        if (t < end) watch = requestAnimationFrame(tick);
+      };
+      watch = requestAnimationFrame(tick);
+    };
+
     const zoomTo = (i: number) => {
       st.at = i;
       if (i < 0) return apply(REST);
       const b = st.rects[i];
-      const s = Math.min(MAX, (window.innerWidth * 0.92) / b.w, (window.innerHeight * 0.8) / b.h);
+      /* The sticky nav covers the top of the window, so the shelf is centred
+         in what is left below it; centred on the window, the top shelf slid
+         up under the nav. */
+      const top = Math.max(0, document.querySelector('.brutalist-nav')?.getBoundingClientRect().bottom ?? 0);
+      const room = window.innerHeight - top;
+      const s = Math.min(MAX, (window.innerWidth * 0.92) / b.w, (room * 0.8) / b.h);
       if (s <= 1.02) return apply(REST);
       const ox = b.x + b.w / 2, oy = b.y + b.h / 2;
       const box = r.getBoundingClientRect();
@@ -73,8 +110,9 @@ export function useShelfZoom(on: boolean) {
       /* Toward the middle of the window, but never further than the bay grew. */
       const clamp = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v));
       const dx = clamp(window.innerWidth / 2 - (sceneLeft + ox), ((s - 1) * b.w) / 2);
-      const dy = clamp(window.innerHeight / 2 - (sceneTop + oy), ((s - 1) * b.h) / 2);
+      const dy = clamp(top + room / 2 - (sceneTop + oy), ((s - 1) * b.h) / 2);
       apply({ s, ox, oy, dx, dy });
+      timeGlide();
     };
 
     const bayAt = (e: PointerEvent) => {
@@ -98,15 +136,18 @@ export function useShelfZoom(on: boolean) {
     const leave = () => { clearTimeout(st.timer); st.pending = -1; st.timer = window.setTimeout(() => zoomTo(-1), LEAVE); };
     const resize = () => { reset(); measure(); };
 
+    function stop() {
+      cancelAnimationFrame(watch);
+      r!.removeEventListener('pointermove', move);
+      r!.removeEventListener('pointerleave', leave);
+      window.removeEventListener('resize', resize);
+      reset();
+    }
+
     r.addEventListener('pointermove', move);
     r.addEventListener('pointerleave', leave);
     window.addEventListener('resize', resize);
-    return () => {
-      r.removeEventListener('pointermove', move);
-      r.removeEventListener('pointerleave', leave);
-      window.removeEventListener('resize', resize);
-      reset();
-    };
+    return stop;
   }, [on]);
   return { room, scene };
 }
