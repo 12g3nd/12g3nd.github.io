@@ -14,10 +14,10 @@ import { getTheme, toggleTheme, type Theme } from '../utils/theme';
  * The letter goes to CONNECT on the home page (`/#connect`); ScrollRestoration
  * waits for that section to mount and scrolls to it.
  *
- * Rendered twice, like the terminal: in the nav bar on desktop and at the end
- * of the terminal row on phones. Navigation.css decides which one shows.
+ * It stays at the end of the bar at every width. On phones it used to move to
+ * the end of the terminal row, which put it under the stripes, not beside them.
  */
-export default function NavUtils({ placement }: { placement: 'bar' | 'row' }) {
+export default function NavUtils() {
   const [theme, setTheme] = useState<Theme>(() => getTheme());
 
   useEffect(() => {
@@ -29,9 +29,7 @@ export default function NavUtils({ placement }: { placement: 'bar' | 'row' }) {
   const lightsOn = theme === 'light';
 
   return (
-    // Clicks are stopped here so the phone row's own handler (which opens the
-    // command line) does not fire when someone flips the switch.
-    <div className={`nav-utils nav-utils--${placement}`} onClick={(e) => e.stopPropagation()}>
+    <div className="nav-utils nav-utils--bar">
       <button
         type="button"
         className={`nav-util nav-util--switch${lightsOn ? ' is-on' : ''}`}

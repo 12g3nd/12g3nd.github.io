@@ -1,10 +1,11 @@
 .brutalist-nav {
   --nav-pad-y: 1rem;
+  --nav-pad-x: 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid rgba(var(--accent-rgb), 0.2);
-  padding: var(--nav-pad-y) 2rem;
+  padding: var(--nav-pad-y) var(--nav-pad-x);
   background-color: var(--bg-base);
   position: sticky;
   top: 0;
@@ -141,16 +142,10 @@
      whatever height the bar ends up, never less than --stripe-h. */
   align-self: stretch;
   margin-block: calc(var(--nav-pad-y) * -1);
-  /* The skew pushes each stripe's top edge right of its box; keep the last
-     one off the nav's edge. (On desktop the utility panel follows instead,
-     set the stripes' own gap away — see .nav-utils--bar.) */
-  padding-right: calc(var(--stripe-h) * 0.18);
-}
-
-@media (min-width: 951px) {
-  .nav-links {
-    padding-right: 0;
-  }
+  /* Above the utility panel, which tucks under BLOG's leaning edge: where the
+     two boxes overlap, the stripe that is drawn there is the one clicked. */
+  position: relative;
+  z-index: 1;
 }
 
 .nav-links a {
@@ -167,6 +162,12 @@
   letter-spacing: 0.04em;
   line-height: 1;
   transition: color 0.2s ease;
+  /* The link's own box is upright, but the stripe drawn for it leans: its top
+     right corner sits over the next link's box and its bottom left over the
+     last one's. Clicking the top of POETRY used to open MEDIA, and the right
+     half of BLOG belonged to the light switch. So the box takes no pointer and
+     the leaning ::before (which is the link, as far as hit-testing goes) does. */
+  pointer-events: none;
 }
 
 .nav-links a::before {
@@ -174,6 +175,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  pointer-events: auto;
   transform: skewX(calc(var(--lean) * -1));
   background-color: var(--bg-surface);
   /* Each page's line colour, as a wash across the whole stripe and a solid
@@ -241,7 +243,14 @@
   /* The stripes' own gap from BLOG, measured at mid-height like theirs. */
   margin-left: calc(0.25rem - var(--overhang));
   /* Reach the bar's right edge, like the stripes reach its top and bottom. */
-  margin-right: -2rem;
+  margin-right: calc(var(--nav-pad-x) * -1);
+  /* The padding the lean overhangs into lies under BLOG; only the two
+     buttons take the pointer. */
+  pointer-events: none;
+}
+
+.nav-utils--bar .nav-util {
+  pointer-events: auto;
 }
 
 /* The panel itself: a box skewed exactly as a stripe is (same --lean, same
@@ -292,10 +301,6 @@
   transform: translateX(-2px);
 }
 
-.nav-utils--row {
-  display: none;
-}
-
 .nav-util {
   display: grid;
   place-items: center;
@@ -315,10 +320,6 @@
 
 .nav-util:hover {
   color: var(--accent-primary);
-}
-
-.nav-utils--row .nav-util:hover {
-  background: rgba(var(--accent-rgb), 0.08);
 }
 
 .nav-util__icon {
@@ -374,24 +375,36 @@
   }
 }
 
-/* Phones: the bar has no spare width, so the pair moves to the end of the
-   terminal row, side by side. */
+/* Phones keep the panel at the end of the bar, to the right of the stripes,
+   as on desktop. It used to drop to the end of the terminal row below, which
+   read as the two buttons having fallen under the stripes. It narrows with the
+   stripes so the row still fits beside the wordmark at 320px. */
 @media (max-width: 950px) {
   .nav-utils--bar {
-    display: none;
+    width: calc(2.6rem + var(--overhang));
   }
 
-  .nav-utils--row {
-    display: flex;
-    gap: 4px;
-    margin-left: 0.5rem;
-    flex: 0 0 auto;
+  .nav-utils--bar .nav-util {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-utils--bar {
+    --overhang: 1rem;
+    width: calc(2.2rem + var(--overhang));
   }
 
-  .nav-utils--row .nav-util {
-    min-width: 36px;
-    min-height: 36px;
-    border: 1px solid rgba(var(--accent-rgb), 0.3);
+  .nav-utils--bar .nav-util--switch .nav-util__icon {
+    width: 21px;
+    height: 23px;
+    transform: translateX(2px);
+  }
+
+  .nav-utils--bar .nav-util--mail .nav-util__icon {
+    width: 22px;
+    height: 22px;
   }
 }
 
@@ -671,7 +684,7 @@
 @media (max-width: 768px) {
   .brutalist-nav {
     --nav-pad-y: 0.75rem;
-    padding: var(--nav-pad-y) 1rem;
+    --nav-pad-x: 1rem;
   }
 
   .nav-brand {
@@ -699,9 +712,7 @@
 
 @media (max-width: 480px) {
   .brutalist-nav {
-    flex-wrap: wrap;
     gap: 0.5rem;
-    padding: var(--nav-pad-y) 1rem;
   }
 
   .nav-brand__logo {

@@ -163,7 +163,7 @@ export default function Navigation() {
           ))}
         </div>
 
-        <NavUtils placement="bar" />
+        <NavUtils />
       </nav>
 
       <div
@@ -176,7 +176,6 @@ export default function Navigation() {
             {t.nudge ? 'tap & type `help`' : 'tap to type'}
           </span>
         )}
-        <NavUtils placement="row" />
       </div>
     </>
   );
