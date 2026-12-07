@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { preloadPostBody } from '../data/postBodies';
 import { preloadBook } from '../pages/poetry/book';
+import { preloadRouteAssets } from '../data/routeAssets';
 
 type Connection = { saveData?: boolean };
 
@@ -15,7 +16,9 @@ type Connection = { saveData?: boolean };
  * link and the new page mounting is usually longer than the fetch.
  *
  * The same for /poetry, whose pages wait on the book they are drawn over
- * (src/pages/poetry/book.ts).
+ * (src/pages/poetry/book.ts), and for the faces each world is set in
+ * and the pictures on its first screen (src/data/routeAssets.ts), which
+ * otherwise arrive after the page has drawn.
  *
  * One listener on the document rather than one per link: post links live in the
  * archive, the sitemap, the home page and the prev/next rail of a post, and
@@ -32,6 +35,7 @@ export default function usePostPrefetch() {
       if (!(link instanceof HTMLAnchorElement) || link.origin !== window.location.origin) return;
       preloadPostBody(link.pathname).catch(() => {});
       void preloadBook(link.pathname);
+      preloadRouteAssets(link.pathname);
     };
 
     document.addEventListener('pointerover', onIntent, { passive: true });
