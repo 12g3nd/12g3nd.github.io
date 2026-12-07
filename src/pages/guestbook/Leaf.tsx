@@ -10,7 +10,7 @@ export default function Leaf({
   narrow,
   folio,
   sign,
-  heading = 'Autographs',
+  heading = 'Stay Cool',
   long,
 }: {
   rows: GuestbookEntry[];

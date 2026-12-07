@@ -31,7 +31,7 @@ export default function Autograph({ e, dates, narrow }: { e: GuestbookEntry; dat
   // signature spilling into the row below.
   const drop = r() * (narrow ? 1.2 : 2.6);
   const side = pick(['start', 'center', 'end'] as const, e.id * 7 + 1);
-  const { box, w, h } = useFit(230, 170);
+  const { box, w, h } = useFit(230, 110);
   return (
     <article className="yb-auto" style={{ marginTop: `${drop.toFixed(2)}rem`, justifySelf: side }}>
       <div className="yb-sig" ref={box} style={{ transform: `translateX(${dx.toFixed(0)}px) rotate(${rot.toFixed(1)}deg)` }}>

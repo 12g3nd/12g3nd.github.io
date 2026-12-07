@@ -22,7 +22,7 @@
 .yb ::selection { background: rgba(255, 214, 10, 0.55); }
 .yb :focus-visible { outline: 2px solid #ffd60a; outline-offset: 3px; }
 /* The site sets headings in capitals. The book keeps them for its own print
-   (the title, "Autographs"), which is how the script was approved, and sets
+   (the title, the page headings), which is how the script was approved, and sets
    names and everything else as written. */
 .yb h1, .yb h2, .yb h3 { text-transform: none; letter-spacing: normal; }
 .yb .yb-title,
@@ -133,7 +133,10 @@
   flex: 1;
   align-content: space-evenly;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, …), not 1fr: a signature is measured from its cell, and a 1fr
+     column grows to fit the canvas's first width before the measuring starts,
+     which on a phone pushed the right-hand column off the page. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem 0.75rem;
   align-items: center;
   justify-items: center;
@@ -450,10 +453,11 @@
 .yb-leaf--strip .yb-scrawl { grid-template-columns: 1fr; }
 .yb-leaf--strip .yb-auto { grid-column: auto !important; }
 
+/* One page at a time below 860px, but still two signatures to a row: in a
+   single column a phone showed one name per screen, with paper either side
+   of it, and the first page ran to five screens. */
 @media (max-width: 860px) {
   .yb-leaf { min-height: 0; }
-  .yb-scrawl { grid-template-columns: 1fr; }
-  .yb-leaf--strip .yb-scrawl { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .yb-corner,
@@ -466,6 +470,15 @@
   .yb-eg { top: 0.1rem; bottom: auto; white-space: normal; font-size: 0.95rem; line-height: 1.3; }
   .yb-tabs { margin-right: 0; }
   .yb-tabs__btn { width: 6.6rem; font-size: 0.85rem; }
+  .yb-leaf { padding-inline: 0.75rem; }
+  .yb-scrawl { gap: 0.9rem 0.4rem; }
+  .yb-auto { padding: 0.25rem 0; }
+  .yb-name { font-size: 0.85rem; }
+  .yb-words { font-size: 0.74rem; }
+  /* Clear and Sign hang under the card rather than over its bottom edge,
+     where on a phone they covered the signature line and the cross. */
+  .yb-board { margin-bottom: 3rem; }
+  .yb-clear-row { top: calc(100% + 0.6rem); bottom: auto; right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .yb-book .yb-leaf,
