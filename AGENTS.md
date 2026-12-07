@@ -44,7 +44,7 @@ src/
 scripts/              vite plugins (feed, letterboxd, github, prerender,
                       build-info, wordcounts) and local tooling (capture-*,
                       make-buttons.mjs, make-posters.mjs, make-spines.mjs,
-                      make-traces.mjs,
+                      make-traces.mjs, woff2-drop-table.mjs,
                       visual.mjs, fetch-fonts.mjs, optimize-images.mjs) — see
                       the header of each
 worker/               Cloudflare Worker: guestbook entries and the visit count
@@ -129,6 +129,14 @@ a build nor CI depends on Google being reachable. If you change which families
 or weights the design uses, update the `FACES` list in `scripts/visual.mjs` too
 — that is what the screenshot harness blocks on, and a face missing there is a
 silent race rather than an error.
+
+The faces each world's first screen is set in are listed once, in
+`src/data/routeAssets.ts`, and read twice: `usePostPrefetch` loads them when a
+link to the world is pointed at, and `prerenderPlugin` writes a font preload
+for each into that world's own HTML. A face a page never sets is a wasted
+request, so check a change against the faces the page has actually loaded.
+Doto arrives from Google with a STAT table Firefox rejects; `fetch-fonts.mjs`
+drops it after download (`woff2-drop-table.mjs`).
 
 **The 88x31 buttons in `public/buttons/` are generated and committed.**
 `scripts/make-buttons.mjs` draws them: the badge strip is rendered in headless

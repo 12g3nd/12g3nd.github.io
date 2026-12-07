@@ -29,6 +29,7 @@ import path from 'node:path';
 import { SITE, staticRoutes } from '../src/data/routeMeta';
 import { posts, transmissionOf } from '../src/data/posts';
 import { pageOf, poems } from '../src/data/poems';
+import { FONTS, PICTURES } from '../src/data/routeAssets';
 
 type Route = {
   /** Route path, no trailing slash except the root. */
@@ -44,7 +45,56 @@ type Route = {
   jsonLd?: Record<string, unknown>;
   /** Built JS files this route needs beyond the app entry, as `/assets/...` URLs. */
   preload?: string[];
+  /** Its own first screen: webfonts and pictures, as site-relative URLs. */
+  assets?: { fonts: string[]; images: string[] };
 };
+
+/**
+ * The latin woff2 behind each of a world's faces (src/data/routeAssets.ts),
+ * read from the @font-face rules fetch-fonts.mjs wrote into the shell.
+ *
+ * In-app, usePostPrefetch asks for these when a link is pointed at. A direct
+ * visit has no link: the faces were requested only once the app had run and
+ * something on screen used them, so the page drew its first frames in a
+ * fallback. A preload in the HTML starts them with the app instead. Only on
+ * the world's own page, not under it: the pages below /travel or /blog set
+ * their own faces, and a preloaded font nobody uses is a wasted request and a
+ * console warning. Loud when a face matches no rule, since that means
+ * routeAssets.ts and index.html have drifted.
+ */
+function assetsFor(shell: string, routePath: string): Route['assets'] {
+  const hit = FONTS.find(([prefix]) => prefix === routePath);
+  if (!hit) return undefined;
+
+  const rules = [...shell.matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, body]) => {
+    const get = (prop: string) => body.match(new RegExp(`${prop}:\\s*([^;]+);`))?.[1].trim() ?? '';
+    const [lo, hi = lo] = get('font-weight').split(/\s+/).map(Number);
+    return {
+      family: get('font-family').replace(/['"]/g, ''),
+      style: get('font-style') || 'normal',
+      lo,
+      hi,
+      src: get('src').match(/url\('([^']+)'\)/)?.[1] ?? '',
+    };
+  });
+
+  const fonts = hit[1].map((face) => {
+    const m = face.match(/^(?:(italic)\s+)?(\d+)\s+\S+\s+'([^']+)'$/);
+    if (!m) throw new Error(`[prerender] cannot read the face "${face}" in routeAssets.ts`);
+    const [, italic, weight, family] = m;
+    const rule = rules.find((r) => r.family === family && r.style === (italic ? 'italic' : 'normal') &&
+      r.lo <= +weight && +weight <= r.hi && r.src.endsWith('-latin.woff2'));
+    if (!rule) throw new Error(`[prerender] no latin @font-face in index.html for "${face}" (${routePath})`);
+    return rule.src;
+  });
+
+  return {
+    // The shell already preloads its own two faces; a second link would only
+    // repeat them.
+    fonts: [...new Set(fonts)].filter((src) => !shell.includes(`rel="preload" href="${src}"`)),
+    images: PICTURES[routePath]?.() ?? [],
+  };
+}
 
 const DEFAULT_CARD = '/og-card.png';
 const DEFAULT_CARD_ALT =
@@ -178,6 +228,23 @@ function renderHead(html: string, route: Route): string {
     );
   }
 
+  if (route.assets && (route.assets.fonts.length || route.assets.images.length)) {
+    // Beside the shell's own font preloads, so all of a page's faces are
+    // asked for before the parser leaves the head.
+    const links = [
+      ...route.assets.fonts.map(
+        (href) => `<link rel="preload" href="${attr(href)}" as="font" type="font/woff2" crossorigin />`
+      ),
+      ...route.assets.images.map((href) => `<link rel="preload" href="${attr(href)}" as="image" />`),
+    ].join('\n    ');
+    out = sub(
+      out,
+      /(<!-- BEGIN generated fonts[^>]*-->)/,
+      `$1\n    ${links}`,
+      'generated fonts marker'
+    );
+  }
+
   if (route.jsonLd) {
     // `</script>` inside JSON would close this block early; nothing in a post
     // abstract should contain it, but escaping costs one replace.
@@ -260,6 +327,7 @@ export default function prerenderPlugin(): Plugin {
           imageAlt: own === DEFAULT_CARD ? DEFAULT_CARD_ALT : r.cardAlt!,
           ogType: 'website' as const,
           preload: isPoetry(r.path) ? bookChunk : undefined,
+          assets: assetsFor(shell, r.path),
         };
       }));
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { preloadPostBody } from '../data/postBodies';
 import { preloadBook } from '../pages/poetry/book';
-import { preloadRouteAssets } from '../data/routeAssets';
+import { preloadRouteAssets } from '../utils/preloadRouteAssets';
 
 type Connection = { saveData?: boolean };
 
