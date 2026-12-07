@@ -22,6 +22,13 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { dropTables } from './woff2-drop-table.mjs';
+
+// Tables Google ships broken, removed after download. Doto's STAT names an ID
+// its subsetter took out of the name table, so Firefox logged two errors per
+// file on every /travel page and discarded the table anyway. See the header of
+// woff2-drop-table.mjs.
+const DROP = { Doto: ['STAT'] };
 
 // The exact request the old <link> in index.html made. Keep this in sync with
 // the FACES list in scripts/visual.mjs — that list is what the screenshot
@@ -188,7 +195,7 @@ async function main() {
     const body = await fetch(face.url, { headers: { 'User-Agent': UA } });
     if (!body.ok) throw new Error(`${name} failed (${body.status})`);
 
-    const buf = Buffer.from(await body.arrayBuffer());
+    const buf = dropTables(Buffer.from(await body.arrayBuffer()), DROP[face.family] ?? []);
     await writeFile(path.join(OUT_DIR, name), buf);
     bytes += buf.length;
     console.log(`  ${name.padEnd(40)} ${(buf.length / 1024).toFixed(1)} KB`);
