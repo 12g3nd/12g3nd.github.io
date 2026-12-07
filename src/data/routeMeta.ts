@@ -20,6 +20,12 @@ export type RouteMeta = {
   path: string;
   title: string;
   description: string;
+  /**
+   * Alt text for the route's own social card, public/og/pages/<path>.png,
+   * made by scripts/capture-page-cards.mjs. Only the prerender reads it. A
+   * route without one, or whose PNG is missing, gets the site-wide card.
+   */
+  cardAlt?: string;
 };
 
 export const routeMeta = {
@@ -40,6 +46,7 @@ export const routeMeta = {
     title: 'Business ✦ Srihith Jarabana',
     description:
       'The business and finance side of Srihith Jarabana (research experience, competition track record, and investment write-ups).',
+    cardAlt: 'business.xlsx, a spreadsheet open on its Overview sheet: Srihith Jarabana, three write-ups, and a picture of the Deere Cyclebook.',
   },
   media: {
     path: '/media',

@@ -32,6 +32,7 @@ src/
   pages/              one component per route; its CSS beside it, or in a
                       same-named folder when one file got too big to search
     home/ projects/ guestbook/ blog/ media/    one file per part of the page
+    business/         the workbook: its facts, its sheets as data, the page
     poetry/           the collection's world, its words and facts, the book,
                       and the pages under /poetry (prose, in-print, the book)
     travel/           the hub's parts, and one page per section (/travel/tsj …)
@@ -50,9 +51,10 @@ worker/               Cloudflare Worker: guestbook entries and the visit count
 nowplaying/           Cloudflare Worker: what Spotify is playing, for /media's
                       cassette; owns no data, deployed by hand (DEPLOY.md)
 public/               static assets; og/ cards are generated and committed
+                      (og/pages/ holds a page's own card, a photograph of it)
 ```
 
-Eight pages keep their CSS in a folder rather than one file. Some of them for the
+Nine pages keep their CSS in a folder rather than one file. Some of them for the
 same reason: the single file had grown past the point where you could search
 it. `blog/`, `media/`, `travel/` and `poetry/` started that way, because each page is a world of its
 own, with its own components, art and tokens. `transmission/` holds the post page, which is
@@ -284,6 +286,52 @@ is worn on its card as a tag. Where something outside the site can back it,
 /poetry, shown in the open panel; a number with no public page says so in
 `aside` instead of linking one that does not show it. The lower two sections are laid out by hand in `mosaic.css` so each row
 closes; moving a project between sections means checking that it still does.
+
+**/business is business.xlsx, a read-only workbook, and ignores the theme too.**
+`src/pages/business/` holds the facts (`data.ts`), the six sheets as plain data
+(`sheets.ts`: cells, comments, pictures, one chart), the two model sheets
+(`models/`) and the page that draws them (`Workbook.tsx`). A cell's `f` is what the formula bar shows, and it is
+the claim's source, not decoration: `=Roles!A5` has to be the cell that really
+says it, so adding or moving a row means checking every reference that lands
+on it. Cell classes are bare in the data and prefixed `c-` when drawn, so a
+`.b` or `.num` from another page can never reach a cell. The grid and the
+pictures are placed by rem arithmetic scaled by `--k` (0.8 on a phone); the
+cursor and the comments are measured from the cells instead, because a row of
+wrapped text may grow past its height. Tabs are the `#hash`, written with
+`replaceState`, and no element has a sheet's name as its id, so
+ScrollRestoration has nothing to scroll to. Selecting follows Excel and lives in
+`selection.ts`: a selection is a list of ranges (drag, Shift-click to extend,
+Ctrl-click to add, the headers for whole rows and columns), the active cell is
+always the last range's start, a range grows rather than cut a merged cell,
+Ctrl+Arrow jumps to the edge of the data, and Ctrl+C copies the ranges as
+tab-separated text. A link in a cell still opens on a plain click; with Shift
+or Ctrl held the click selects instead. The cursor walks from A1 to the
+work on load; under reduced motion it starts there, without a timer, which is
+what the harness photographs with its clock paused.
+
+The two model sheets, Deere and Genius, are frozen at the day each piece was
+published, on purpose, and they are not calculators: nothing on them fetches,
+nothing is re-run, and nothing can be changed. Deere shows the report where
+its four controls open (Base, 0%, 0 bps, 28x), worked through the report's own
+arithmetic from its CSVs at the commit named in `models/deere.ts`; Genius shows
+one of the 48 settings the study saved, read from `models/genius-study.json`, a
+cut of the study's output at the commit named in `models/genius.ts`. The
+settings stay parameters in code only so every figure is worked out rather
+than typed in. They were briefly dropdowns; the author chose to lock them, so
+do not put the controls back, and do not wire in a live price. If either piece
+is ever corrected, recut the data from the new commit and change the stamp in
+row 2. Ctrl+P prints the same
+facts set as a one-page résumé, not the grid. The page is the source of truth:
+`public/resume.pdf` is the author's own file, and where it disagrees with
+`data.ts` it is the PDF that is behind, so it is never edited here. Opinions
+and anything said about a piece go in only in the author's own published
+words; a piece without them carries an empty comment (`slot`), marked as
+empty, rather than words written for them. Every logo is the org's own, from
+its own site, shown at its own proportions; `art/SOURCES.md` records where
+each came from, and an org with no authentic mark keeps its name in type. The
+two screens are captures of the author's own sites. Its social card is the
+page itself, photographed by `scripts/capture-page-cards.mjs` into
+`public/og/pages/`; a route opts in with `cardAlt` in `routeMeta.ts`.
 
 **`scripts/letterboxd.cache.json` is committed on purpose.** `letterboxdPlugin`
 fetches the ratings at build time and falls back to this file when the feed is

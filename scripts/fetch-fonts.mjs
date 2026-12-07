@@ -87,6 +87,11 @@ const GOOGLE_CSS =
   // reuse /travel's IBM Plex Mono at the one weight already hosted.
   '&family=Bagel+Fat+One' +
   '&family=Schibsted+Grotesk:wght@400..900' +
+  // /business, the workbook: one grotesque, variable in weight and width, from
+  // the cells' 400 to the 800 of the name, widened to 115% for it. Its
+  // formula bar reuses IBM Plex Mono, and its "fx" and the printed résumé
+  // reuse Source Serif 4, both already hosted.
+  '&family=Archivo:wdth,wght@100..125,400..800' +
   '&display=swap';
 
 // Google serves woff2 only to a UA it believes supports it. Ask as Chrome, or

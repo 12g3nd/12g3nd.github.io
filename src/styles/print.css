@@ -32,6 +32,12 @@
     color: #000 !important;
   }
 
+  /* On paper 100vh is a whole sheet, so the screen's min-height made any
+     page that filled one sheet spill a blank second (/business's résumé did). */
+  .container {
+    min-height: 0;
+  }
+
   /* ── Chrome that has no meaning on paper ──────────────────
      Navigation, the terminal, the palette, the footer's webring and counter,
      and every decorative overlay. The boot sequence is listed because a print

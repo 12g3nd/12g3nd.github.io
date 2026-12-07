@@ -248,14 +248,19 @@ export default function prerenderPlugin(): Plugin {
         }
       };
 
-      const routes: Route[] = staticRoutes.map((r) => ({
-        path: r.path,
-        title: r.title,
-        description: r.description,
-        image: DEFAULT_CARD,
-        imageAlt: DEFAULT_CARD_ALT,
-        ogType: 'website',
-        preload: isPoetry(r.path) ? bookChunk : undefined,
+      // A page's own card is a photograph of the page (capture-page-cards.mjs),
+      // kept apart in og/pages/ so a page can never share a name with a post.
+      const routes: Route[] = await Promise.all(staticRoutes.map(async (r) => {
+        const own = r.cardAlt ? await cardFor(`pages/${r.path.slice(1)}`) : DEFAULT_CARD;
+        return {
+          path: r.path,
+          title: r.title,
+          description: r.description,
+          image: own,
+          imageAlt: own === DEFAULT_CARD ? DEFAULT_CARD_ALT : r.cardAlt!,
+          ogType: 'website' as const,
+          preload: isPoetry(r.path) ? bookChunk : undefined,
+        };
       }));
 
       // Poems. `CreativeWork` rather than `BlogPosting`: this is a poem in a

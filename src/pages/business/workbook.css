@@ -1,0 +1,205 @@
+/* /business: business.xlsx, one read-only workbook. Prefix wb-, and every
+ * cell class c- (sheets.ts names them bare; Workbook.tsx adds the prefix), so
+ * a short name like .b or .num can never meet a rule from another page. Like
+ * /projects and /media it reads none of the site's tokens, so the theme toggle
+ * does not reach inside it.
+ *
+ * --k scales every rem the grid is built from (1 on desktop, 0.8 on a phone),
+ * and the pictures are placed with the same arithmetic. The cursor and the
+ * comments are not: Workbook.tsx places them from the cells themselves,
+ * because a row of wrapped text may grow past its height. */
+
+.wb {
+  --k: 1;
+  --g: #0e5a39; --g2: #0a4029; --gl: #dcebe1; --sel: #ff2f74; --line: #dcdfd8; --head: #eef0ea;
+  --ink: #15171a; --dim: #61665d; --link: #1446c2; --paper: #fbfbf7;
+  display: flex; flex-direction: column; height: calc(100vh - 94px); min-height: 600px;
+  background: var(--paper); color: var(--ink); font-family: 'Archivo', system-ui, sans-serif; font-size: 0.92rem;
+}
+.wb ::selection { background: #ffd84a; color: var(--ink); }
+.wb :focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+
+/* ── chrome ── */
+.wb-bar { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1rem; background: var(--g); color: #eef6ef; }
+.wb-bar b { font-weight: 700; font-size: 0.95rem; }
+.wb-contact { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-left: auto; }
+.wb-contact a { padding: 0.3rem 0.65rem; border-radius: 3px; color: inherit; text-decoration: none; font-size: 0.88rem; transition: background 160ms; }
+.wb-contact a:hover { background: rgba(255, 255, 255, 0.14); }
+.wb-contact .rz { background: #f3faf3; color: var(--g); font-weight: 700; }
+.wb-contact .rz:hover { background: #fff; }
+.wb-fx { display: grid; grid-template-columns: 6.5rem 2.4rem minmax(0, 1fr); align-items: stretch; border-bottom: 1px solid var(--line); background: #fff; }
+.wb-fx .nm { display: flex; align-items: center; padding: 0 0.7rem; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.wb-fx i { display: grid; place-items: center; color: #868b82; font: italic 400 0.95rem/1 'Source Serif 4', Georgia, serif; }
+.wb-fx code { padding: 0.5rem 0.7rem; border-left: 1px solid var(--line); font: 400 0.88rem/1.25 'IBM Plex Mono', ui-monospace, monospace; color: var(--g); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── the sheet ── */
+.wb-scroll { position: relative; flex: 1; overflow: auto; outline: none; scrollbar-color: #b9beb4 var(--head); }
+.wb-scroll:focus-visible { box-shadow: inset 0 0 0 2px var(--sel); outline: none; }
+.wb-grid { position: relative; display: grid; width: max-content; padding-bottom: 2rem; user-select: none; -webkit-user-select: none; }
+.wb-corner, .wb-ch, .wb-rh { position: sticky; z-index: 4; display: grid; place-items: center; background: var(--head); color: var(--dim); font-size: 0.72rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); user-select: none; }
+.wb-corner { grid-row: 1; grid-column: 1; top: 0; left: 0; z-index: 5; }
+.wb-ch { grid-row: 1; top: 0; }
+.wb-rh { grid-column: 1; left: 0; font-variant-numeric: tabular-nums; }
+.wb-ch, .wb-rh, .wb-corner { cursor: pointer; }
+.wb-ch:hover, .wb-rh:hover { background: #e3e6df; }
+/* the select-all triangle in the corner, as in Excel */
+.wb-corner::after { content: ''; position: absolute; right: 3px; bottom: 3px; border-style: solid; border-width: 0 0 8px 8px; border-color: transparent transparent #b9beb4 transparent; }
+.wb-corner:hover::after { border-bottom-color: var(--g); }
+.wb-ch.on, .wb-rh.on { background: var(--gl); color: var(--g); font-weight: 700; box-shadow: inset 0 -2px 0 var(--g); }
+.wb-rh.on { box-shadow: inset -2px 0 0 var(--g); }
+
+.wb-cell { position: relative; display: flex; align-items: center; gap: 0.55rem; min-width: 0; padding: 0 0.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; cursor: cell; }
+.wb-cell a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
+.wb-cell a:hover { color: var(--sel); }
+.wb-cell.is-link { cursor: pointer; }
+.wb-cell.c-b { font-weight: 700; }
+.wb-cell.c-b a { font-weight: 700; }
+.wb-cell.c-num { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.wb-cell.c-dim { color: var(--dim); }
+.wb-cell.c-name { overflow: visible; font: 800 calc(var(--k) * 3.6rem)/1 'Archivo', sans-serif; font-stretch: 115%; letter-spacing: -0.035em; color: var(--g); }
+.wb-cell.c-h1 { overflow: visible; font: 800 calc(var(--k) * 2.1rem)/1 'Archivo', sans-serif; font-stretch: 112%; letter-spacing: -0.03em; color: var(--g); }
+.wb-cell.c-hd { background: var(--g); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.02em; border-color: var(--g2); }
+.wb-cell.c-tot { border-top: 3px double var(--ink); font-weight: 800; }
+.wb-cell.c-cta { background: var(--sel); border-color: #d81f5d; }
+.wb-cell.c-cta a { color: #fff; font-weight: 800; text-decoration: none; }
+.wb-cell.c-jump { color: var(--g); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 90, 57, 0.4); }
+.wb-cell.c-jump:hover { background: var(--gl); }
+.wb-cell.c-ref { color: var(--dim); font: 400 0.8rem/1 'IBM Plex Mono', monospace; }
+.wb-cell.c-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+.wb-cell.c-title a { font-weight: 800; }
+.wb-cell.c-wrap { align-items: flex-start; padding-top: 0.45rem; padding-bottom: 0.45rem; white-space: normal; line-height: 1.45; }
+.wb-txt { display: block; }
+.wb-cell.c-go a { padding: 0.12rem 0.5rem; background: var(--g); color: #fff; text-decoration: none; font-weight: 700; }
+.wb-cell.c-go a:hover { background: var(--sel); color: #fff; }
+.wb-cell.c-org { background: var(--gl); font-weight: 800; font-size: 1rem; }
+.wb-cell.c-org.c-dim, .wb-cell.c-org.c-num { font-weight: 500; font-size: 0.88rem; }
+.wb-cell.c-ind { padding-left: 1.4rem; }
+.wb-cell.c-chip { justify-content: flex-start; }
+.wb-cell.c-chip::before { content: ''; display: none; }
+.wb-cell.c-chip--current, .wb-cell.c-chip--founder { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.wb-cell.c-chip--current { color: var(--g); background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(14, 90, 57, 0.08) 6px 12px); }
+.wb-cell.c-chip--founder { color: #b0154c; background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 47, 116, 0.1) 6px 12px); }
+.wb-logo { flex: none; height: 1.45rem; width: auto; max-width: 8rem; object-fit: contain; }
+.wb-logo.dark { padding: 0.2rem 0.35rem; background: var(--g); border-radius: 2px; box-sizing: content-box; height: 1.1rem; }
+
+/* the red corner of a commented cell */
+.wb-cell.has-note::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent #d6282b transparent transparent; }
+.wb-cell.has-note.is-slot::after { border-color: transparent #b4b8b0 transparent transparent; }
+
+/* The model sheets. */
+.wb-cell.c-big { font-size: 1.25rem; font-weight: 800; color: var(--g); }
+.wb-cell.c-err { color: #c0161b; font-weight: 700; }
+.wb-cell.c-tag { justify-content: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.wb-cell.c-tag--actual { color: var(--ink); }
+.wb-cell.c-tag--guidance { color: var(--g); background: var(--gl); }
+.wb-cell.c-tag--model { color: #b0154c; background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 47, 116, 0.1) 6px 12px); }
+/* A data bar: Excel's gradient fill, drawn from the cell's left edge under
+   its number, so the column reads as a chart without leaving the grid. */
+.wb-cell.has-bar { background: linear-gradient(90deg, rgba(14, 90, 57, 0.22), rgba(14, 90, 57, 0.06)) no-repeat 0 22% / var(--bar) 56%; }
+.wb-spark { width: 100%; height: calc(var(--k) * 1.6rem); padding: 0 0.4rem; overflow: visible; }
+.wb-spark polyline { fill: none; stroke: var(--g); stroke-width: 2; stroke-linejoin: round; }
+.wb-spark polyline.end { stroke: var(--sel); stroke-width: 7; stroke-linecap: round; }
+
+/* the cursor: one box that glides from cell to cell */
+.wb-sel { position: absolute; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 2.5px var(--sel), 0 0 0 1px rgba(255, 47, 116, 0.18); background: rgba(255, 47, 116, 0.05); transition: left 320ms cubic-bezier(0.16, 1, 0.3, 1), top 320ms cubic-bezier(0.16, 1, 0.3, 1), width 320ms cubic-bezier(0.16, 1, 0.3, 1), height 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.wb-sel::after { content: ''; position: absolute; right: -4px; bottom: -4px; width: 7px; height: 7px; background: var(--sel); box-shadow: 0 0 0 1.5px #fff; }
+/* A range follows the pointer as it is dragged, so it does not glide; only a
+   single cell does. Several ranges at once lose the heavy edge and the fill
+   handle, as Excel's do, and the active cell gets a ring of its own. */
+.wb-grid.is-spread .wb-sel { background: rgba(255, 47, 116, 0.1); transition: none; }
+.wb-grid.is-multi .wb-sel { box-shadow: inset 0 0 0 1px rgba(255, 47, 116, 0.55); }
+.wb-grid.is-multi .wb-sel::after { display: none; }
+.wb-act { position: absolute; z-index: 3; pointer-events: none; box-shadow: inset 0 0 0 1.5px var(--sel), inset 0 0 0 3px #fff; }
+
+/* Ctrl+C: marching ants round what was copied, until Esc or the next move. */
+.wb-ants {
+  position: absolute; z-index: 4; pointer-events: none;
+  background-image: linear-gradient(90deg, var(--g) 50%, transparent 0), linear-gradient(90deg, var(--g) 50%, transparent 0), linear-gradient(0deg, var(--g) 50%, transparent 0), linear-gradient(0deg, var(--g) 50%, transparent 0);
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: 10px 2px, 10px 2px, 2px 10px, 2px 10px;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  animation: wb-ants 0.6s linear infinite;
+}
+@keyframes wb-ants { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
+
+.wb-note { position: absolute; z-index: 6; display: grid; gap: 0.25rem; width: 17rem; padding: 0.6rem 0.75rem; background: #fff7c2; color: #2b2a1f; font-size: 0.86rem; line-height: 1.45; white-space: normal; box-shadow: 0 1px 0 #d9cf8a, 0 14px 26px -14px rgba(40, 35, 0, 0.5); pointer-events: none; }
+.wb-note b { font-size: 0.75rem; letter-spacing: 0.02em; }
+.wb-note.slot { background: #fff; border: 1.5px dashed #b4b8b0; color: var(--dim); box-shadow: none; }
+
+/* inserted objects */
+.wb-pic { position: absolute; z-index: 2; margin: 0; padding: 0.4rem 0.4rem 0.35rem; background: #fff; box-shadow: 0 0 0 1px #a3aa9f, 0 16px 30px -18px rgba(0, 0, 0, 0.5); transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 380ms; }
+.wb-pic:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--g), 0 22px 36px -18px rgba(0, 0, 0, 0.55); }
+.wb-pic img { display: block; width: 100%; }
+.wb-pic a { display: block; color: inherit; text-decoration: none; }
+.wb-pic figcaption { padding: 0.35rem 0.1rem 0; font-size: 0.72rem; color: var(--dim); }
+.wb-textbox { display: grid; gap: 0.6rem; align-content: center; aspect-ratio: 16 / 10; padding: 1.4rem 1.6rem; background: var(--g); color: #f1f7f0; }
+.wb-textbox b { font: 800 2rem/1.02 'Archivo', sans-serif; font-stretch: 110%; letter-spacing: -0.025em; }
+.wb-textbox span { font-size: 0.9rem; opacity: 0.85; }
+.wb-pic--chart svg { display: block; width: 100%; height: auto; padding: 0.4rem 0.3rem 0; }
+.wb-pic--chart rect { fill: var(--g); }
+.wb-pic--chart rect.hot { fill: var(--sel); }
+.wb-pic--chart .gl { stroke: var(--line); stroke-width: 1; }
+.wb-pic--chart text { text-anchor: middle; font: 600 11px 'Archivo', sans-serif; fill: var(--dim); }
+.wb-pic--chart text.v { fill: var(--ink); font-weight: 800; }
+.wb-pics-phone { display: none; }
+
+/* ── tabs and status ── */
+.wb-tabs { display: flex; align-items: stretch; gap: 1px; padding: 0 0.6rem; background: var(--head); border-top: 1px solid var(--line); overflow-x: auto; }
+.wb-tabs button { flex: none; padding: 0.5rem 0.95rem; border: 0; background: transparent; color: var(--dim); font: 500 0.86rem/1 'Archivo', sans-serif; cursor: pointer; }
+.wb-tabs button:hover { background: #e3e6df; color: var(--ink); }
+.wb-tabs button.on { background: #fff; color: var(--g); font-weight: 700; box-shadow: inset 0 -3px 0 var(--g); }
+.wb-status { margin-left: auto; align-self: center; padding: 0 0.6rem; color: var(--dim); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: pre; }
+.wb-print { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-sel, .wb-pic { transition: none; }
+  .wb-ants { animation: none; }
+}
+
+/* ── narrower than the pictures' column: they stack under the sheet ──
+   The pictures sit in column F, which starts about 950px in. On anything
+   narrower than this they would be scrolled out of sight, and the Deere screen
+   is the proof the first screen is for. */
+@media (max-width: 1099px) {
+  .wb { height: auto; }
+  .wb-scroll { flex: none; height: min(68vh, 44rem); }
+  .wb-grid .wb-pic { display: none; }
+  .wb-pics-phone { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); align-items: start; gap: 1rem; padding: 1rem 0.8rem 1.2rem; background: var(--head); border-top: 1px solid var(--line); }
+  .wb-pics-phone:empty { display: none; }
+  .wb-pics-phone .wb-pic { position: static; transform: none; }
+  .wb-tabs { position: sticky; bottom: 0; z-index: 6; }
+}
+
+/* ── phone: the same sheet, smaller ── */
+@media (max-width: 700px) {
+  .wb { --k: 0.8; min-height: calc(100vh - 140px); font-size: 0.8rem; }
+  .wb-fx { grid-template-columns: 4.6rem 1.8rem minmax(0, 1fr); }
+  .wb-fx code { font-size: 0.78rem; }
+  .wb-scroll { height: 62vh; }
+  .wb-grid .wb-note { display: none; }
+  .wb-cell.c-name { white-space: normal; line-height: 0.95; }
+  .wb-cell.c-title { font-size: 0.95rem; }
+  .wb-pics-phone { grid-template-columns: minmax(0, 1fr); }
+  .wb-textbox b { font-size: 1.5rem; }
+  .wb-status { display: none; }
+  /* A note row spans three columns that together run wider than a phone, so
+     its text is held to the screen instead of to the cell. */
+  .wb-cell.c-wrap .wb-txt { max-width: calc(100vw - 3.4rem); }
+}
+
+/* ── print: the workbook becomes the résumé ──
+   Ctrl+P on a grid would print one sheet, cut off at the paper's edge. What
+   anyone printing this page wants is the résumé, so that is what the page
+   prints: the same facts, set from data.ts, on one sheet. print.css hides the
+   site's own chrome. */
+@media print {
+  .wb { display: block; height: auto; min-height: 0; background: #fff; }
+  .wb > :not(.wb-print) { display: none !important; }
+  .wb-print { display: block; color: #000; font: 10pt/1.35 'Source Serif 4', Georgia, serif; }
+  .wb-print h1 { margin: 0; font: 700 22pt/1 'Archivo', sans-serif; }
+  .wb-print header p { margin: 0.3em 0 0.8em; font-size: 9pt; }
+  .wb-print h2 { margin: 0.9em 0 0.3em; padding-bottom: 0.15em; border-bottom: 1px solid #000; font: 700 9.5pt/1 'Archivo', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+  .wb-print p { margin: 0 0 0.35em; }
+  .wb-print .ln { display: flex; justify-content: space-between; gap: 1em; margin-bottom: 0.1em; }
+  .wb-print .ln span { flex: none; }
+}

@@ -285,6 +285,8 @@ const FACES = [
   '400 16px Danfo',
   '400 16px "Special Elite"',
   '400 16px "Jacquard 24"',
+  '400 16px Archivo',
+  '800 16px Archivo',
   '400 16px "Courier Prime"',
   '400 16px "Bagel Fat One"',
   '400 16px "Schibsted Grotesk"',
