@@ -457,6 +457,24 @@ async function shutdown(browser) {
   ]);
 }
 
+/**
+ * Take the full-page shot, once more if the first attempt times out.
+ *
+ * The longest pages at 820 (/blog, with its dial and waterfall canvases) took
+ * longer than Playwright's default 30s to stitch on a loaded machine, and one
+ * timeout threw away a run three minutes in. The page has already settled by
+ * now, so a second attempt photographs the same thing; it only buys time.
+ */
+async function shoot(page, file) {
+  try {
+    await page.screenshot({ fullPage: true, path: file, timeout: 60000 });
+  } catch (err) {
+    if (err?.name !== 'TimeoutError') throw err;
+    process.stdout.write(` (retrying ${path.basename(file)})`);
+    await page.screenshot({ fullPage: true, path: file, timeout: 90000 });
+  }
+}
+
 async function capture(outDir, fixture, logo) {
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
@@ -544,10 +562,7 @@ async function capture(outDir, fixture, logo) {
         await ensureImages(page);
         await settle(page);
         const shotName = `${name}--${theme}--${width}`;
-        await page.screenshot({
-          fullPage: true,
-          path: path.join(outDir, `${shotName}.png`),
-        });
+        await shoot(page, path.join(outDir, `${shotName}.png`));
 
         // Recorded alongside the image so a drift can be read as "this element
         // changed height" instead of being reverse-engineered from pixels. A
@@ -704,7 +719,13 @@ async function main() {
   process.exitCode = 1;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// Exit explicitly, pass or fail. shutdown() gives up on a browser that will not
+// close, but the pipe to it still holds Node's event loop open, so a run that
+// had printed its result and written every file sat there until it was killed.
+main().then(
+  () => process.exit(process.exitCode ?? 0),
+  (err) => {
+    console.error(err);
+    process.exit(1);
+  },
+);
