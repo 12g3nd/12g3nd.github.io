@@ -91,10 +91,13 @@ export const IN_PRINT: Work[] = [
   {
     title: 'The Ghost of Enola Echoes Loud', kind: 'flash fiction', venue: 'Corvus Review', where: 'Issue 21, Fall/Winter 2023, pp. 66–67',
     // The issue itself, which corev.ink no longer links, opened at the piece.
-    // Wayback's copy of this PDF (20241211033400) stops at exactly 1 MiB and
-    // will not open, so instead of an archive link the site keeps the two
-    // pages that are the piece, cut from the issue on 2026-12-07.
+    // Most of Wayback's copies of this PDF (20241211033400 among them) stop at
+    // exactly 1 MiB and will not open. 20241114222445, under an older ?ver,
+    // is the whole file, byte for byte the size of the live one, and was
+    // opened to page 66 on 2026-12-07; id_ serves it bare, so the viewer
+    // honours #page. The site also keeps the two pages that are the piece.
     date: '2023-12', url: 'https://img1.wsimg.com/blobby/go/611fabd3-8220-45e3-bf9d-d2a394260000/downloads/Corvus%20Winter%2023.pdf#page=66', urlLabel: 'issue',
+    archive: 'https://web.archive.org/web/20241114222445id_/https://img1.wsimg.com/blobby/go/611fabd3-8220-45e3-bf9d-d2a394260000/downloads/Corvus%20Winter%2023.pdf?ver=1704128122822#page=66',
     also: { label: 'saved copy', url: '/poetry/the-ghost-of-enola-echoes-loud.pdf' },
   },
   {
@@ -148,7 +151,6 @@ const ARCHIVES: Record<string, string> = {
   'https://www.teenink.com/users/Solder': wb('20261204222509', 'https://www.teenink.com/users/Solder'),
   'https://www.themilkingcat.com/post/the-absolutely-deranged-death-note-of-a-delirious-banker': wb('20261204222605', 'https://www.themilkingcat.com/post/the-absolutely-deranged-death-note-of-a-delirious-banker'),
   'https://www.themilkingcat.com/post/the-goldfish-with-the-eidetic-memory': wb('20261204222633', 'https://www.themilkingcat.com/post/the-goldfish-with-the-eidetic-memory'),
-  'https://corev.ink/': wb('20261204222700', 'https://corev.ink/'),
   'https://www.lastleavesmag.com/last-leaves-issues': wb('20261204222727', 'https://www.lastleavesmag.com/last-leaves-issues'),
   'https://drive.google.com/file/d/10_f-2NmtO5BzhUnIZOk1mmeAumQHOzfa/view': wb('20261204222757', 'https://drive.google.com/file/d/10_f-2NmtO5BzhUnIZOk1mmeAumQHOzfa/view'),
 };
