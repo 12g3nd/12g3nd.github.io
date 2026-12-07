@@ -5,8 +5,9 @@
  * toggle does not reach inside it.
  *
  * Speed: only the containers that hold 3D children keep preserve-3d, and
- * nothing here changes on pointer move, so the browser composites the case
- * once and after that only redraws the one object being pulled. */
+ * nothing in the case moves when a book is pointed at: the book is hidden
+ * where it stands and drawn again, flat, over the case (.s3-lifted). Moving
+ * it inside the case made Firefox re-sort every plane on every frame. */
 .s3 {
   /* the case is the page: as large as fits with room for the wall's words */
   --mm: min(0.82px, calc((100vw - 4rem) / 1900));
@@ -25,7 +26,7 @@
   overflow-x: clip;
 }
 
-.s3-room { display: flex; justify-content: center; overflow: clip; padding: 2rem clamp(1rem, 3vw, 2rem) 0; }
+.s3-room { position: relative; display: flex; justify-content: center; overflow: clip; padding: 2rem clamp(1rem, 3vw, 2rem) 0; }
 .s3-scene {
   /* the zoom's glide (zoom.ts) */
   transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -172,8 +173,7 @@
 .s3-item--fan { transform: translateZ(calc(var(--mm) * 112)); }
 .s3-box {
   position: absolute; top: 0;
-  transform: translateZ(0) translateY(0) rotateY(var(--rest, 0deg)) scale(1);
-  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: rotateY(var(--rest, 0deg));
 }
 .s3-face { position: absolute; display: block; overflow: hidden; }
 .s3-face--spine {
@@ -194,14 +194,20 @@
 .s3-spine__b { font-size: 0.82em; opacity: 0.85; text-transform: uppercase; }
 .s3-type { display: grid; place-items: center; height: 100%; padding: 0.5rem; color: var(--ink); font: 600 0.9rem/1.1 var(--face); text-align: center; }
 
-/* Pointed at: slide out and square the cover to you. */
-.s3-item:hover .s3-box, .s3-item:focus-visible .s3-box, .s3-item.is-pulled .s3-box {
-  /* turned square to the camera, whatever angle the case is at */
-  transform: translateZ(var(--pull)) translateY(calc(var(--mm) * -40)) rotateY(calc(90deg - var(--ry))) scale(1.3);
+/* Pointed at: the book leaves a gap where it stood, and its cover is drawn
+   over the case, square to you, a little larger and higher (Bookcase.tsx).
+   visibility, not opacity: opacity below 1 flattens a 3D box. */
+.s3-item.is-lifted .s3-box { visibility: hidden; }
+.s3-item:focus-visible { outline: none; }
+.s3-lifted {
+  position: absolute; display: block; padding: 0; border: 0; overflow: hidden; cursor: pointer;
+  transform-origin: 0 0;
+  background: var(--c);
+  border-radius: 1px;
+  box-shadow: 0 1.4em 2.2em -0.6em rgba(0, 0, 0, 0.55), 0 0.25em 0.6em rgba(0, 0, 0, 0.35);
 }
-/* No z-index here: depth already sorts it in front, and changing z-index
-   inside a 3D scene makes the browser re-sort and repaint the whole case. */
-.s3-item:hover, .s3-item:focus-visible, .s3-item.is-pulled { outline: none; }
+.s3-lifted img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s3-lifted.is-focus { outline: 2px solid #f3e6d2; outline-offset: 3px; }
 
 .s3-bookend { flex: none; background: linear-gradient(90deg, #2d2d2d, #5a5a5a 40%, #2a2a2a); transform: translateZ(calc(var(--mm) * 60)); }
 
@@ -310,6 +316,6 @@
   .s3-note__what { display: none; }
   }
 @media (prefers-reduced-motion: reduce) {
-  .s3-box, .s3-sleeve, .s3-poster { transition: none; }
+  .s3-sleeve, .s3-poster { transition: none; }
 }
 

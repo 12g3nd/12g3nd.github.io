@@ -30,6 +30,10 @@ const MAX = 1.55;
 const STALL = 120;
 const JANK = 50;
 let tooSlow = false;
+/** Whether a glide here has already stuttered. The lifted book (Bookcase.tsx)
+ *  reads it too: on a machine like that it appears at once rather than
+ *  costing a dozen slow frames to grow. */
+export const caseIsSlow = () => tooSlow;
 
 type Rect = { x: number; y: number; w: number; h: number };
 type View = { s: number; ox: number; oy: number; dx: number; dy: number };

@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
 import useNowPlaying from '../../hooks/useNowPlaying';
 import { FILMS, LAETUS, PLAYLISTS, SHELVES, SITES, coverUrl, type Pick, type Shelf } from './data';
 import { dims, faceFor, inkOn, mm, useSpineColours, type Held } from './objects';
 import InHand from './InHand';
 import Player from './Player';
-import { useShelfZoom } from './zoom';
+import { caseIsSlow, useShelfZoom } from './zoom';
 
 /* The bookcase that is the whole of /media. Built as real boxes in CSS 3D and
  * seen a little from one side, so it has depth. The case holds still: only
@@ -16,7 +16,16 @@ import { useShelfZoom } from './zoom';
  * wall beside it. The cassette player stands on the bottom shelf with the
  * crates; the two playlists are sticky notes on the wall there, and the one
  * you press goes into the deck. Resting the pointer on a shelf zooms the
- * case in on it (zoom.ts). */
+ * case in on it (zoom.ts).
+ *
+ * A book pointed at comes off the shelf as a flat cover (Lifted), drawn over
+ * the case rather than moved through it. It used to be the box itself,
+ * slid forward inside the 3D scene, and that cost twice in Firefox: every
+ * frame of the slide re-sorted all ~160 planes of the case (hover frames of
+ * 270ms at p95, 770ms at worst, without the GPU), and the sort sometimes put
+ * the board above in front of the book, cutting its top off flat. Squared to
+ * you, the box only ever showed its cover anyway, so the flat copy is the
+ * same picture. */
 
 const ALL = SHELVES.flatMap((s) => s.picks);
 /* Each letter of the sign painted its own colour, like a set of wooden
@@ -43,27 +52,43 @@ function Box({ t, h, f, spine, cover, colour, left = 0 }: { t: number; h: number
   );
 }
 
+/** A book off the shelf: which one, and the button it came from. */
+type Lift = { el: HTMLElement; pick: Pick; shelf: Shelf; colour?: string; focus: boolean };
+type Lifter = { raise: (l: Lift) => void; drop: (el: HTMLElement) => void };
+
+/* How much bigger and how far up a book comes off the shelf: the old pull's
+   1.3x scale, and the little its slide toward you added through the
+   perspective, and the 40mm it rose. */
+const GROW = 1.36;
+const RISE = 42;
+const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const intoLift = (e: ReactPointerEvent) => !!(e.relatedTarget as Element | null)?.closest?.('.s3-lifted');
+
 /** `fan` stands the object turned that many degrees toward the viewer, its
  * cover showing, and overlapping its neighbour; 0 is spine out. */
-function Item({ pick, shelf, colour, open, fan = 0, show = 0.6 }: { pick: Pick; shelf: Shelf; colour?: string; open: (h: Held) => void; fan?: number; show?: number }) {
+const Item = memo(function Item({ pick, shelf, colour, open, lifter, lifted, fan = 0, show = 0.6 }: { pick: Pick; shelf: Shelf; colour?: string; open: (h: Held) => void; lifter: Lifter; lifted: boolean; fan?: number; show?: number }) {
   const d = dims(pick, shelf);
   const a = (fan * Math.PI) / 180;
   /* Its footprint turned, of which `show` stays clear of the next one. */
   const w = fan ? Math.round((d.t * Math.cos(a) + d.f * Math.sin(a)) * show) : d.t;
-  const [pulled, setPulled] = useState(false);
   const src = coverUrl(pick);
   const c = colour ?? '#5b4636';
-  const click = () => {
-    if (coarse() && !pulled) { setPulled(true); return; }
+  const raise = (el: HTMLElement, focus = false) => lifter.raise({ el, pick, shelf, colour, focus });
+  /* A tap takes it off the shelf first, and a second tap opens it. */
+  const click = (e: ReactMouseEvent<HTMLButtonElement>) => {
+    if (coarse() && !lifted) { raise(e.currentTarget); return; }
     open({ type: 'pick', pick, shelf, colour });
   };
   return (
     <button
       type="button"
-      className={`s3-item s3-item--${shelf.kind}${fan ? ' s3-item--fan' : ''}${pulled ? ' is-pulled' : ''}`}
-      style={{ width: mm(w), height: mm(d.h), '--pull': mm(110 + d.f * 0.5), '--rest': `${fan}deg`, '--ink': inkOn(colour), '--face': faceFor(pick.id) } as CSSProperties}
+      className={`s3-item s3-item--${shelf.kind}${fan ? ' s3-item--fan' : ''}${lifted ? ' is-lifted' : ''}`}
+      style={{ width: mm(w), height: mm(d.h), '--rest': `${fan}deg`, '--ink': inkOn(colour), '--face': faceFor(pick.id) } as CSSProperties}
       onClick={click}
-      onBlur={() => setPulled(false)}
+      onPointerEnter={(e) => e.pointerType !== 'touch' && raise(e.currentTarget)}
+      onPointerLeave={(e) => e.pointerType !== 'touch' && !intoLift(e) && lifter.drop(e.currentTarget)}
+      onFocus={(e) => e.currentTarget.matches(':focus-visible') && raise(e.currentTarget, true)}
+      onBlur={(e) => lifter.drop(e.currentTarget)}
       aria-label={`${pick.title}${pick.by ? `, ${pick.by}` : ''}`}
     >
       <Box
@@ -71,6 +96,84 @@ function Item({ pick, shelf, colour, open, fan = 0, show = 0.6 }: { pick: Pick; 
         spine={<span className="s3-spine"><span className="s3-spine__t">{pick.title}</span>{pick.by && d.t >= 12 && <span className="s3-spine__b">{pick.by.split(' ft. ')[0].split(' ').slice(-1)[0]}</span>}</span>}
         cover={src ? <img src={src} alt="" loading="lazy" /> : <span className="s3-type">{pick.title}</span>}
       />
+    </button>
+  );
+});
+
+/** The cover of the book pointed at, flat, over the case. It is drawn in the
+ * room, beside the scene rather than in it: anything added inside the scene,
+ * even flat, had Firefox rebuild the whole 3D case to draw it, at a cost of
+ * a 100-280ms frame per book without the GPU. So it is placed from the
+ * book's own rectangle on screen, and placed again on every frame of a zoom
+ * glide so it rides along with its shelf. It grows out of the cover as the
+ * shelf shows it, and shrinks back into it on the way out. */
+function Lifted({ lift, going, room, scene, open, drop, done }: { lift: Lift; going: boolean; room: RefObject<HTMLDivElement | null>; scene: RefObject<HTMLDivElement | null>; open: (h: Held) => void; drop: (el: HTMLElement) => void; done: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const from = useRef('');
+  const { pick, shelf, colour } = lift;
+  const d = dims(pick, shelf);
+  const src = coverUrl(pick);
+
+  useLayoutEffect(() => {
+    const el = ref.current, rm = room.current, sc = scene.current;
+    if (!el || !rm) return;
+    /* Where it goes, in the room's pixels; and, the first time, where it
+       grows from. */
+    const place = (first: boolean) => {
+      const o = rm.getBoundingClientRect();
+      const local = (q: DOMRect) => ({ x: q.left - o.left, y: q.top - o.top, w: q.width, h: q.height });
+      const r = local(lift.el.getBoundingClientRect());
+      const per = r.h / d.h; // px a mm, where the book stands, zoom and all
+      const w = d.f * per * GROW, h = d.h * per * GROW;
+      const b = { x: r.x + r.w / 2 - w / 2, y: r.y + r.h / 2 - RISE * per - h / 2 };
+      Object.assign(el.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${w}px`, height: `${h}px` });
+      if (!first) return;
+      const face = lift.el.querySelector('.s3-face--cover');
+      const f = face ? local(face.getBoundingClientRect()) : r;
+      from.current = `translate(${f.x - b.x}px, ${f.y - b.y}px) scale(${f.w / w}, ${f.h / h})`;
+    };
+    place(true);
+    const still = caseIsSlow() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const grow = el.animate([{ transform: from.current }, { transform: 'none' }], { duration: still ? 0 : 380, easing: EASE, fill: 'backwards' });
+
+    let raf = 0;
+    const follow = () => { place(false); raf = requestAnimationFrame(follow); };
+    const run = (e: TransitionEvent) => { if (e.target === sc) { cancelAnimationFrame(raf); follow(); } };
+    const end = (e: TransitionEvent) => { if (e.target === sc) { cancelAnimationFrame(raf); place(false); } };
+    sc?.addEventListener('transitionrun', run);
+    sc?.addEventListener('transitionend', end);
+    sc?.addEventListener('transitioncancel', end);
+    return () => {
+      grow.cancel();
+      cancelAnimationFrame(raf);
+      sc?.removeEventListener('transitionrun', run);
+      sc?.removeEventListener('transitionend', end);
+      sc?.removeEventListener('transitioncancel', end);
+    };
+  }, [lift, room, scene, d.f, d.h]);
+
+  /* Back into the shelf, and only then gone. */
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !going) return;
+    const still = caseIsSlow() || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const shrink = el.animate([{ transform: 'none' }, { transform: from.current }], { duration: still ? 0 : 220, easing: EASE, fill: 'forwards' });
+    shrink.onfinish = done;
+    return () => shrink.cancel();
+  }, [going, done]);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      tabIndex={-1}
+      aria-hidden="true"
+      className={`s3-lifted${lift.focus ? ' is-focus' : ''}`}
+      style={{ '--c': colour ?? '#5b4636', '--ink': inkOn(colour), '--face': faceFor(pick.id) } as CSSProperties}
+      onClick={() => open({ type: 'pick', pick, shelf, colour })}
+      onPointerLeave={(e) => !lift.el.contains(e.relatedTarget as Node | null) && drop(lift.el)}
+    >
+      {src ? <img src={src} alt="" /> : <span className="s3-type">{pick.title}</span>}
     </button>
   );
 }
@@ -161,6 +264,16 @@ export default function Bookcase() {
   const now = useNowPlaying();
   const [tape, setTape] = useState(LAETUS);
   const { room, scene } = useShelfZoom(!held);
+  const [lift, setLift] = useState<Lift | null>(null);
+  const [going, setGoing] = useState(false);
+  const current = useRef<Lift | null>(null);
+  const raise = useCallback((l: Lift) => { current.current = l; setGoing(false); setLift(l); }, []);
+  const drop = useCallback((el: HTMLElement) => { if (current.current?.el === el) setGoing(true); }, []);
+  const done = useCallback(() => { current.current = null; setLift(null); setGoing(false); }, []);
+  /* Stable, so a hover re-renders only the two books it changes. */
+  const lifter = useMemo<Lifter>(() => ({ raise, drop }), [raise, drop]);
+  /* The book stays off the shelf until its cover has shrunk back into place. */
+  const lifted = lift?.pick.id ?? null;
   useEffect(() => {
     if (!held) return;
     const on = (e: KeyboardEvent) => e.key === 'Escape' && setHeld(null);
@@ -169,7 +282,7 @@ export default function Bookcase() {
   }, [held]);
 
   const row = (keys: string[], show?: number) =>
-    keys.flatMap((k) => by(k).picks.map((p) => <Item key={p.id} pick={p} shelf={by(k)} colour={colours[p.id]} open={setHeld} fan={FAN} show={show} />));
+    keys.flatMap((k) => by(k).picks.map((p) => <Item key={p.id} pick={p} shelf={by(k)} colour={colours[p.id]} open={setHeld} lifter={lifter} lifted={lifted === p.id} fan={FAN} show={show} />));
   const gap = (w: number) => <span className="s3-gap" style={{ width: mm(w) }} />;
   const web = by('web').picks[0];
 
@@ -254,6 +367,7 @@ export default function Bookcase() {
             </Board>
           </div>
         </div>
+        {lift && <Lifted key={lift.pick.id} lift={lift} going={going} room={room} scene={scene} open={setHeld} drop={drop} done={done} />}
       </div>
 
       {held && <InHand held={held} close={() => setHeld(null)} />}
