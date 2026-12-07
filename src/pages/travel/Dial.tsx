@@ -100,8 +100,8 @@ export function Dial({ now, picked, onPick, maybes = false }: { now: Date; picke
       <path className="or-night" d="M-440 0 A440 440 0 0 0 440 0 Z" fill="url(#or-hatch)" />
       <text className="or-axis" x="0" y="-448" textAnchor="middle">NOON</text>
       <text className="or-axis" x="0" y="462" textAnchor="middle">MIDNIGHT</text>
-      <text className="or-axis" x="452" y="4">6 PM</text>
-      <text className="or-axis" x="-452" y="4" textAnchor="end">6 AM</text>
+      <text className="or-axis or-axis--pm" x="452" y="4">6 PM</text>
+      <text className="or-axis or-axis--am" x="-452" y="4" textAnchor="end">6 AM</text>
       {[100, 1000, 10000].map((d) => (
         <g key={d}>
           <circle className="or-scale" r={ring(d)} />

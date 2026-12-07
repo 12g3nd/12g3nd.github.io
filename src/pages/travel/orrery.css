@@ -98,6 +98,11 @@
   .or-body--future text { font-size: 25px; }
   .or-body--tsj text { font-size: 34px; }
   .or-axis { font-size: 22px; }
+  /* The dial fills a phone edge to edge, so 6 AM and 6 PM, which hang out
+     past the ring on a wider screen, were cut off by the screen's sides.
+     Here they sit just inside the ring instead. */
+  .or-axis--am { text-anchor: start; }
+  .or-axis--pm { text-anchor: end; }
   .or-scale__t { font-size: 20px; }
   .or-home__t { font-size: 18px; }
   .or-sheet::after { display: none; }
