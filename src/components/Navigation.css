@@ -377,11 +377,12 @@
 
 /* Phones keep the panel at the end of the bar, to the right of the stripes,
    as on desktop. It used to drop to the end of the terminal row below, which
-   read as the two buttons having fallen under the stripes. It narrows with the
-   stripes so the row still fits beside the wordmark at 320px. */
+   read as the two buttons having fallen under the stripes. Each button keeps
+   a full 44px of width to tap: the bar's height is shared between the two, so
+   width is the side that can give a thumb its room. */
 @media (max-width: 950px) {
   .nav-utils--bar {
-    width: calc(2.6rem + var(--overhang));
+    width: calc(2.75rem + var(--overhang));
   }
 
   .nav-utils--bar .nav-util {
@@ -393,7 +394,6 @@
 @media (max-width: 480px) {
   .nav-utils--bar {
     --overhang: 1rem;
-    width: calc(2.2rem + var(--overhang));
   }
 
   .nav-utils--bar .nav-util--switch .nav-util__icon {
@@ -748,8 +748,10 @@
     height: 44px;
   }
 
+  /* Measured at 320px: 1.6rem left the bar 2px wider than the screen, and
+     11px once the buttons took their full 44px. */
   .nav-links {
-    --stripe-w: 1.6rem;
+    --stripe-w: 1.45rem;
     gap: 0.15rem;
   }
 
