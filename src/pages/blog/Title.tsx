@@ -87,19 +87,31 @@ export default function Title() {
     return () => clearTimeout(to);
   }, []);
 
-  const disturb = (e: React.PointerEvent) => {
-    if (reduced()) return;
-    const dx = lastX.current === null ? 0 : Math.abs(e.clientX - lastX.current);
-    lastX.current = e.clientX;
-    energy.current = Math.min(1, energy.current + dx / 70);
+  const run = () => {
     if (!raf.current && energy.current > 0.02) {
       const rig = { energy, raf, slices, ghosts, base };
       raf.current = requestAnimationFrame(() => settle(rig));
     }
   };
 
+  const disturb = (e: React.PointerEvent) => {
+    if (reduced()) return;
+    const dx = lastX.current === null ? 0 : Math.abs(e.clientX - lastX.current);
+    lastX.current = e.clientX;
+    energy.current = Math.min(1, energy.current + dx / 70);
+    run();
+  };
+
+  // A finger never sweeps across the word the way a pointer does, so on a
+  // touch screen the word answers a tap with a full burst instead.
+  const tap = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse' || reduced()) return;
+    energy.current = 1;
+    run();
+  };
+
   return (
-    <div ref={box} className="tx-title-box" onPointerMove={disturb} onPointerLeave={() => { lastX.current = null; }}>
+    <div ref={box} className="tx-title-box" onPointerDown={tap} onPointerMove={disturb} onPointerLeave={() => { lastX.current = null; }}>
       <h1 ref={word} className="tx-title">
         <span ref={base}>{WORD}</span>
         {[0, 1].map((i) => (
