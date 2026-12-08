@@ -138,6 +138,11 @@ request, so check a change against the faces the page has actually loaded.
 Doto arrives from Google with a STAT table Firefox rejects; `fetch-fonts.mjs`
 drops it after download (`woff2-drop-table.mjs`).
 
+Plain http is moved to https by the first script in `index.html`, for the live
+hosts only. The site sits behind Cloudflare, which serves http unless "Always
+Use HTTPS" is on, and the guestbook Worker allow-lists https origins only, so a
+page left on http shows the log offline and the counter as dashes.
+
 **The 88x31 buttons in `public/buttons/` are generated and committed.**
 `scripts/make-buttons.mjs` draws them: the badge strip is rendered in headless
 Chromium because 7px type needs a real text renderer, and the site's own button
