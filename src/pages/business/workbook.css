@@ -4,13 +4,14 @@
  * /projects and /media it reads none of the site's tokens, so the theme toggle
  * does not reach inside it.
  *
- * --k scales every rem the grid is built from (1 on desktop, 0.8 on a phone),
+ * --k scales every rem the grid is built from (--kb: 1 on desktop, 0.8 on a
+ * phone, times the pinch's --z inside the scroller),
  * and the pictures are placed with the same arithmetic. The cursor and the
  * comments are not: Workbook.tsx places them from the cells themselves,
  * because a row of wrapped text may grow past its height. */
 
 .wb {
-  --k: 1;
+  --kb: 1; --k: var(--kb);
   --g: #0e5a39; --g2: #0a4029; --gl: #dcebe1; --sel: #ff2f74; --line: #dcdfd8; --head: #eef0ea;
   --ink: #15171a; --dim: #61665d; --link: #1446c2; --paper: #fbfbf7;
   display: flex; flex-direction: column; height: calc(100vh - 94px); min-height: 600px;
@@ -34,9 +35,18 @@
 
 /* ── the sheet ── */
 .wb-scroll { position: relative; flex: 1; overflow: auto; outline: none; scrollbar-color: #b9beb4 var(--head); }
+/* Pinch zoom (usePinchZoom in Workbook.tsx). The page's own pinch is refused
+   over the sheet, and the fingers set --z on the scroller, which reaches the
+   grid as part of --k and through calc(var(--z) * …) on every rem the cells
+   are set in. Not CSS zoom: Safari zooms px but not rem, so the tracks stayed
+   put while the cursor grew. Hairlines stay 1px, as they do in Excel. While
+   the fingers are down the overlays hide; they are measured again after. */
+.wb-scroll { --k: calc(var(--kb) * var(--z, 1)); touch-action: pan-x pan-y; }
+.wb-grid { font-size: calc(var(--z, 1) * 1em); }
+.wb-scroll.is-pinching :is(.wb-sel, .wb-act, .wb-ants, .wb-note) { visibility: hidden; }
 .wb-scroll:focus-visible { box-shadow: inset 0 0 0 2px var(--sel); outline: none; }
-.wb-grid { position: relative; display: grid; width: max-content; padding-bottom: 2rem; user-select: none; -webkit-user-select: none; }
-.wb-corner, .wb-ch, .wb-rh { position: sticky; z-index: 4; display: grid; place-items: center; background: var(--head); color: var(--dim); font-size: 0.72rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); user-select: none; }
+.wb-grid { position: relative; display: grid; width: max-content; padding-bottom: calc(var(--z, 1) * 2rem); user-select: none; -webkit-user-select: none; }
+.wb-corner, .wb-ch, .wb-rh { position: sticky; z-index: 4; display: grid; place-items: center; background: var(--head); color: var(--dim); font-size: calc(var(--z, 1) * 0.72rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); user-select: none; }
 .wb-corner { grid-row: 1; grid-column: 1; top: 0; left: 0; z-index: 5; }
 .wb-ch { grid-row: 1; top: 0; }
 .wb-rh { grid-column: 1; left: 0; font-variant-numeric: tabular-nums; }
@@ -48,7 +58,7 @@
 .wb-ch.on, .wb-rh.on { background: var(--gl); color: var(--g); font-weight: 700; box-shadow: inset 0 -2px 0 var(--g); }
 .wb-rh.on { box-shadow: inset -2px 0 0 var(--g); }
 
-.wb-cell { position: relative; display: flex; align-items: center; gap: 0.55rem; min-width: 0; padding: 0 0.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; cursor: cell; }
+.wb-cell { position: relative; display: flex; align-items: center; gap: calc(var(--z, 1) * 0.55rem); min-width: 0; padding: 0 calc(var(--z, 1) * 0.5rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; cursor: cell; }
 .wb-cell a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; }
 .wb-cell a:hover { color: var(--sel); }
 .wb-cell.is-link { cursor: pointer; }
@@ -58,38 +68,38 @@
 .wb-cell.c-dim { color: var(--dim); }
 .wb-cell.c-name { overflow: visible; font: 800 calc(var(--k) * 3.6rem)/1 'Archivo', sans-serif; font-stretch: 115%; letter-spacing: -0.035em; color: var(--g); }
 .wb-cell.c-h1 { overflow: visible; font: 800 calc(var(--k) * 2.1rem)/1 'Archivo', sans-serif; font-stretch: 112%; letter-spacing: -0.03em; color: var(--g); }
-.wb-cell.c-hd { background: var(--g); color: #fff; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.02em; border-color: var(--g2); }
+.wb-cell.c-hd { background: var(--g); color: #fff; font-weight: 700; font-size: calc(var(--z, 1) * 0.8rem); letter-spacing: 0.02em; border-color: var(--g2); }
 .wb-cell.c-tot { border-top: 3px double var(--ink); font-weight: 800; }
 .wb-cell.c-cta { background: var(--sel); border-color: #d81f5d; }
 .wb-cell.c-cta a { color: #fff; font-weight: 800; text-decoration: none; }
 .wb-cell.c-jump { color: var(--g); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(14, 90, 57, 0.4); }
 .wb-cell.c-jump:hover { background: var(--gl); }
-.wb-cell.c-ref { color: var(--dim); font: 400 0.8rem/1 'IBM Plex Mono', monospace; }
-.wb-cell.c-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+.wb-cell.c-ref { color: var(--dim); font: 400 calc(var(--z, 1) * 0.8rem)/1 'IBM Plex Mono', monospace; }
+.wb-cell.c-title { font-weight: 800; font-size: calc(var(--z, 1) * 1.15rem); letter-spacing: -0.01em; }
 .wb-cell.c-title a { font-weight: 800; }
-.wb-cell.c-wrap { align-items: flex-start; padding-top: 0.45rem; padding-bottom: 0.45rem; white-space: normal; line-height: 1.45; }
+.wb-cell.c-wrap { align-items: flex-start; padding-top: calc(var(--z, 1) * 0.45rem); padding-bottom: calc(var(--z, 1) * 0.45rem); white-space: normal; line-height: 1.45; }
 .wb-txt { display: block; }
-.wb-cell.c-go a { padding: 0.12rem 0.5rem; background: var(--g); color: #fff; text-decoration: none; font-weight: 700; }
+.wb-cell.c-go a { padding: calc(var(--z, 1) * 0.12rem) calc(var(--z, 1) * 0.5rem); background: var(--g); color: #fff; text-decoration: none; font-weight: 700; }
 .wb-cell.c-go a:hover { background: var(--sel); color: #fff; }
-.wb-cell.c-org { background: var(--gl); font-weight: 800; font-size: 1rem; }
-.wb-cell.c-org.c-dim, .wb-cell.c-org.c-num { font-weight: 500; font-size: 0.88rem; }
-.wb-cell.c-ind { padding-left: 1.4rem; }
+.wb-cell.c-org { background: var(--gl); font-weight: 800; font-size: calc(var(--z, 1) * 1rem); }
+.wb-cell.c-org.c-dim, .wb-cell.c-org.c-num { font-weight: 500; font-size: calc(var(--z, 1) * 0.88rem); }
+.wb-cell.c-ind { padding-left: calc(var(--z, 1) * 1.4rem); }
 .wb-cell.c-chip { justify-content: flex-start; }
 .wb-cell.c-chip::before { content: ''; display: none; }
-.wb-cell.c-chip--current, .wb-cell.c-chip--founder { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.wb-cell.c-chip--current, .wb-cell.c-chip--founder { font-size: calc(var(--z, 1) * 0.72rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .wb-cell.c-chip--current { color: var(--g); background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(14, 90, 57, 0.08) 6px 12px); }
 .wb-cell.c-chip--founder { color: #b0154c; background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 47, 116, 0.1) 6px 12px); }
-.wb-logo { flex: none; height: 1.45rem; width: auto; max-width: 8rem; object-fit: contain; }
-.wb-logo.dark { padding: 0.2rem 0.35rem; background: var(--g); border-radius: 2px; box-sizing: content-box; height: 1.1rem; }
+.wb-logo { flex: none; height: calc(var(--z, 1) * 1.45rem); width: auto; max-width: calc(var(--z, 1) * 8rem); object-fit: contain; }
+.wb-logo.dark { padding: calc(var(--z, 1) * 0.2rem) calc(var(--z, 1) * 0.35rem); background: var(--g); border-radius: 2px; box-sizing: content-box; height: calc(var(--z, 1) * 1.1rem); }
 
 /* the red corner of a commented cell */
 .wb-cell.has-note::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent #d6282b transparent transparent; }
 .wb-cell.has-note.is-slot::after { border-color: transparent #b4b8b0 transparent transparent; }
 
 /* The model sheets. */
-.wb-cell.c-big { font-size: 1.25rem; font-weight: 800; color: var(--g); }
+.wb-cell.c-big { font-size: calc(var(--z, 1) * 1.25rem); font-weight: 800; color: var(--g); }
 .wb-cell.c-err { color: #c0161b; font-weight: 700; }
-.wb-cell.c-tag { justify-content: center; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.wb-cell.c-tag { justify-content: center; font-size: calc(var(--z, 1) * 0.68rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 .wb-cell.c-tag--actual { color: var(--ink); }
 .wb-cell.c-tag--guidance { color: var(--g); background: var(--gl); }
 .wb-cell.c-tag--model { color: #b0154c; background: repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255, 47, 116, 0.1) 6px 12px); }
@@ -122,8 +132,8 @@
 }
 @keyframes wb-ants { to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; } }
 
-.wb-note { position: absolute; z-index: 6; display: grid; gap: 0.25rem; width: 17rem; padding: 0.6rem 0.75rem; background: #fff7c2; color: #2b2a1f; font-size: 0.86rem; line-height: 1.45; white-space: normal; box-shadow: 0 1px 0 #d9cf8a, 0 14px 26px -14px rgba(40, 35, 0, 0.5); pointer-events: none; }
-.wb-note b { font-size: 0.75rem; letter-spacing: 0.02em; }
+.wb-note { position: absolute; z-index: 6; display: grid; gap: calc(var(--z, 1) * 0.25rem); width: calc(var(--z, 1) * 17rem); padding: calc(var(--z, 1) * 0.6rem) calc(var(--z, 1) * 0.75rem); background: #fff7c2; color: #2b2a1f; font-size: calc(var(--z, 1) * 0.86rem); line-height: 1.45; white-space: normal; box-shadow: 0 1px 0 #d9cf8a, 0 14px 26px -14px rgba(40, 35, 0, 0.5); pointer-events: none; }
+.wb-note b { font-size: calc(var(--z, 1) * 0.75rem); letter-spacing: 0.02em; }
 .wb-note.slot { background: #fff; border: 1.5px dashed #b4b8b0; color: var(--dim); box-shadow: none; }
 
 /* inserted objects */
@@ -172,13 +182,13 @@
 
 /* ── phone: the same sheet, smaller ── */
 @media (max-width: 700px) {
-  .wb { --k: 0.8; min-height: calc(100vh - 140px); font-size: 0.8rem; }
+  .wb { --kb: 0.8; min-height: calc(100vh - 140px); font-size: 0.8rem; }
   .wb-fx { grid-template-columns: 4.6rem 1.8rem minmax(0, 1fr); }
   .wb-fx code { font-size: 0.78rem; }
   .wb-scroll { height: 62vh; }
   .wb-grid .wb-note { display: none; }
   .wb-cell.c-name { white-space: normal; line-height: 0.95; }
-  .wb-cell.c-title { font-size: 0.95rem; }
+  .wb-cell.c-title { font-size: calc(var(--z, 1) * 0.95rem); }
   .wb-pics-phone { grid-template-columns: minmax(0, 1fr); }
   .wb-textbox b { font-size: 1.5rem; }
   .wb-status { display: none; }

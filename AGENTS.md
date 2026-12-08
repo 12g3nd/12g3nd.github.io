@@ -327,8 +327,12 @@ Ctrl-click to add, the headers for whole rows and columns), the active cell is
 always the last range's start, a range grows rather than cut a merged cell,
 Ctrl+Arrow jumps to the edge of the data, and Ctrl+C copies the ranges as
 tab-separated text. A link in a cell still opens on a plain click; with Shift
-or Ctrl held the click selects instead. The cursor walks from A1 to the
-work on load; under reduced motion it starts there, without a timer, which is
+or Ctrl held the click selects instead. A two-finger pinch zooms the grid,
+not the page (`usePinchZoom`): it sets `--z` on the scroller, which reaches
+every length through `--k` and the `calc(var(--z, 1) * …)` on each rem in the
+grid's rules, so a new rem in a cell rule needs the same wrapping or it will
+not scale. It is not CSS `zoom`, which Safari applies to px and not rem. The
+cursor walks from A1 to the work on load; under reduced motion it starts there, without a timer, which is
 what the harness photographs with its clock paused.
 
 The two model sheets, Deere and Genius, are frozen at the day each piece was

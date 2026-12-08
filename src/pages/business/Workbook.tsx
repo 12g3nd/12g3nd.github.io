@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT, COVERAGE, DESK, DOORS, ME, RECORD, ROLES, TOOLS } from './data';
 import { logo } from './logos';
@@ -102,8 +102,8 @@ function Spark({ values }: { values: number[] }) {
 type Drag = 'cell' | 'col' | 'row' | null;
 type Box = { l: number; t: number; w: number; h: number };
 
-function Grid({ s, ranges, copied, onCell, onCol, onRow, onAll, onOver, onPeek, onTab, kbd }: {
-  s: Sheet; ranges: Rng[]; copied: Rect[] | null; kbd: { current: boolean };
+function Grid({ s, ranges, copied, onCell, onCol, onRow, onAll, onOver, onPeek, onTab, kbd, zoomed }: {
+  s: Sheet; ranges: Rng[]; copied: Rect[] | null; kbd: { current: boolean }; zoomed: number;
   onCell: (p: Pt, e: MouseEvent) => void; onCol: (c: number, e: MouseEvent) => void; onRow: (r: number, e: MouseEvent) => void;
   onAll: () => void; onOver: (p: Pt, drag: Drag) => void; onPeek: (c: Cell | null) => void; onTab: (id: SheetId) => void;
 }) {
@@ -150,7 +150,7 @@ function Grid({ s, ranges, copied, onCell, onCol, onRow, onAll, onOver, onPeek, 
        walking to the work on load must not scroll the page under a reader. */
     if (kbd.current) { kbd.current = false; el(last.r, last.c)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sig, antSig, active.r, active.c, last.r, last.c, noteCell, size, s]);
+  }, [sig, antSig, active.r, active.c, last.r, last.c, noteCell, size, s, zoomed]);
 
   const style: CSSProperties = {
     gridTemplateColumns: [GUTTER, ...s.cols].map(rem).join(' '),
@@ -230,6 +230,66 @@ function PrintResume() {
   );
 }
 
+/* Pinch zooms the sheet rather than the page, as it does in a spreadsheet app
+ * on a phone. The fingers set --z on the scroller, which workbook.css folds
+ * into every length the grid is built from, so the grid is laid out again at
+ * the new size, with real scroll extents and sticky headers that still stick.
+ * The scroll is moved so the point between the fingers stays under them, and
+ * the zoom holds across sheets. The cursor and the comments hide while the
+ * fingers are down and are measured again by `settled` once they lift. */
+const ZOOM = { min: 0.5, max: 2 };
+
+function usePinchZoom(scroller: RefObject<HTMLDivElement | null>, settled: () => void) {
+  useEffect(() => {
+    const sc = scroller.current;
+    if (!sc) return;
+    let z = 1;
+    let pinch: { d: number; z: number; x: number; y: number } | null = null;
+    const span = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const mid = (t: TouchList) => {
+      const r = sc.getBoundingClientRect();
+      return { x: (t[0].clientX + t[1].clientX) / 2 - r.left, y: (t[0].clientY + t[1].clientY) / 2 - r.top };
+    };
+    const start = (e: TouchEvent) => {
+      if (e.touches.length !== 2) return;
+      const m = mid(e.touches);
+      pinch = { d: Math.max(1, span(e.touches)), z, x: (sc.scrollLeft + m.x) / z, y: (sc.scrollTop + m.y) / z };
+      sc.classList.add('is-pinching');
+    };
+    const move = (e: TouchEvent) => {
+      if (!pinch || e.touches.length !== 2) return;
+      e.preventDefault();
+      z = Math.min(ZOOM.max, Math.max(ZOOM.min, (pinch.z * span(e.touches)) / pinch.d));
+      sc.style.setProperty('--z', String(z));
+      const m = mid(e.touches);
+      sc.scrollLeft = pinch.x * z - m.x;
+      sc.scrollTop = pinch.y * z - m.y;
+    };
+    const end = (e: TouchEvent) => {
+      if (!pinch || e.touches.length >= 2) return;
+      pinch = null;
+      sc.classList.remove('is-pinching');
+      settled();
+    };
+    // Safari's own pinch arrives as gesture events; refused here, it leaves the page alone.
+    const hold = (e: Event) => e.preventDefault();
+    sc.addEventListener('touchstart', start, { passive: true });
+    sc.addEventListener('touchmove', move, { passive: false });
+    sc.addEventListener('touchend', end);
+    sc.addEventListener('touchcancel', end);
+    sc.addEventListener('gesturestart', hold);
+    sc.addEventListener('gesturechange', hold);
+    return () => {
+      sc.removeEventListener('touchstart', start);
+      sc.removeEventListener('touchmove', move);
+      sc.removeEventListener('touchend', end);
+      sc.removeEventListener('touchcancel', end);
+      sc.removeEventListener('gesturestart', hold);
+      sc.removeEventListener('gesturechange', hold);
+    };
+  }, [scroller, settled]);
+}
+
 const A1: Pt = { r: 1, c: 0 };
 const startOf = (s: Sheet): Pt => ({ r: s.start[0], c: s.start[1] });
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
@@ -247,6 +307,8 @@ export default function Workbook() {
   const [peek, setPeek] = useState<Cell | null>(null);
   const { at, owner, merges } = useIndex(s);
   const gridRef = useRef<HTMLDivElement>(null);
+  const [zoomed, setZoomed] = useState(0);
+  usePinchZoom(gridRef, useCallback(() => setZoomed((n) => n + 1), []));
   const drag = useRef<Drag>(null);
   const kbd = useRef(false);
 
@@ -392,7 +454,7 @@ export default function Workbook() {
       </div>
       <div className="wb-scroll" ref={gridRef} tabIndex={0} onKeyDown={key}
         aria-label="Arrow keys move between cells. Shift extends the selection, Ctrl jumps to the edge of the data, Ctrl+C copies, Enter opens a link.">
-        <Grid key={s.id} s={s} ranges={ranges} copied={copied} kbd={kbd} onCell={onCell} onCol={onCol} onRow={onRow} onAll={onAll} onOver={onOver} onPeek={setPeek} onTab={open} />
+        <Grid key={s.id} s={s} ranges={ranges} copied={copied} kbd={kbd} onCell={onCell} onCol={onCol} onRow={onRow} onAll={onAll} onOver={onOver} onPeek={setPeek} onTab={open} zoomed={zoomed} />
       </div>
       <div className="wb-pics-phone">
         {s.pics.map((p, i) => <figure key={i} className={`wb-pic wb-pic--${p.kind}`}><PicBody pic={p} /></figure>)}
