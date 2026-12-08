@@ -92,8 +92,12 @@
   
 }
 @media (max-width: 640px) {
-  
-  .or-sheet { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .tw.or { padding-bottom: 1rem; }
+  /* The sheet's red frame is drawn inside its edge, so the padding has to
+     clear it: at 0.5rem the doors' own frames crossed it and the colophon ran
+     out past it to the edge of the screen. */
+  .or-sheet { padding: 1.25rem 1.1rem 1.75rem; outline-offset: -0.5rem; }
+  .or-foot { margin-top: 2rem; justify-content: center; text-align: center; letter-spacing: 0.22em; line-height: 1.5; }
   .or-body text { font-size: 28px; stroke-width: 6px; }
   .or-body--future text { font-size: 25px; }
   .or-body--tsj text { font-size: 34px; }

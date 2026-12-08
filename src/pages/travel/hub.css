@@ -63,7 +63,7 @@
  * comes from Atlas, so it still reads as a different line */
 .hub-atlas__sign { font: italic 400 clamp(3rem, 6vw, 4.4rem)/1 'Instrument Serif', Georgia, serif; color: #e9fdff;
   text-shadow: 0 0 4px rgba(255, 255, 255, 0.8), 0 0 14px #19d3ff, 0 0 32px rgba(25, 211, 255, 0.55); }
-.hub-atlas__sign span { font-size: 0.42em; margin-left: 0.3em; color: #ffe1ec;
+.hub-atlas__sign span { display: inline-block; white-space: nowrap; font-size: 0.42em; margin-left: 0.3em; color: #ffe1ec;
   text-shadow: 0 0 4px rgba(255, 255, 255, 0.7), 0 0 12px #ff4f8b, 0 0 26px rgba(255, 79, 139, 0.5); }
 
 @media (max-width: 1100px) {
@@ -71,8 +71,12 @@
   .hub-doors { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .hub-doors { grid-template-columns: 1fr; }
-  .hub-tsj { grid-template-columns: 1fr; }
+  /* minmax(0, …) and a title that scales: "Transmundane" at the clamp's
+     floor is wider than a phone's sheet, and a plain 1fr column grew to fit
+     it, taking every door below past the sheet's frame. */
+  .hub-doors { grid-template-columns: minmax(0, 1fr); }
+  .hub-tsj { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
+  .hub-tsj__title { font-size: min(2.4rem, 9vw); }
   .hub-tsj__art { max-width: 20rem; margin: 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
