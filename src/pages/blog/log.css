@@ -47,7 +47,7 @@
 @media (max-width: 900px) {
   .tx-log { padding: 2rem 1rem 2.5rem; }
   .tx-log__body { grid-template-columns: 1fr; gap: 1.5rem; }
-  .tx-chart { position: static; max-width: 13rem; }
+  .tx-chart { position: static; max-width: 13rem; justify-self: center; width: 100%; }
   .tx-rocket { left: auto; right: -0.5rem; transform: none; }
   .tx-rocket__ink { color: rgba(27, 23, 18, 0.14); }
   /* on a phone the table keeps number, date and title; the rest is on each post */
