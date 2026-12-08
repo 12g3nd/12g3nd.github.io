@@ -44,7 +44,7 @@ src/
 scripts/              vite plugins (feed, letterboxd, github, prerender,
                       build-info, wordcounts) and local tooling (capture-*,
                       make-buttons.mjs, make-posters.mjs, make-spines.mjs,
-                      make-traces.mjs, woff2-drop-table.mjs,
+                      make-traces.mjs, make-nabla-svg.mjs, woff2-drop-table.mjs,
                       visual.mjs, fetch-fonts.mjs, optimize-images.mjs) — see
                       the header of each
 worker/               Cloudflare Worker: guestbook entries and the visit count
@@ -137,6 +137,15 @@ for each into that world's own HTML. A face a page never sets is a wasted
 request, so check a change against the faces the page has actually loaded.
 Doto arrives from Google with a STAT table Firefox rejects; `fetch-fonts.mjs`
 drops it after download (`woff2-drop-table.mjs`).
+
+Nabla, the hero's colour face, is hosted as Google's COLRv1 cut, which Safari
+cannot draw: its fallback outlines are solid boxes. Browsers without COLRv1 get
+`nabla-svg{,-light}-400-latin.woff2` instead (the `@supports` rule in
+`src/pages/home/cards.css`), Google's OpenType-SVG cut with the claim's two
+palettes baked in by `scripts/make-nabla-svg.mjs`, because font-palette does not
+reach SVG glyphs. Change the `--claim` palettes and re-run it. Playwright's
+WebKit on Windows draws COLRv1 and never takes this path; only an Apple device
+shows it.
 
 Plain http is moved to https by the first script in `index.html`, for the live
 hosts only. The site sits behind Cloudflare, which serves http unless "Always

@@ -141,6 +141,35 @@
   color: #13914a;
 }
 
+/* Safari has no COLRv1, and the hosted cut's plain outlines are solid boxes:
+   on an iPhone the claim was a row of green bricks. Browsers in that position
+   get Google's OpenType-SVG cut instead, which they can draw but cannot
+   repaint with font-palette, so scripts/make-nabla-svg.mjs bakes the two
+   palettes above into two copies of it. Keep them in step. */
+@font-face {
+  font-family: 'Nabla SVG';
+  font-display: swap;
+  src: url('/fonts/nabla-svg-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Nabla SVG Light';
+  font-display: swap;
+  src: url('/fonts/nabla-svg-light-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+@supports not font-tech(color-COLRv1) {
+  .bio__claim {
+    font-family: 'Nabla SVG', var(--font-heading);
+  }
+
+  .theme-light .bio__claim {
+    font-family: 'Nabla SVG Light', var(--font-heading);
+  }
+}
+
 /* "world", crossed out by hand: two marker strokes drawn on in turn, over a
    word that has gone faint, so it reads as a change of mind rather than a
    typographic strike. */

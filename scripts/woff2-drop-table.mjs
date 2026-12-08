@@ -1,4 +1,5 @@
-// Removes whole tables from a woff2, without touching the rest of the font.
+// Removes whole tables from a woff2, or rewrites one, without touching the
+// rest of the font.
 //
 // Google's cut of Doto carries a STAT table that points at name ID 17, which
 // its own subsetter removed from the name table. Firefox's sanitizer rejects
@@ -8,6 +9,8 @@
 //
 // Only untransformed tables can be removed this way; glyf, loca and hmtx are
 // stored transformed and are refused. STAT is only ever stored as-is.
+//
+// make-nabla-svg.mjs uses the rewrite half to recolour Nabla's SVG table.
 //
 // Called by fetch-fonts.mjs after each download, and runnable on its own:
 //
@@ -43,6 +46,15 @@ const pad4 = (n) => (n + 3) & ~3;
 
 /** Returns the woff2 without the named tables, or the same buffer if it had none of them. */
 export function dropTables(buf, drop) {
+  return rewriteTables(buf, { drop });
+}
+
+/**
+ * Drops the tables in `drop` and replaces each table named in `edit` with what
+ * its function returns for the old bytes. Returns the same buffer if nothing
+ * changed. Like dropping, editing is for untransformed tables only.
+ */
+export function rewriteTables(buf, { drop = [], edit = {} }) {
   if (buf.toString('latin1', 0, 4) !== 'wOF2') throw new Error('not a woff2');
   if (buf.toString('latin1', 4, 8) === 'ttcf') throw new Error('collections are not handled');
   if (buf.readUInt32BE(28) || buf.readUInt32BE(40)) throw new Error('metadata or private data is not handled');
@@ -55,13 +67,14 @@ export function dropTables(buf, drop) {
     const flags = buf[at++];
     let tag = KNOWN[flags & 0x3f];
     if ((flags & 0x3f) === 63) { tag = buf.toString('latin1', at, at + 4); at += 4; }
+    const named = buf.subarray(start, at);
     const version = flags >> 6;
     let orig, length;
     [orig, at] = readBase128(buf, at);
     const transformed = tag === 'glyf' || tag === 'loca' ? version !== 3 : version !== 0;
     length = orig;
     if (transformed) [length, at] = readBase128(buf, at);
-    tables.push({ tag, orig, length, transformed, entry: buf.subarray(start, at) });
+    tables.push({ tag, orig, length, transformed, named, entry: buf.subarray(start, at) });
   }
 
   const compressedSize = buf.readUInt32BE(20);
@@ -73,15 +86,29 @@ export function dropTables(buf, drop) {
   for (const t of tables) { t.data = data.subarray(off, off + t.length); off += t.length; }
 
   const gone = tables.filter((t) => drop.includes(t.tag));
-  if (!gone.length) return buf;
-  for (const t of gone) if (t.transformed) throw new Error(`${t.tag} is transformed and cannot be dropped`);
+  const edited = tables.filter((t) => edit[t.tag] && !drop.includes(t.tag));
+  if (!gone.length && !edited.length) return buf;
+  for (const t of [...gone, ...edited]) {
+    if (t.transformed) throw new Error(`${t.tag} is transformed and cannot be rewritten`);
+  }
+
+  // The decoded font's size moves by each table's padded length, and loses a
+  // 16-byte directory entry for every table dropped.
+  let sfnt = buf.readUInt32BE(16) - gone.reduce((n, t) => n + 16 + pad4(t.orig), 0);
+  for (const t of edited) {
+    const data = Buffer.from(edit[t.tag](Buffer.from(t.data)));
+    sfnt += pad4(data.length) - pad4(t.orig);
+    t.data = data;
+    t.entry = Buffer.concat([t.named, writeBase128(data.length)]);
+  }
 
   const kept = tables.filter((t) => !drop.includes(t.tag));
-  const stream = brotliCompressSync(Buffer.concat(kept.map((t) => t.data)), {
+  const all = Buffer.concat(kept.map((t) => t.data));
+  const stream = brotliCompressSync(all, {
     params: {
       [constants.BROTLI_PARAM_MODE]: constants.BROTLI_MODE_FONT,
       [constants.BROTLI_PARAM_QUALITY]: 11,
-      [constants.BROTLI_PARAM_SIZE_HINT]: data.length,
+      [constants.BROTLI_PARAM_SIZE_HINT]: all.length,
     },
   });
 
@@ -90,11 +117,7 @@ export function dropTables(buf, drop) {
   const length = pad4(48 + dir.length + stream.length);
   header.writeUInt32BE(length, 8);
   header.writeUInt16BE(kept.length, 12);
-  // The decoded font's size: one directory entry and one padded table less each.
-  header.writeUInt32BE(
-    buf.readUInt32BE(16) - gone.reduce((n, t) => n + 16 + pad4(t.orig), 0),
-    16,
-  );
+  header.writeUInt32BE(sfnt, 16);
   header.writeUInt32BE(stream.length, 20);
 
   const out = Buffer.alloc(length);
