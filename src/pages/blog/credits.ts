@@ -43,4 +43,7 @@ export const posterCredits: Record<string, Credit[]> = {
     { work: 'Kalamkari Panel with Niche, The Metropolitan Museum of Art', licence: 'CC0', url: commons('Kalamkari Panel with Niche MET DP272843.jpg') },
     { work: 'Kalamkari Hanging with Figures in an Architectural Setting, The Metropolitan Museum of Art', licence: 'CC0', url: commons('Kalamkari Hanging with Figures in an Architectural Setting MET DT4563.jpg') },
   ],
+  'and-now-i-see-my-father-everywhere': [
+    { work: 'Paris Street; Rainy Day, Gustave Caillebotte, 1877, The Art Institute of Chicago', licence: 'Public domain', url: commons('Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg') },
+  ],
 };

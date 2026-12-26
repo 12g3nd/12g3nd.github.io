@@ -12,6 +12,14 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: 'and-now-i-see-my-father-everywhere',
+    date: '2026-12-25',
+    title: 'And Now I See My Father Everywhere',
+    subtitle: 'Worth More Alive',
+    abstract:
+      'On a lie I told to stay one more night away, the drive home in the pouring rain, and a father I know mostly by biography.',
+  },
+  {
     slug: 'family-resemblances',
     date: '2026-11-24',
     title: 'Family Resemblances',

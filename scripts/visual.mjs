@@ -125,6 +125,7 @@ const ROUTES = [
   { route: '/travel/orbit', name: '07f-travel-orbit' },
   { route: '/blog', name: '08-blog' },
   // Suffixed rather than renumbered, so every existing baseline keeps its name.
+  { route: '/blog/and-now-i-see-my-father-everywhere', name: '08d-post-father' },
   { route: '/blog/family-resemblances', name: '08c-post-family' },
   { route: '/blog/to-let-go', name: '08b-post-letgo' },
   { route: '/blog/youll-pick-it-up', name: '08a-post-pickup' },
